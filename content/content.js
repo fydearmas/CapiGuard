@@ -238,7 +238,7 @@
   }
 
   function refreshPolicy() {
-    const revision = policyRevision;
+    const revision = ++policyRevision;
     chrome.runtime.sendMessage({ action: "content:getPolicy" }).then((policy) => {
       if (revision !== policyRevision || !policy?.ok || typeof policy.enabled !== "boolean") return;
       setPolicy(policy.enabled, policy.regionalSelectors);
@@ -259,5 +259,6 @@
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) refreshPolicy();
   });
+  document.addEventListener("resume", refreshPolicy);
   refreshPolicy();
 })();

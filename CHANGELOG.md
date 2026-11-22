@@ -4,6 +4,12 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
 
+## [1.3.2]
+
+- Corregida la pausa por sitio cuando hay pestañas congeladas. Añadido **Reanudar y recargar** para la pestaña actual.
+- El popup conserva el último recuento válido del documento cuando Chromium limita la consulta.
+- EasyPrivacy incluye rutas específicas de medición de Shopify, Vercel y Cloudflare.
+
 ## [1.3.1]
 
 - Añadido el filtro opcional AdGuard Español/Portugués para anuncios y elementos visuales regionales.

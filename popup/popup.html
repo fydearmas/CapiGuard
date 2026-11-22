@@ -21,6 +21,7 @@
       <p id="phishingActive" class="muted" hidden>Los avisos de phishing siguen activos.</p>
       <div class="site-actions">
         <button id="sitePause" class="button primary" hidden>Pausar en este sitio</button>
+        <button id="siteResumeReload" class="button quiet" hidden>Reanudar y recargar</button>
         <button id="visitResume" class="button primary" hidden>Reanudar y recargar</button>
         <button id="refresh" class="button quiet">Actualizar</button>
       </div>
@@ -36,7 +37,13 @@
 
     <div id="siteDetails" hidden>
       <dl class="metrics" aria-label="Actividad de esta página">
-        <div><dt>Solicitudes bloqueadas</dt><dd id="trackersBlocked" data-unavailable>Sin datos</dd></div>
+        <div>
+          <dt>Solicitudes bloqueadas</dt>
+          <dd data-unavailable>
+            <span id="trackersBlocked">Sin datos</span>
+            <small id="blockCountStale" hidden>Último recuento</small>
+          </dd>
+        </div>
         <div><dt>Rastreadores detectados</dt><dd id="trackersDetected">—</dd></div>
         <div><dt>Elementos filtrados</dt><dd id="elementsHidden">—</dd></div>
       </dl>

@@ -16,6 +16,7 @@ const categories = { Analytics: "Analítica", "Social Media": "Redes sociales", 
 const activityTab = byId("tabActivity");
 const cookiesTab = byId("tabCookies");
 const sitePause = byId("sitePause");
+const siteResumeReload = byId("siteResumeReload");
 const visitPause = byId("visitPause");
 const visitResume = byId("visitResume");
 const bulk = byId("clearAllCookies");
@@ -40,6 +41,7 @@ async function request(action, fields = {}) {
 function updateButtons() {
   refresh.disabled = busy;
   sitePause.disabled = busy;
+  siteResumeReload.disabled = busy;
   visitPause.disabled = busy;
   visitResume.disabled = busy;
   bulk.disabled = busy || !snapshot?.site?.cookies?.length;
@@ -65,6 +67,7 @@ function render(response) {
   byId("currentSite").textContent = site?.host || "Sin página web activa";
   byId("siteDetails").hidden = !site;
   sitePause.hidden = !site || !protection.enabled || site.visitPaused;
+  siteResumeReload.hidden = sitePause.hidden || !site?.pause;
   visitResume.hidden = !protection.enabled || !site?.visitPaused || Boolean(site.pause);
   byId("troubleshooting").hidden = !site?.filtering;
   const protectionStatus = byId("protectionStatus");
@@ -80,8 +83,10 @@ function render(response) {
     : site.pause ? "Reanudar en este sitio" : "Pausar en este sitio";
   const blocked = byId("trackersBlocked");
   blocked.textContent = site.blocked ?? "Sin datos";
-  blocked.toggleAttribute("data-unavailable", site.blocked === null);
-  blocked.title = site.blocked === null ? "El navegador aún no ofrece datos de bloqueo para esta página." : "";
+  blocked.parentElement.toggleAttribute("data-unavailable", site.blocked === null);
+  byId("blockCountStale").hidden = !site.blockCountStale;
+  blocked.title = site.blocked === null ? "El navegador aún no ofrece datos de bloqueo para esta página."
+    : site.blockCountStale ? "El navegador no pudo actualizar el recuento de esta página." : "";
   byId("trackersDetected").textContent = site.detections.length;
   byId("elementsHidden").textContent = site.hidden;
   byId("cookiesCount").textContent = site.cookies?.length ?? "—";
@@ -195,10 +200,19 @@ for (const tab of [activityTab, cookiesTab]) {
 
 byId("openSettings").addEventListener("click", () => void chrome.runtime.openOptionsPage());
 refresh.addEventListener("click", () => void operate(load));
-sitePause.addEventListener("click", () => void operate(async () => {
-  await request("popup:sitePause", { paused: !snapshot.site.pause, expected: currentDocument() });
-  await load();
-}));
+for (const button of [sitePause, siteResumeReload]) {
+  button.addEventListener("click", () => void operate(async () => {
+    const { reloaded } = await request("popup:sitePause", {
+      paused: !snapshot.site.pause, reload: button === siteResumeReload, expected: currentDocument()
+    });
+    if (reloaded) {
+      window.close();
+      return;
+    }
+    await load();
+    status(byId("notice"), "Recarga la página para aplicar el cambio desde el inicio.");
+  }));
+}
 for (const button of [visitPause, visitResume]) {
   button.addEventListener("click", () => void operate(async () => {
     await request("popup:troubleshoot", { expected: currentDocument() });

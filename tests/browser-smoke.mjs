@@ -47,6 +47,19 @@ assert.ok(phishingHost, 'El paquete debe incluir un dominio de reputación para 
 const profile = await mkdtemp(join(tmpdir(), 'ghostcookie-smoke-'));
 const cosmeticSelector = '.AdContainer';
 const hits = new Map();
+const privacyFixturePaths = [
+  '/.well-known/shopify/monorail/unstable/produce_batch',
+  '/cdn-cgi/rum',
+  '/cdn-cgi/rum?version=test',
+  '/catalog?image=/cdn-cgi/rum',
+  '/cdn-cgi/rum-status',
+  '/cdn-cgi/challenge-platform/control',
+];
+const privacyFixtureScripts = [
+  '/_vercel/insights/script.js?v=1',
+  '/_vercel/speed-insights/script.js',
+  '/_vercel/insights/script.js.backup',
+];
 const fixture = createServer((request, response) => {
   const hostname = request.headers.host.split(':')[0];
   hits.set(hostname, (hits.get(hostname) ?? 0) + 1);
@@ -82,6 +95,27 @@ const fixture = createServer((request, response) => {
   if (hostname !== fixtureHost) {
     response.setHeader('Content-Type', 'application/javascript');
     response.end('window.fixtureScriptLoaded = (window.fixtureScriptLoaded ?? 0) + 1;');
+    return;
+  }
+  if (request.url === '/privacy-paths') {
+    response.setHeader('Content-Type', 'text/html');
+    response.end(`<!doctype html><main>Prueba de rutas</main><script>
+      window.privacyPaths = Promise.all([
+        ...${JSON.stringify(privacyFixturePaths)}.map(path => fetch(path, {method:"POST"}).then(response => response.ok, () => false)),
+        ...${JSON.stringify(privacyFixtureScripts)}.map(path => new Promise(resolve => {
+          const script = document.createElement('script');
+          script.src = path;
+          script.onload = () => resolve(true);
+          script.onerror = () => resolve(false);
+          document.head.append(script);
+        }))
+      ]);
+    </script>`);
+    return;
+  }
+  if (privacyFixtureScripts.includes(request.url)) {
+    response.setHeader('Content-Type', 'application/javascript');
+    response.end('/* Prueba de solicitud */');
     return;
   }
   response.setHeader('Content-Type', 'text/html');
@@ -222,22 +256,38 @@ try {
   const popup = await openPopup(id, siteUrl);
   assert.equal(await evaluate(popup, 'document.querySelector("#protectionStatus").textContent'), 'Activa');
   assert.equal(await evaluate(popup, 'document.querySelector("#trackersBlocked").textContent'), '2');
-  const activeSite = await evaluate(popup, 'chrome.runtime.sendMessage({action: "popup:get"}).then(result => result.site)');
-  await evaluate(settings, 'chrome.storage.session.remove("document:' + activeSite.tabId + '")');
+  const worker = await until(async () => {
+    const {targetInfos} = await send('Target.getTargets');
+    return targetInfos.find(target => target.type === 'service_worker' && target.url === 'chrome-extension://' + id + '/background/service-worker.js');
+  }, 'service worker disponible');
+  const workerSession = await attach(worker.targetId);
+  await evaluate(workerSession, `globalThis.originalGetMatchedRules = chrome.declarativeNetRequest.getMatchedRules;
+    chrome.declarativeNetRequest.getMatchedRules = async () => { throw new Error('Cuota agotada en la prueba'); }; true`);
+  await evaluate(popup, 'document.querySelector("#refresh").click()');
+  await until(() => evaluate(popup, '!document.querySelector("#blockCountStale").hidden && !document.querySelector("#refresh").disabled'), 'último recuento cuando falla Chromium');
+  assert.equal(await evaluate(popup, 'document.querySelector("#trackersBlocked").textContent'), '2');
+  await evaluate(workerSession, 'chrome.declarativeNetRequest.getMatchedRules = globalThis.originalGetMatchedRules; true');
+  const activeSite = await evaluate(settings, `(async () => {
+    const tab = (await chrome.tabs.query({})).find(tab => tab.url === ${JSON.stringify(siteUrl)});
+    const {documentId} = await chrome.webNavigation.getFrame({tabId: tab.id, frameId: 0});
+    return {tabId: tab.id, documentId};
+  })()`);
+  const activeRecordKey = JSON.stringify('document:' + activeSite.tabId);
+  await evaluate(settings, 'chrome.storage.session.remove(' + activeRecordKey + ')');
   await evaluate(popup, 'document.querySelector("#refresh").click()');
   await until(() => evaluate(popup, '!document.querySelector("#refresh").disabled'), 'popup updated without a navigation record');
   assert.equal(await evaluate(popup, 'document.querySelector("#trackersBlocked").textContent'), '2');
+  assert.ok(await evaluate(popup, 'document.querySelector("#blockCountStale").hidden'));
   await evaluate(settings, `(async () => {
     for (const enabled of [false, true]) {
       await chrome.tabs.sendMessage(${activeSite.tabId}, {action: "content:policy", enabled}, {documentId: "${activeSite.documentId}"});
     }
   })()`);
-  await until(async () => {
-    const detections = await evaluate(popup, 'Number(document.querySelector("#trackersDetected").textContent)');
-    if (detections >= 2) return true;
-    await evaluate(popup, 'document.querySelector("#refresh").click()');
-    return false;
-  }, 'popup detects known scripts');
+  // Wait for the content script without spending Chromium's matched-rule quota.
+  await until(() => evaluate(settings, `chrome.storage.session.get(${activeRecordKey})
+    .then(records => records[${activeRecordKey}]?.detections.length >= 2)`), 'registered known scripts');
+  await evaluate(popup, 'document.querySelector("#refresh").click()');
+  await until(() => evaluate(popup, 'Number(document.querySelector("#trackersDetected").textContent) >= 2'), 'popup detects known scripts');
   assert.equal(await evaluate(popup, 'document.querySelector("#trackersBlocked").textContent'), '2');
   assert.match(await evaluate(popup, 'document.querySelector("#riskStatus").textContent'), /Señales para revisar/);
   assert.match(await evaluate(popup, 'document.querySelector("#riskIndicators").textContent'), /HTTPS/i);
@@ -250,13 +300,26 @@ try {
   await until(() => evaluate(popup, 'document.querySelector("#notice").textContent.includes("Se eliminó 1 cookie")'), 'delete cookie result');
   assert.equal(await evaluate(tab, 'document.cookie'), '');
 
+  const {targetId: frozenTabId} = await send('Target.createTarget', {url: siteUrl + '?background', background: true});
+  const frozenTab = await attach(frozenTabId);
+  await until(() => evaluate(frozenTab, '!!document.querySelector("#test-ad") && ' + adDisplay + ' === "none"'), 'filtro aplicado en la segunda pestaña');
+  await send('Page.setWebLifecycleState', {state: 'frozen'}, frozenTab);
+
   await evaluate(popup, 'document.querySelector("#sitePause").click()');
   await until(() => evaluate(tab, adDisplay + ' !== "none"'), 'pause immediately restores ad element');
   await evaluate(tab, '(() => { const script = document.createElement("script"); script.src = "http://doubleclick.net:' + port + '/paused.js"; document.head.append(script); return true; })()');
   await until(() => hits.get('doubleclick.net') === 1, 'paused site allows request');
-  await until(() => evaluate(popup, '!document.querySelector("#sitePause").disabled'), 'pause command completed');
+  await until(() => evaluate(popup, '!document.querySelector("#sitePause").disabled && document.querySelector("#protectionStatus").textContent === "En pausa en este sitio"'), 'pausa confirmada con otra pestaña congelada');
+  await send('Page.setWebLifecycleState', {state: 'active'}, frozenTab);
+  await until(() => evaluate(frozenTab, adDisplay + ' !== "none"'), 'la pestaña descongelada aplica la pausa');
+  await send('Page.setWebLifecycleState', {state: 'frozen'}, frozenTab);
+
   await evaluate(popup, 'document.querySelector("#sitePause").click()');
   await until(() => evaluate(tab, adDisplay + ' === "none"'), 'resume hides ad again');
+  await until(() => evaluate(popup, '!document.querySelector("#sitePause").disabled && document.querySelector("#protectionStatus").textContent === "Activa"'), 'reanudación confirmada con otra pestaña congelada');
+  await send('Page.setWebLifecycleState', {state: 'active'}, frozenTab);
+  await until(() => evaluate(frozenTab, adDisplay + ' === "none"'), 'la pestaña descongelada vuelve a filtrar');
+  await send('Target.closeTarget', {targetId: frozenTabId});
   console.log(product, 'muestra el recuento sin depender del registro visual, elimina cookies y pausa y reanuda sin recargar');
 
   await until(() => evaluate(popup, '!document.querySelector("#visitPause").disabled && !document.querySelector("#troubleshooting").hidden'), 'diagnóstico disponible');
@@ -371,7 +434,11 @@ try {
   await until(() => evaluate(tab, 'document.readyState === "complete" && !window.regionalAdLoaded && ' + regionalDisplay + ' === "none"'), 'el filtro regional bloquea la solicitud y oculta el anuncio');
   assert.equal(hits.get(regionalAsset), assetHits);
   const regionalPopup = await openPopup(id, regionalUrl);
-  assert.match(await evaluate(regionalPopup, 'document.querySelector("#blockSources").textContent'), /AdGuard Español\/Portugués 1/);
+  const regionalActivity = await evaluate(regionalPopup, `({
+    count: document.querySelector('#trackersBlocked').textContent,
+    sources: document.querySelector('#blockSources').textContent
+  })`);
+  assert.match(regionalActivity.sources, /AdGuard Español\/Portugués 1/, 'Recuento regional: ' + regionalActivity.count + ' · ' + regionalActivity.sources);
 
   const globalControl = 'document.querySelector("#globalProtection")';
   await until(() => evaluate(settings, '!' + globalControl + '.disabled'), 'ajustes listos');
@@ -417,6 +484,22 @@ try {
   }) + ')');
   assert.equal(remainingCookie?.value, otherCookie.value, 'misma cookie en la otra partición');
   console.log(product, 'borra cookies HttpOnly, distingue rutas y conserva la cookie de la otra partición');
+
+  await send('Page.navigate', {url: siteUrl}, tab);
+  await until(() => evaluate(tab, '!!document.querySelector("#test-ad") && ' + adDisplay + ' === "none"'), 'portada para comprobar la recarga al reanudar');
+  const siteReloadPopup = await openPopup(id, siteUrl);
+  await evaluate(siteReloadPopup, 'document.querySelector("#sitePause").click()');
+  await until(() => evaluate(siteReloadPopup, '!document.querySelector("#siteResumeReload").hidden && !document.querySelector("#siteResumeReload").disabled'), 'reanudar y recargar disponible para la pausa por sitio');
+  const beforeSiteReload = await evaluate(tab, 'performance.timeOrigin');
+  await evaluate(siteReloadPopup, 'document.querySelector("#siteResumeReload").click()');
+  await until(() => evaluate(tab, 'performance.timeOrigin !== ' + beforeSiteReload + ' && !!document.querySelector("#test-ad") && ' + adDisplay + ' === "none"'), 'reanudar sitio recarga la pestaña actual con el filtro activo');
+  const afterSiteReload = await openPopup(id, siteUrl);
+  assert.equal(await evaluate(afterSiteReload, 'document.querySelector("#protectionStatus").textContent'), 'Activa');
+
+  await send('Page.navigate', {url: siteUrl + 'privacy-paths'}, tab);
+  await until(() => evaluate(tab, 'Boolean(window.privacyPaths)'), 'página con rutas de analítica y controles');
+  assert.deepEqual(await evaluate(tab, 'window.privacyPaths'), [false, false, false, true, true, true, false, false, true]);
+  console.log(product, 'bloquea rutas de medición y conserva solicitudes con rutas parecidas');
 } catch (error) {
   console.error(error.stack, '\n' + errorLog);
   process.exitCode = 1;

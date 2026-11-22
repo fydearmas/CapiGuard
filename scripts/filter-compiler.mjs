@@ -20,6 +20,17 @@ const subresources = Object.values(resourceTypes).filter(type => type !== "main_
 const domainBatch = 200;
 const genericLimit = 800;
 const allowIdStart = 1000000;
+const originPattern = "^https?://[^/?#]+";
+
+// Compile only reviewed EasyPrivacy paths. Anchor them to the URL path so the
+// same text in a query parameter cannot block an otherwise unrelated request.
+const privacyPathRules = [
+  ["/.well-known/shopify/monorail", String.raw`/\.well-known/shopify/monorail(?:[/?]|$)`, ["xmlhttprequest", "ping"]],
+  ["/_vercel/insights/script.js", String.raw`/_vercel/insights/script\.js(?:[?]|$)`, ["script"]],
+  ["/_vercel/speed-insights/script.js", String.raw`/_vercel/speed-insights/script\.js(?:[?]|$)`, ["script"]],
+  ["/cdn-cgi/rum?", "/cdn-cgi/rum[?]", ["xmlhttprequest", "ping"]],
+  ["/cdn-cgi/rum|", "/cdn-cgi/rum$", ["xmlhttprequest", "ping"]],
+];
 
 function hostname(value) {
   if (!/^[\p{L}\p{N}.-]+$/u.test(value)) return null;
@@ -97,7 +108,7 @@ function networkRule(source) {
   return { action, condition, domain: wholeDomain ? domain : null };
 }
 
-export function compileNetwork(lines) {
+export function compileNetwork(lines, { includePrivacyPaths = false } = {}) {
   const groups = new Map();
   for (const line of lines) {
     const rule = networkRule(line);
@@ -127,6 +138,16 @@ export function compileNetwork(lines) {
     const sortedDomains = [...domains].sort();
     for (let i = 0; i < sortedDomains.length; i += domainBatch) {
       append({ ...condition, requestDomains: sortedDomains.slice(i, i + domainBatch) });
+    }
+  }
+  if (includePrivacyPaths) {
+    const upstream = new Set(lines);
+    for (const [source, path, resourceTypes] of privacyPathRules) {
+      if (!upstream.has(source)) continue;
+      compiled.push({
+        id: blockId++, priority: 1, action: { type: "block" },
+        condition: { regexFilter: originPattern + path, isUrlFilterCaseSensitive: true, resourceTypes },
+      });
     }
   }
   return compiled;

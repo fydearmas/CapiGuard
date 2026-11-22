@@ -65,7 +65,7 @@ try {
   const ads = upstreamLines(source, "easylist");
   const privacy = upstreamLines(source, "easyprivacy");
   const adRules = compileNetwork(ads);
-  const privacyRules = compileNetwork(privacy);
+  const privacyRules = compileNetwork(privacy, { includePrivacyPaths: true });
   if (adRules.length + privacyRules.length > ruleBudget) {
     throw Error(`Compiled lists exceed the ${ruleBudget}-rule budget. Review source changes before packaging.`);
   }

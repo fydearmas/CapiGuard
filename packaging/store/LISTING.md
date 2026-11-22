@@ -1,6 +1,6 @@
-# Ficha y envío de Ghost Cookie 1.3.1
+# Ficha y envío de Ghost Cookie 1.3.2
 
-La actualización se carga en las fichas existentes. Usa `dist/ghost-cookie-v1.3.1.zip` en ambas tiendas y comprueba su suma con `dist/ghost-cookie-v1.3.1-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
+La actualización se carga en las fichas existentes. Usa `dist/ghost-cookie-v1.3.2.zip` en ambas tiendas y comprueba su suma con `dist/ghost-cookie-v1.3.2-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
 
 ## Identidad y enlaces
 
@@ -8,7 +8,7 @@ La actualización se carga en las fichas existentes. Usa `dist/ghost-cookie-v1.3
 | --- | --- |
 | Nombre | Ghost Cookie |
 | Idioma de la ficha | Español (`es`) |
-| Versión del paquete | `1.3.1` |
+| Versión del paquete | `1.3.2` |
 | Página del proyecto | `https://github.com/fydearmas/GhostCookie` |
 | Soporte | `https://github.com/fydearmas/GhostCookie/issues` |
 | Política de privacidad | `https://github.com/fydearmas/GhostCookie/blob/main/PROTECTION.md` |
@@ -24,9 +24,9 @@ Bloquea anuncios y rastreadores, gestiona cookies y recibe avisos locales de phi
 
 ### Descripción larga en español
 
-Ghost Cookie reduce la publicidad y el rastreo en Chrome y Microsoft Edge con listas de bloqueo que el navegador aplica en el equipo. Usa EasyList y EasyPrivacy para bloquear solicitudes y ocultar elementos publicitarios. En Ajustes puedes activar el filtro adicional AdGuard Español/Portugués para sitios en español y portugués.
+Ghost Cookie reduce la publicidad y el rastreo en Chrome y Microsoft Edge con listas de bloqueo que el navegador aplica en el equipo. Usa EasyList y EasyPrivacy para bloquear solicitudes y ocultar elementos publicitarios. EasyPrivacy incluye rutas específicas de medición de Shopify, Vercel y Cloudflare. En Ajustes puedes activar el filtro adicional AdGuard Español/Portugués para sitios en español y portugués.
 
-El panel distingue las solicitudes bloqueadas, los rastreadores detectados y los elementos ocultos. También muestra las cookies del sitio y te permite eliminar las que selecciones. Si un sitio falla, puedes pausar el filtrado y recargar solo esa pestaña, y reanudarlo con un clic.
+El panel distingue las solicitudes bloqueadas, los rastreadores detectados y los elementos ocultos. Cuando el navegador limita las consultas, muestra el último recuento válido de la página. También muestra las cookies del sitio y te permite eliminar las que selecciones. Puedes pausar el filtrado por sitio o por pestaña y usar **Reanudar y recargar** para volver a cargar la pestaña actual con la protección activa.
 
 Si una navegación coincide con la lista local de PhishDestroy, Ghost Cookie muestra un aviso de phishing antes de contactar con el destino. La pausa del filtrado por sitio o pestaña conserva esos avisos. Los filtros, la consulta de reputación y las explicaciones del panel se procesan en el navegador. Ajustes muestra la fecha de las listas instaladas.
 
@@ -34,14 +34,18 @@ Si una navegación coincide con la lista local de PhishDestroy, Ghost Cookie mue
 
 Proteger la privacidad al navegar mediante el bloqueo local de anuncios y rastreadores, la gestión de cookies del sitio activo y avisos de destinos reportados por phishing.
 
+### Novedades de la versión 1.3.2
+
+Ghost Cookie vuelve a activar la protección aunque haya pestañas congeladas en segundo plano. La pausa por sitio ofrece **Reanudar y recargar**. El panel conserva el último recuento de bloqueos cuando el navegador limita las consultas. EasyPrivacy amplía la cobertura de rutas específicas de medición de Shopify, Vercel y Cloudflare.
+
 ## Chrome Web Store
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.3.1. |
-| **Store listing** | Pega la descripción larga en **Spanish – es**, revisa la categoría **Privacy & Security** y comprueba los enlaces. Sustituye cualquier captura del asistente anterior por `settings-es.png` de **1280 × 800**. El icono requerido está en `icons/icon128.png`. La imagen promocional opcional está en `tile-440x280.png`. |
-| **Privacy** | Usa la finalidad única y las justificaciones de abajo. La 1.3.1 elimina `nativeMessaging`. Revisa las declaraciones de datos frente a la política actualizada y al acceso local a cookies, actividad y contenido. Indica **No** a código remoto. Comprueba el enlace público de privacidad. |
-| **Test instructions** | Pega el texto de certificación de esta guía. Se puede probar en una página pública. |
+| **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.3.2. |
+| **Store listing** | Pega la descripción larga en **Spanish – es**, revisa la categoría **Privacy & Security** y comprueba los enlaces. Usa `settings-es.png` de **1280 × 800** para mostrar Ajustes. El icono requerido está en `icons/icon128.png`. La imagen promocional opcional está en `tile-440x280.png`. |
+| **Privacy** | Usa la finalidad única y las justificaciones de abajo. Revisa las declaraciones de datos frente a la política y al acceso local a cookies, actividad y contenido. Indica **No** a código remoto. Comprueba el enlace público de privacidad. |
+| **Test instructions** | Pega el texto breve de Chrome de esta guía. Las pruebas se pueden hacer en páginas públicas. |
 | **Distribution y envío** | Verifica visibilidad pública y regiones. Pulsa **Submit for review** y elige si se publica al aprobarse o si queda en **Ready to publish**. Tras publicar, abre la ficha pública y comprueba la versión. |
 
 [Actualizar una extensión](https://developer.chrome.com/docs/webstore/update) · [Datos, permisos y privacidad](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy/) · [Descripción y materiales gráficos](https://developer.chrome.com/docs/webstore/cws-dashboard-listing)
@@ -50,11 +54,11 @@ Proteger la privacidad al navegar mediante el bloqueo local de anuncios y rastre
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.3.1. |
+| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.3.2. |
 | **Availability y Properties** | Revisa visibilidad pública, mercados, categoría y enlaces. Conserva la distribución elegida en la ficha. |
 | **Privacy** | Actualiza la finalidad y las justificaciones según el manifiesto nuevo. Indica **No** a código remoto. Revisa las casillas de datos y las certificaciones frente al apartado siguiente. Comprueba el enlace público de privacidad. |
-| **Store listings → Spanish → Edit details** | Pega la descripción larga. La descripción corta sale del manifiesto. Usa el icono de **128 × 128** como mínimo y sustituye las capturas del asistente por `settings-es.png` de **1280 × 800**. `tile-440x280.png` es opcional. |
-| **Notes for certification y Publish** | Pega los pasos de abajo y guarda. **Publish** envía a certificación. Comprueba **In the Store** y la versión que muestra la ficha pública tras aprobarse. |
+| **Store listings → Spanish → Edit details** | Pega la descripción larga. La descripción corta sale del manifiesto. Usa el icono de **128 × 128** como mínimo y `settings-es.png` de **1280 × 800** para mostrar Ajustes. `tile-440x280.png` es opcional. |
+| **Notes for certification y Publish** | Selecciona que se puede probar sin credenciales ni información adicional. Si el formulario permite notas opcionales, usa los pasos de certificación de abajo. **Publish** envía a certificación. Comprueba **In the Store** y la versión que muestra la ficha pública tras aprobarse. |
 
 [Actualizar una extensión en Partner Center](https://learn.microsoft.com/en-us/microsoft-edge/extensions/update/update-extension) · [Campos de privacidad, ficha y certificación](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension)
 
@@ -69,16 +73,22 @@ Proteger la privacidad al navegar mediante el bloqueo local de anuncios y rastre
 | `storage` | Guarda en el navegador las preferencias y las pausas por dominio. Conserva la actividad de cada documento durante la sesión. |
 | `declarativeNetRequest` | Aplica los conjuntos de reglas empaquetados para anuncios, rastreo y phishing, y las excepciones que el usuario activa. |
 
-El panel utiliza localmente la dirección del documento activo, señales de su contenido y actividad de filtrado. El permiso de cookies permite acceder a cookies del sitio, incluidas las de sesión. El panel muestra nombres, dominios, rutas y categorías estimadas. La extensión 1.3.1 no transmite esa información a Franky Solutions ni a los proveedores de listas. En el formulario se debe distinguir el acceso local descrito en la política de cualquier recogida o transferencia externa que pregunte el campo. La desaparición del permiso del asistente no cambia el alcance del permiso de cookies.
+El panel utiliza localmente la dirección del documento activo, señales de su contenido y actividad de filtrado. El permiso de cookies permite acceder a cookies del sitio, incluidas las de sesión. El panel muestra nombres, dominios, rutas y categorías estimadas. La extensión procesa esa información localmente. En el formulario se debe distinguir el acceso local descrito en la política de cualquier recogida o transferencia externa que pregunte el campo.
 
 Las listas se descargan y compilan en el proceso de desarrollo. El ZIP incluye los datos ya compilados y la fuente del filtro regional para que se pueda reproducir. El navegador carga los conjuntos empaquetados. Revisa las certificaciones de uso limitado en ambas tiendas con la [política de la versión](../../PROTECTION.md) visible antes de enviar.
 
-## Texto para certificación
+## Instrucciones breves para Chrome
 
-Ghost Cookie 1.3.1 incorpora un filtro regional opcional de AdGuard para sitios en español y portugués. También añade diagnóstico por pestaña y explicaciones locales de los bloqueos y la reputación. Esta versión retiró el asistente anterior y su permiso de mensajería nativa. Se puede probar con sitios públicos y con cookies de un perfil de pruebas, sin credenciales.
+```text
+No account is required. Open https://d3ward.com/adblock and the Ghost Cookie popup. Choose "Pausar en este sitio", then "Reanudar y recargar". Reopen the popup and verify "Activa". In a test profile, open https://www.setcookie.net/, create a test cookie, and delete it in the popup. Open "Ajustes" to check the optional regional filter and installed list dates.
+```
+
+## Pasos de certificación para Edge
+
+Ghost Cookie 1.3.2 mejora la pausa por sitio, conserva el último recuento de bloqueos si el navegador limita las consultas y amplía la cobertura de EasyPrivacy para rutas específicas de medición. Se puede probar con sitios públicos y con cookies de un perfil de pruebas, sin credenciales.
 
 1. Entra en cualquier página HTTP o HTTPS y abre Ghost Cookie desde la barra de extensiones. Comprueba el dominio, el estado, la reputación y las métricas de la página.
 2. Abre **Ajustes → Protección**. Comprueba que **Filtro adicional para sitios en español y portugués** empieza desactivado en un perfil nuevo. Actívalo, verifica la fecha de AdGuard en **Listas instaladas** y vuelve a desactivarlo para comprobar el control. Recarga la página para volver a medir las peticiones de red.
-3. En el panel, abre **Este sitio no funciona** y pulsa **Pausar y recargar**. Vuelve a abrir el panel y verifica **En pausa en esta pestaña**. Pulsa **Reanudar y recargar**.
+3. En el panel, pulsa **Pausar en este sitio** y verifica **En pausa en este sitio**. Pulsa **Reanudar y recargar** y vuelve a abrir el panel para confirmar **Activa**. También puedes probar la pausa temporal desde **Este sitio no funciona**.
 4. Abre **Cookies** en un sitio con una cookie de prueba y elimina la cookie seleccionada. Confirma que desaparece del panel.
 5. Para pruebas reproducibles de bloqueo, reversión de filtros, cookies particionadas y phishing simulado en loopback, consulta la [matriz de pruebas de Ghost Cookie](https://github.com/fydearmas/GhostCookie/blob/main/TEST_PAGES.md).

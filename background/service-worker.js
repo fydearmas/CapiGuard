@@ -29,6 +29,7 @@ function webUrl(value) {
 }
 
 const recordKey = (tabId) => "document:" + tabId;
+const emptyDocument = (documentId) => ({ documentId, detections: [], hidden: 0 });
 
 function writeDocument(tabId, update) {
   const work = (documentWrites.get(tabId) ?? Promise.resolve()).catch(() => {}).then(update);
@@ -45,7 +46,7 @@ chrome.webNavigation.onCommitted.addListener(({ tabId, frameId, documentId, url 
   void queuePolicyChange(() => endVisitPause(tabId, webUrl(url)?.hostname)).catch(() => {});
   const key = recordKey(tabId);
   void writeDocument(tabId, () => webUrl(url)
-    ? chrome.storage.session.set({ [key]: { documentId, detections: [], hidden: 0 } })
+    ? chrome.storage.session.set({ [key]: emptyDocument(documentId) })
     : chrome.storage.session.remove(key)).catch(() => {});
 });
 
@@ -94,7 +95,7 @@ async function reportContent(sender, message) {
     const key = recordKey(tabId);
     const record = (await chrome.storage.session.get(key))[key];
     if (record && record.documentId !== site.documentId) return { ok: false };
-    const current = record ?? { documentId: site.documentId, detections: [], hidden: 0 };
+    const current = record ?? emptyDocument(site.documentId);
     const unique = new Map(current.detections.map((item) => [item.name, item]));
     const supplied = Array.isArray(message.detections) ? message.detections.slice(0, 100) : [];
     for (const item of supplied) {
@@ -114,25 +115,37 @@ async function reportContent(sender, message) {
   });
 }
 
-async function countBlocks(tabId) {
+async function countBlocks(site) {
+  let sources;
   try {
     // Chromium associates matches for a tab ID with its current document.
-    const { rulesMatchedInfo } = await chrome.declarativeNetRequest.getMatchedRules({ tabId });
-    const sources = Object.fromEntries(NETWORK_FILTERS.map((id) => [id, 0]));
+    const { rulesMatchedInfo } = await chrome.declarativeNetRequest.getMatchedRules({ tabId: site.tabId });
+    sources = Object.fromEntries(NETWORK_FILTERS.map((id) => [id, 0]));
     for (const { rule } of rulesMatchedInfo) {
       if (Object.hasOwn(sources, rule.rulesetId) && rule.ruleId < 1000000) sources[rule.rulesetId]++;
     }
-    return sources;
   } catch {
-    return null;
+    const last = (await readDocument(site))?.blockSources ?? null;
+    return { sources: last, stale: last !== null };
   }
+
+  await writeDocument(site.tabId, async () => {
+    if ((await getDocument(site.tabId))?.documentId !== site.documentId) return;
+    const key = recordKey(site.tabId);
+    const record = (await chrome.storage.session.get(key))[key];
+    if (record && record.documentId !== site.documentId) return;
+    const previous = record?.blockSources;
+    if (NETWORK_FILTERS.every(id => previous?.[id] === sources[id])) return;
+    await chrome.storage.session.set({ [key]: { ...(record ?? emptyDocument(site.documentId)), blockSources: sources } });
+  }).catch(() => {});
+  return { sources, stale: false };
 }
 
 async function siteSummary(site, protection) {
   const record = await readDocument(site);
   const policy = pagePolicy(protection, site.url.hostname, site.tabId);
-  const [blockSources, reputation, cookies] = await Promise.all([
-    countBlocks(site.tabId),
+  const [{ sources: blockSources, stale: blockCountStale }, reputation, cookies] = await Promise.all([
+    countBlocks(site),
     getReputation(site.url),
     getSiteCookies(site.tabId, site.url).catch(() => null)
   ]);
@@ -140,7 +153,7 @@ async function siteSummary(site, protection) {
   if (current?.documentId !== site.documentId) throw new Error("La página cambió. Actualiza el panel.");
   return {
     tabId: site.tabId, documentId: site.documentId, host: site.url.hostname,
-    pause: policy.pause, visitPaused: policy.visitPaused, filtering: policy.enabled, blockSources,
+    pause: policy.pause, visitPaused: policy.visitPaused, filtering: policy.enabled, blockSources, blockCountStale,
     blocked: blockSources ? Object.values(blockSources).reduce((total, count) => total + count, 0) : null,
     detections: record?.detections ?? [],
     hidden: policy.enabled ? (record?.hidden ?? 0) : 0,
@@ -181,7 +194,8 @@ async function updateContentPolicy() {
     const site = await getDocument(tab.id);
     if (!site) return;
     const policy = await contentPolicy(protection, site.url.hostname, site.tabId);
-    await chrome.tabs.sendMessage(tab.id, { action: "content:policy", ...policy }, { documentId: site.documentId });
+    // A frozen tab may not receive the update until it wakes up.
+    void chrome.tabs.sendMessage(tab.id, { action: "content:policy", ...policy }, { documentId: site.documentId }).catch(() => {});
   }));
 }
 
@@ -286,13 +300,17 @@ async function handle(message, sender) {
     case "popup:troubleshoot":
       return troubleshootSite(assertDocument(message.expected));
     case "popup:sitePause": {
-      const site = await currentSite(assertDocument(message.expected));
+      const expected = assertDocument(message.expected);
       if (typeof message.paused !== "boolean") return { ok: false };
+      let reloaded = false;
       await changePolicy(async () => {
-        await currentSite(message.expected);
+        const site = await currentSite(expected);
         await changeSitePause(site.url.hostname, message.paused);
+        if (message.reload !== true || message.paused) return;
+        if ((await getDocument(site.tabId))?.documentId !== site.documentId) return;
+        reloaded = await chrome.tabs.reload(site.tabId).then(() => true, () => false);
       });
-      return { ok: true };
+      return { ok: true, reloaded };
     }
     case "popup:clearCookies":
       assertDocument(message.expected);

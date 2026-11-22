@@ -5819,5 +5819,10 @@
   {"id":4987,"priority":1,"action":{"type":"block"},"condition":{"resourceTypes":["xmlhttprequest"],"urlFilter":"||posthog.com/*/?ip="}},
   {"id":4988,"priority":1,"action":{"type":"block"},"condition":{"resourceTypes":["xmlhttprequest"],"urlFilter":"||posthog.com/*/logs?"}},
   {"id":4989,"priority":1,"action":{"type":"block"},"condition":{"resourceTypes":["xmlhttprequest"],"urlFilter":"||video.mobile.yahoo.com/log|"}},
-  {"id":4990,"priority":1,"action":{"type":"block"},"condition":{"resourceTypes":["xmlhttprequest"],"urlFilter":"||zendesk.com/frontendevents/"}}
+  {"id":4990,"priority":1,"action":{"type":"block"},"condition":{"resourceTypes":["xmlhttprequest"],"urlFilter":"||zendesk.com/frontendevents/"}},
+  {"id":4991,"priority":1,"action":{"type":"block"},"condition":{"regexFilter":"^https?://[^/?#]+/\\.well-known/shopify/monorail(?:[/?]|$)","isUrlFilterCaseSensitive":true,"resourceTypes":["xmlhttprequest","ping"]}},
+  {"id":4992,"priority":1,"action":{"type":"block"},"condition":{"regexFilter":"^https?://[^/?#]+/_vercel/insights/script\\.js(?:[?]|$)","isUrlFilterCaseSensitive":true,"resourceTypes":["script"]}},
+  {"id":4993,"priority":1,"action":{"type":"block"},"condition":{"regexFilter":"^https?://[^/?#]+/_vercel/speed-insights/script\\.js(?:[?]|$)","isUrlFilterCaseSensitive":true,"resourceTypes":["script"]}},
+  {"id":4994,"priority":1,"action":{"type":"block"},"condition":{"regexFilter":"^https?://[^/?#]+/cdn-cgi/rum[?]","isUrlFilterCaseSensitive":true,"resourceTypes":["xmlhttprequest","ping"]}},
+  {"id":4995,"priority":1,"action":{"type":"block"},"condition":{"regexFilter":"^https?://[^/?#]+/cdn-cgi/rum$","isUrlFilterCaseSensitive":true,"resourceTypes":["xmlhttprequest","ping"]}}
 ]

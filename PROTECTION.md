@@ -1,8 +1,8 @@
-# Privacidad y permisos de Ghost Cookie 1.3.1
+# Privacidad y permisos de Ghost Cookie 1.3.2
 
-Si tu extensión todavía muestra la versión 1.3.0, consulta [la política de esa versión](https://github.com/fydearmas/GhostCookie/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
+Para versiones anteriores, consulta las políticas de [Ghost Cookie 1.3.1](https://github.com/fydearmas/GhostCookie/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md) y [Ghost Cookie 1.3.0](https://github.com/fydearmas/GhostCookie/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
 
-Ghost Cookie puede leer la actividad necesaria para aplicar filtros y gestionar cookies del sitio. Al abrir el popup, muestra los metadatos de cookies y el recuento de bloqueos de la página actual. La actividad se conserva en la sesión de Chrome y se descarta al cerrar la pestaña o terminar la sesión.
+Ghost Cookie puede leer la actividad necesaria para aplicar filtros y gestionar cookies del sitio. Al abrir el popup, muestra los metadatos de cookies y el recuento de bloqueos de la página actual. Si el navegador limita las consultas, la extensión conserva el último recuento por lista de ese documento. La actividad temporal del documento se descarta al navegar a otro documento, cerrar la pestaña o terminar la sesión del navegador.
 
 ## Permisos de Chrome
 

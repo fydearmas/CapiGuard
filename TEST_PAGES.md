@@ -23,13 +23,15 @@ El script usa el ZIP descomprimido, un servidor en loopback y un perfil temporal
 | L03 · Reputación | Portada HTTP y destino de la lista simulado en loopback | HTTP aparece como señal informativa. Navegar a una coincidencia de la lista abre el aviso local de phishing, con cero peticiones al destino de prueba. |
 | L04 · Cookies | Portada local y `localhost/cookies` | El popup borra una cookie de sesión. En la segunda página distingue cookies `HttpOnly` del mismo nombre por ruta y etiqueta la cookie particionada. Borrar una ruta conserva la otra. El borrado total elimina las cookies de la partición HTTP y conserva una cookie del mismo nombre en la partición HTTPS. |
 | L05 · Ajustes globales | Ajustes de Ghost Cookie | Desactivar protección muestra **En pausa global** y deshabilita todos los conjuntos activos. Reactivarla restaura las listas base y la preferencia regional. |
-| L06 · Contador de bloqueos | Portada local y dos páginas de control | Las dos coincidencias siguen en el contador al reconstruir el registro del documento. Una navegación nueva sin coincidencias muestra **0** y la consulta sin permiso temporal muestra **Sin datos**. |
+| L06 · Contador de bloqueos | Portada local y dos páginas de control | Las dos coincidencias siguen en el contador al reconstruir el registro del documento. Si falla la consulta de Chromium, el popup muestra el valor guardado con **Último recuento**. Una navegación nueva sin coincidencias muestra **0** y la consulta sin permiso temporal muestra **Sin datos**. |
 | L07 · Listas y pausas | Ajustes de Ghost Cookie | Las fechas coinciden con los metadatos en el ZIP. Reanudar un dominio deja la otra pausa en vigor. |
 | L08 · Diagnóstico temporal | Dos pestañas en la misma portada local | Pausar y recargar afecta solo a la pestaña elegida. Reanudar y recargar restaura el bloqueo. Visitar otro dominio termina la pausa y el aviso de phishing sigue activo. |
 | L09 · Filtro visual por dominio | Página local con un dominio de EasyList simulado | Se oculta el elemento con la clase de anuncio. El contenido principal y los elementos equivalentes de otros sitios permanecen visibles. |
 | L10 · Filtro regional | Página local con un dominio y un recurso de prueba de AdGuard | La lista comienza desactivada. Al activarla se aplica el selector y se bloquea la solicitud de prueba tras recargar. El popup atribuye la coincidencia a AdGuard. Cambiar la protección global conserva la preferencia. Desactivar el filtro regional restaura el elemento. |
+| L11 · Reanudación y recarga | Portada local con otra pestaña congelada | El popup confirma la pausa y la reanudación por sitio. **Reanudar y recargar** vuelve a cargar la pestaña activa con el filtro aplicado. |
+| L12 · Rutas de EasyPrivacy | Página local con rutas de medición y de control | Las solicitudes de Shopify, Vercel y Cloudflare se bloquean al coincidir con las rutas de medición. Las rutas parecidas y las búsquedas que incluyen esos textos siguen funcionando. |
 | M01 · Aislamiento | Wikipedia y HTTPBin en pestañas distintas | Pausa solo un sitio y confirma que el otro sigue activo. Crea una cookie ficticia en cada sitio de prueba y comprueba que borrarla en uno deja la del otro. Cambia de pestaña y verifica que no se mezclan las métricas. |
-| M02 · Actualización | Pausa un sitio en 1.3.0 y actualiza a 1.3.1 en el mismo perfil | Se conservan el ID, la pausa y la preferencia de clasificación de cookies. El filtro regional empieza desactivado en ese perfil. Para paquetes descomprimidos, reemplaza el contenido en la misma carpeta y pulsa **Recargar**. |
+| M02 · Actualización | Pausa un sitio y activa el filtro regional en 1.3.1. Actualiza a 1.3.2 en el mismo perfil. | Se conservan el ID, la pausa y las preferencias del filtro regional y de clasificación de cookies. Para paquetes descomprimidos, reemplaza el contenido en la misma carpeta y pulsa **Recargar**. |
 
 ### Ejecutar las pruebas locales
 
@@ -38,9 +40,9 @@ Desde la raíz del proyecto, con Node.js, Python y navegadores que admitan el pr
 ```sh
 npm test
 npm run build
-python3 -m zipfile -e dist/ghost-cookie-v1.3.1.zip dist/qa-1.3.1
-node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.3.1
-node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.3.1
+python3 -m zipfile -e dist/ghost-cookie-v1.3.2.zip dist/qa-1.3.2
+node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.3.2
+node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.3.2
 ```
 
 ### Regresión corregida en la 1.3.1
