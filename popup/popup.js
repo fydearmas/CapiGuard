@@ -1,18 +1,26 @@
+import { loadLanguage, localizePage, message } from "../utils/i18n.js";
+
+await loadLanguage();
+localizePage();
+
 const byId = (id) => document.getElementById(id);
 const labels = {
-  "insecure-http": "Conexión sin HTTPS",
-  "internationalized-domain": "El dominio contiene caracteres internacionales",
-  "lookalike-domain": "El dominio se parece al de una marca",
-  "known-threat": "Coincidencia con la lista local"
+  "insecure-http": message("riskInsecure"),
+  "internationalized-domain": message("riskInternational"),
+  "lookalike-domain": message("riskLookalike"),
+  "known-threat": message("riskLocalMatch")
 };
 const riskExplanation = {
-  known: "El dominio coincide con la lista local de PhishDestroy. Abre el sitio oficial antes de introducir datos.",
-  unavailable: "No se pudo consultar la lista local de PhishDestroy.",
-  review: "Son señales observadas en la dirección de la página. Verifica el dominio antes de iniciar sesión o pagar.",
-  none: "El dominio no coincide con sitios reportados en la lista instalada de PhishDestroy."
+  known: message("riskKnownHelp"),
+  unavailable: message("riskUnavailableHelp"),
+  review: message("riskReviewHelp"),
+  none: message("riskNoneHelp")
 };
-const listNames = { easylist: "EasyList", easyprivacy: "EasyPrivacy", tracker_rules: "Ghost Cookie", adguard_es_pt: "AdGuard Español/Portugués" };
-const categories = { Analytics: "Analítica", "Social Media": "Redes sociales", Advertising: "Publicidad" };
+const listNames = { easylist: "EasyList", easyprivacy: "EasyPrivacy", tracker_rules: "Ghost Cookie", adguard_es_pt: message("regionalName"),
+  privacy_medium: message("level_medium"), privacy_severe: message("level_severe") };
+const categories = { Analytics: message("analytics"), "Social Media": message("social"), Advertising: message("advertising") };
+const resourceForm = byId("resourceForm");
+const resourceDomain = byId("resourceDomain");
 const activityTab = byId("tabActivity");
 const cookiesTab = byId("tabCookies");
 const sitePause = byId("sitePause");
@@ -33,7 +41,7 @@ function status(element, text, tone = "") {
 async function request(action, fields = {}) {
   const response = await chrome.runtime.sendMessage({ action, ...fields });
   if (!response?.ok) {
-    throw new Error(response?.error || "Ghost Cookie no recibió una respuesta de Chrome.");
+    throw new Error(message(response?.errorKey ?? "errorNoResponse"));
   }
   return response;
 }
@@ -45,7 +53,9 @@ function updateButtons() {
   visitPause.disabled = busy;
   visitResume.disabled = busy;
   bulk.disabled = busy || !snapshot?.site?.cookies?.length;
-  for (const button of byId("cookiesList").querySelectorAll("button")) button.disabled = busy;
+  resourceDomain.disabled = busy;
+  byId("allowResource").disabled = busy;
+  for (const button of document.querySelectorAll("#cookiesList button, #allowedResources button")) button.disabled = busy;
 }
 
 function createRow(title, subtitle) {
@@ -64,49 +74,54 @@ function createRow(title, subtitle) {
 function render(response) {
   snapshot = response;
   const { site, protection } = response;
-  byId("currentSite").textContent = site?.host || "Sin página web activa";
+  byId("currentSite").textContent = site?.host || message("noActivePage");
   byId("siteDetails").hidden = !site;
   sitePause.hidden = !site || !protection.enabled || site.visitPaused;
   siteResumeReload.hidden = sitePause.hidden || !site?.pause;
   visitResume.hidden = !protection.enabled || !site?.visitPaused || Boolean(site.pause);
   byId("troubleshooting").hidden = !site?.filtering;
   const protectionStatus = byId("protectionStatus");
-  if (protection.partial) status(protectionStatus, "Estado de protección incompleto", "warn");
-  else if (!protection.enabled) status(protectionStatus, "En pausa global", "warn");
-  else if (site?.pause) status(protectionStatus, "En pausa en este sitio", "warn");
-  else if (site?.visitPaused) status(protectionStatus, "En pausa en esta pestaña", "warn");
-  else status(protectionStatus, "Activa", "good");
+  if (protection.partial) status(protectionStatus, message("protectionPartial"), "warn");
+  else if (!protection.enabled) status(protectionStatus, message("pausedGlobal"), "warn");
+  else if (site?.pause) status(protectionStatus, message("pausedSite"), "warn");
+  else if (site?.visitPaused) status(protectionStatus, message("pausedTab"), "warn");
+  else status(protectionStatus, message("active"), "good");
   byId("phishingActive").hidden = !protection.enabled || !(site?.pause || site?.visitPaused);
+  const currentLevel = byId("currentLevel");
+  currentLevel.hidden = !protection.enabled;
+  currentLevel.textContent = message("currentLevel", message("level_" + protection.privacyLevel));
+  byId("resourceExceptions").hidden = !site?.filtering || protection.privacyLevel !== "severe";
   if (!site) return;
+  renderResourceExceptions(site.resourceExceptions);
 
-  sitePause.textContent = site.pause && site.pause !== site.host ? "Reanudar " + site.pause
-    : site.pause ? "Reanudar en este sitio" : "Pausar en este sitio";
+  sitePause.textContent = site.pause && site.pause !== site.host ? message("resumeDomain", site.pause)
+    : site.pause ? message("resumeSite") : message("sitePause");
   const blocked = byId("trackersBlocked");
-  blocked.textContent = site.blocked ?? "Sin datos";
+  blocked.textContent = site.blocked ?? message("noData");
   blocked.parentElement.toggleAttribute("data-unavailable", site.blocked === null);
   byId("blockCountStale").hidden = !site.blockCountStale;
-  blocked.title = site.blocked === null ? "El navegador aún no ofrece datos de bloqueo para esta página."
-    : site.blockCountStale ? "El navegador no pudo actualizar el recuento de esta página." : "";
+  blocked.title = site.blocked === null ? message("noDataHelp")
+    : site.blockCountStale ? message("staleDataHelp") : "";
   byId("trackersDetected").textContent = site.detections.length;
   byId("elementsHidden").textContent = site.hidden;
   byId("cookiesCount").textContent = site.cookies?.length ?? "—";
 
   byId("activityExplanation").textContent = site.filtering
-    ? "Los bloqueos cuentan solicitudes de red. Las detecciones señalan rastreadores vistos en la página y el filtro visual oculta elementos."
-    : "El filtrado de anuncios y rastreadores está en pausa para esta página.";
+    ? message("activityHelp")
+    : message("activityPaused");
   const sources = Object.entries(listNames)
     .filter(([id]) => site.blockSources?.[id] > 0)
     .map(([id, name]) => `${name} ${site.blockSources[id]}`);
   const blockSources = byId("blockSources");
-  blockSources.textContent = sources.length ? `Bloqueos por lista · ${sources.join(" · ")}` : "";
+  blockSources.textContent = sources.length ? message("blocksByList", sources.join(" · ")) : "";
   blockSources.hidden = !sources.length;
 
   const { threat, indicators } = site.reputation;
   const risk = byId("riskStatus");
-  if (threat === "known") status(risk, "Sitio reportado", "bad");
-  else if (threat === "unavailable") status(risk, "Lista local no disponible", "warn");
-  else if (indicators.length) status(risk, "Señales para revisar", "warn");
-  else status(risk, "Sin amenazas conocidas");
+  if (threat === "known") status(risk, message("siteReported"), "bad");
+  else if (threat === "unavailable") status(risk, message("riskUnavailable"), "warn");
+  else if (indicators.length) status(risk, message("riskReview"), "warn");
+  else status(risk, message("riskNone"));
   const riskKey = threat === "none" && indicators.length ? "review" : threat;
   byId("riskExplanation").textContent = riskExplanation[riskKey];
   byId("riskIndicators").replaceChildren(...indicators.filter((key) => labels[key]).map((key) => {
@@ -117,27 +132,50 @@ function render(response) {
 
   byId("trackerEmpty").hidden = site.detections.length > 0;
   byId("trackerEmpty").textContent = site.filtering
-    ? "Sin rastreadores detectados."
-    : "La detección de rastreadores está en pausa.";
+    ? message("noTrackers")
+    : message("trackerPaused");
   byId("trackerList").replaceChildren(...site.detections.map(({ name, category, domains }) => {
-    const source = domains?.length ? domains.join(", ") : "Código en la página";
+    const source = domains?.length ? domains.join(", ") : message("pageCode");
     return createRow(name, `${categories[category] ?? category} · ${source}`);
   }));
 
   byId("cookieEmpty").hidden = Boolean(site.cookies?.length);
-  byId("cookieEmpty").textContent = site.cookies ? "Sin cookies de este sitio." : "Chrome no pudo consultar estas cookies.";
+  byId("cookieEmpty").textContent = site.cookies ? message("noCookies") : message("cookiesUnavailable");
   byId("cookiesList").replaceChildren(...(site.cookies ?? []).map((cookie) => {
-    const parts = [cookie.domain + cookie.path, cookie.category, cookie.partitioned && "Particionada"];
+    const parts = [cookie.domain + cookie.path, cookie.category && message("cookie_" + cookie.category), cookie.partitioned && message("partitioned")];
     const row = createRow(cookie.name, parts.filter(Boolean).join(" · "));
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "button danger";
-    remove.textContent = "Eliminar";
-    remove.setAttribute("aria-label", "Eliminar cookie " + cookie.name);
+    remove.textContent = message("delete");
+    remove.setAttribute("aria-label", message("deleteCookieName", cookie.name));
     remove.addEventListener("click", () => void deleteCookies(cookie.id));
     row.append(remove);
     return row;
   }));
+}
+
+function renderResourceExceptions(domains) {
+  byId("allowedResources").replaceChildren(...domains.map((domain) => {
+    const item = document.createElement("li");
+    const name = document.createElement("span");
+    name.textContent = domain;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "button quiet";
+    remove.textContent = message("revokeResource");
+    remove.setAttribute("aria-label", message("revokeResourceDomain", domain));
+    remove.addEventListener("click", () =>
+      void operate(() => updateResourceException(domain, false)).then(() => resourceDomain.focus()));
+    item.append(name, remove);
+    return item;
+  }));
+}
+
+async function updateResourceException(domain, allow) {
+  await request("popup:resourceException", { expected: currentDocument(), domain, allow });
+  await load();
+  status(byId("notice"), message("reloadToApply"));
 }
 
 async function load() {
@@ -170,8 +208,8 @@ async function deleteCookies(id) {
   return operate(async () => {
     const result = await request("popup:clearCookies", { expected: currentDocument(), id });
     await load();
-    const detail = result.removed === 1 ? "Se eliminó 1 cookie." : "Cookies eliminadas: " + result.removed + ".";
-    status(byId("notice"), result.remaining ? detail + " Aún quedan " + result.remaining + " de las seleccionadas." : detail,
+    const detail = result.removed === 1 ? message("oneCookieRemoved") : message("cookiesRemoved", String(result.removed));
+    status(byId("notice"), result.remaining ? detail + " " + message("cookiesRemaining", String(result.remaining)) : detail,
       result.remaining ? "warn" : "good");
     cookiesTab.focus();
   });
@@ -210,7 +248,7 @@ for (const button of [sitePause, siteResumeReload]) {
       return;
     }
     await load();
-    status(byId("notice"), "Recarga la página para aplicar el cambio desde el inicio.");
+    status(byId("notice"), message("reloadToApply"));
   }));
 }
 for (const button of [visitPause, visitResume]) {
@@ -219,6 +257,13 @@ for (const button of [visitPause, visitResume]) {
     window.close();
   }));
 }
+resourceForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  void operate(async () => {
+    await updateResourceException(resourceDomain.value, true);
+    resourceForm.reset();
+  });
+});
 bulk.addEventListener("click", () => {
   confirmCookies.returnValue = "";
   confirmCookies.showModal();

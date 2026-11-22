@@ -11,65 +11,79 @@
   <main class="popup-shell">
     <header class="topbar">
       <div class="wordmark"><img src="../icons/icon48.png" width="30" height="30" alt="">Ghost Cookie</div>
-      <button id="openSettings" class="button quiet">Ajustes</button>
+      <button id="openSettings" data-i18n="settings" class="button quiet">Ajustes</button>
     </header>
 
     <section class="site-card" aria-labelledby="protectionStatus">
-      <p class="section-label">Protección</p>
-      <h1 id="protectionStatus" class="status" aria-live="polite">Comprobando…</h1>
+      <p class="section-label" data-i18n="protection">Protección</p>
+      <h1 id="protectionStatus" data-i18n="checking" class="status" aria-live="polite">Comprobando…</h1>
+      <p id="currentLevel" class="muted" hidden></p>
       <p id="currentSite" class="current-site"></p>
-      <p id="phishingActive" class="muted" hidden>Los avisos de phishing siguen activos.</p>
+      <p id="phishingActive" data-i18n="phishingActive" class="muted" hidden>Los avisos de phishing siguen activos.</p>
       <div class="site-actions">
-        <button id="sitePause" class="button primary" hidden>Pausar en este sitio</button>
-        <button id="siteResumeReload" class="button quiet" hidden>Reanudar y recargar</button>
-        <button id="visitResume" class="button primary" hidden>Reanudar y recargar</button>
-        <button id="refresh" class="button quiet">Actualizar</button>
+        <button id="sitePause" data-i18n="sitePause" class="button primary" hidden>Pausar en este sitio</button>
+        <button id="siteResumeReload" data-i18n="resumeReload" class="button quiet" hidden>Reanudar y recargar</button>
+        <button id="visitResume" data-i18n="resumeReload" class="button primary" hidden>Reanudar y recargar</button>
+        <button id="refresh" data-i18n="refresh" class="button quiet">Actualizar</button>
       </div>
       <details id="troubleshooting" class="troubleshooting" hidden>
-        <summary>Este sitio no funciona</summary>
-        <p class="muted">Prueba a recargar esta pestaña con el filtrado en pausa. Puedes reanudarlo aquí. La pausa termina al salir del dominio o cerrar la pestaña.</p>
+        <summary data-i18n="troubleshoot">Este sitio no funciona</summary>
+        <p class="muted" data-i18n="troubleshootHelp">Prueba a recargar esta pestaña con el filtrado en pausa. Puedes reanudarlo aquí. La pausa termina al salir del dominio o cerrar la pestaña.</p>
         <div class="site-actions">
-          <button id="visitPause" class="button quiet">Pausar y recargar</button>
-          <a class="button quiet" href="https://github.com/fydearmas/GhostCookie/issues/new" target="_blank" rel="noopener noreferrer">Reportar problema</a>
+          <button id="visitPause" data-i18n="pauseReload" class="button quiet">Pausar y recargar</button>
+          <a class="button quiet" href="https://github.com/fydearmas/GhostCookie/issues/new" target="_blank" rel="noopener noreferrer" data-i18n="reportProblem">Reportar problema</a>
         </div>
+      </details>
+      <details id="resourceExceptions" class="troubleshooting" hidden>
+        <summary data-i18n="resourceExceptions">Permitir un recurso externo</summary>
+        <p id="resourceHelp" class="muted" data-i18n="resourceHelp">El permiso termina al cambiar de sitio o cerrar esta pestaña.</p>
+        <form id="resourceForm">
+          <label for="resourceDomain" data-i18n="resourceDomain">Dominio del recurso</label>
+          <div class="resource-input">
+            <input id="resourceDomain" type="text" placeholder="cdn.ejemplo.com" data-i18n-placeholder="resourceExample"
+              aria-describedby="resourceHelp" required maxlength="254" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button id="allowResource" class="button quiet" data-i18n="allowOnce">Permitir</button>
+          </div>
+        </form>
+        <ul id="allowedResources" class="data-list"></ul>
       </details>
     </section>
 
     <div id="siteDetails" hidden>
-      <dl class="metrics" aria-label="Actividad de esta página">
+      <dl class="metrics" aria-label="Actividad de esta página" data-i18n-aria-label="pageActivity">
         <div>
-          <dt>Solicitudes bloqueadas</dt>
+          <dt data-i18n="blockedRequests">Solicitudes bloqueadas</dt>
           <dd data-unavailable>
-            <span id="trackersBlocked">Sin datos</span>
-            <small id="blockCountStale" hidden>Último recuento</small>
+            <span id="trackersBlocked" data-i18n="noData">Sin datos</span>
+            <small id="blockCountStale" data-i18n="lastCount" hidden>Último recuento</small>
           </dd>
         </div>
-        <div><dt>Rastreadores detectados</dt><dd id="trackersDetected">—</dd></div>
-        <div><dt>Elementos filtrados</dt><dd id="elementsHidden">—</dd></div>
+        <div><dt data-i18n="detectedTrackers">Rastreadores detectados</dt><dd id="trackersDetected">—</dd></div>
+        <div><dt data-i18n="filteredElements">Elementos filtrados</dt><dd id="elementsHidden">—</dd></div>
       </dl>
 
       <section id="reputation" class="reputation-card" aria-labelledby="riskTitle">
-        <h2 id="riskTitle">Reputación del sitio</h2>
+        <h2 id="riskTitle" data-i18n="siteReputation">Reputación del sitio</h2>
         <p id="riskStatus" class="status"></p>
         <ul id="riskIndicators" class="signals"></ul>
         <p id="riskExplanation" class="muted"></p>
       </section>
 
-      <div class="tab-list" role="tablist" aria-label="Detalles del sitio">
-        <button id="tabActivity" role="tab" type="button" aria-selected="true" aria-controls="activityPanel">Actividad</button>
-        <button id="tabCookies" role="tab" type="button" aria-selected="false" aria-controls="cookiesPanel" tabindex="-1">Cookies <span id="cookiesCount">—</span></button>
+      <div class="tab-list" role="tablist" aria-label="Detalles del sitio" data-i18n-aria-label="siteDetails">
+        <button id="tabActivity" data-i18n="activity" role="tab" type="button" aria-selected="true" aria-controls="activityPanel">Actividad</button>
+        <button id="tabCookies" role="tab" type="button" aria-selected="false" aria-controls="cookiesPanel" tabindex="-1"><span data-i18n="cookies">Cookies</span> <span id="cookiesCount">—</span></button>
       </div>
       <section id="activityPanel" role="tabpanel" tabindex="0" aria-labelledby="tabActivity">
         <p id="activityExplanation" class="muted"></p>
         <p id="blockSources" class="muted" hidden></p>
-        <h2 class="activity-heading">Rastreadores detectados</h2>
-        <p id="trackerEmpty" class="muted">Sin rastreadores detectados.</p>
+        <h2 class="activity-heading" data-i18n="detectedTrackers">Rastreadores detectados</h2>
+        <p id="trackerEmpty" data-i18n="noTrackers" class="muted">Sin rastreadores detectados.</p>
         <ul id="trackerList" class="data-list"></ul>
       </section>
       <section id="cookiesPanel" role="tabpanel" tabindex="0" aria-labelledby="tabCookies" hidden>
         <div class="panel-heading">
-          <p class="muted">Cookies de este sitio</p>
-          <button id="clearAllCookies" class="button danger" disabled>Eliminar todas</button>
+          <p class="muted" data-i18n="siteCookies">Cookies de este sitio</p>
+          <button id="clearAllCookies" data-i18n="deleteAll" class="button danger" disabled>Eliminar todas</button>
         </div>
         <p id="cookieEmpty" class="muted"></p>
         <ul id="cookiesList" class="data-list"></ul>
@@ -79,11 +93,11 @@
   </main>
   <dialog id="confirmCookies" aria-labelledby="confirmTitle">
     <form method="dialog">
-      <h2 id="confirmTitle">¿Eliminar todas las cookies?</h2>
-      <p class="muted">Puede que tengas que volver a iniciar sesión en este sitio.</p>
+      <h2 id="confirmTitle" data-i18n="deleteAllQuestion">¿Eliminar todas las cookies?</h2>
+      <p class="muted" data-i18n="reloginHelp">Puede que tengas que volver a iniciar sesión en este sitio.</p>
       <div class="form-actions">
-        <button value="cancel" class="button" autofocus>Cancelar</button>
-        <button value="delete" class="button danger">Eliminar cookies</button>
+        <button value="cancel" data-i18n="cancel" class="button" autofocus>Cancelar</button>
+        <button value="delete" data-i18n="deleteCookies" class="button danger">Eliminar cookies</button>
       </div>
     </form>
   </dialog>

@@ -1,4 +1,5 @@
-import { classifyCookie, getCategoryInfo } from "../utils/cookie-classifier.js";
+import { LocalizedError } from "../utils/i18n.js";
+import { classifyCookie } from "../utils/cookie-classifier.js";
 
 function cookieIdentity(cookie) {
   return JSON.stringify([
@@ -14,7 +15,7 @@ export async function getSiteCookies(tabId, url) {
     chrome.cookies.getPartitionKey({ tabId, frameId: 0 }).catch(() => null)
   ]);
   const storeId = stores.find((store) => store.tabIds.includes(tabId))?.id;
-  if (storeId === undefined) throw new Error("Chrome no encontró el almacén de cookies de esta pestaña.");
+  if (storeId === undefined) throw new LocalizedError("errorCookieStore");
 
   const partition = partitionResult?.partitionKey;
   // Use the browser's site boundary for parent-domain cookies, then keep only
@@ -41,7 +42,7 @@ export function summarizeCookies(cookies, classify) {
     domain: cookie.domain,
     path: cookie.path,
     partitioned: Boolean(cookie.partitionKey),
-    category: classify ? getCategoryInfo(classifyCookie(cookie.name)).label : null
+    category: classify ? classifyCookie(cookie.name) : null
   })).sort((a, b) => a.name.localeCompare(b.name));
 }
 

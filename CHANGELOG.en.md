@@ -1,0 +1,20 @@
+# Ghost Cookie 1.4.0 release notes
+
+[Español](CHANGELOG.md) · **English** · [Português (Brasil)](CHANGELOG.pt-BR.md)
+
+November 22, 2026
+
+- Three cumulative protection levels. Moderate keeps the base filters. Medium expands coverage of analytics, diagnostics, and session replay, and removes tracking parameters from some links. Strict also blocks third-party resources.
+- Strict can temporarily allow an exact resource domain for a specific tab. Known ad and tracker rules retain their priority. Phishing warnings are available at all three active levels.
+- The popup, Settings, and phishing warning are available in Spanish, English, and Brazilian Portuguese. Choose an interface language in Settings or follow the browser. Settings displays the signature of Frank Yasel de Armas Mora and links to Franky Solutions.
+- Chrome and Edge verification covers the three levels, all three languages, and manual language switching.
+- Updated EasyList and EasyPrivacy to revision `9d6443fa1d17` and PhishDestroy to `f9bb10a6f9b2`. The regional AdGuard revision is unchanged. The network lists were rebuilt with the priorities used by the new levels.
+
+| List | Added | Removed |
+| --- | ---: | ---: |
+| EasyList network rules | 1268 | 1 |
+| EasyPrivacy network rules | 62 | 12 |
+| Visual filters | 39 | 7 |
+| PhishDestroy | 1209 | 1846 |
+
+[Full release history in Spanish](CHANGELOG.md)

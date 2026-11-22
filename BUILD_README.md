@@ -1,5 +1,7 @@
 # Empaquetar Ghost Cookie
 
+**Español** · [English](BUILD_README.en.md) · [Português (Brasil)](BUILD_README.pt-BR.md)
+
 Desde la raíz del repositorio, con Node.js y Python 3.10 o posterior:
 
 ~~~sh
@@ -16,7 +18,7 @@ Para una instalación de desarrollo, extrae el ZIP y carga la carpeta en el nave
 npm test
 ~~~
 
-`npm test` ejecuta las pruebas unitarias y comprueba que el filtro regional se puede reproducir con la fuente incluida. En Linux, `bash scripts/verify-extension.sh` también empaqueta el ZIP y ejecuta las pruebas de navegador en perfiles temporales de Chrome y Edge. Estas cubren la pausa y la recarga, el último recuento disponible, el bloqueo de rutas de medición, la gestión de cookies y el aviso de phishing simulado.
+`npm test` ejecuta las pruebas unitarias y comprueba que el filtro regional se puede reproducir con la fuente incluida. En Linux, `bash scripts/verify-extension.sh` también empaqueta el ZIP y ejecuta las pruebas de navegador en perfiles temporales de Chrome y Edge. Estas cubren la pausa y la recarga, el último recuento disponible, el bloqueo de rutas de medición, la gestión de cookies y el aviso de phishing simulado. También comprueban los tres niveles, la limpieza de enlaces, el alcance de las excepciones de Severa y los catálogos en español, inglés y portugués de Brasil y el cambio de idioma desde Ajustes.
 
 La [matriz de páginas de prueba](TEST_PAGES.md) incluye casos públicos y comprobaciones locales reproducibles para Chrome y Edge.
 

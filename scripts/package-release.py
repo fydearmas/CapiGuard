@@ -9,16 +9,19 @@ VERSION = MANIFEST["version"]
 DIST = ROOT / "dist"
 GUARANTEED_STATIC_RULES = 30_000
 EXTENSION = {
-    "manifest.json", "_locales/es/messages.json", "LICENSE",
+    "manifest.json", "LICENSE",
+    *(f"_locales/{locale}/messages.json" for locale in ("es", "en", "pt_BR")),
     "background/service-worker.js", "background/protection.js",
     "background/reputation.js", "background/site-cookies.js",
     "popup/popup.html", "popup/popup.js", "popup/popup.css", "popup/theme.css",
     "options/options.html", "options/options.js", "options/options.css",
     "content/content.js", "content/youtube-adblocker.js",
-    "utils/cookie-classifier.js", "reputation/warning.html",
+    "utils/cookie-classifier.js", "utils/i18n.js", "reputation/warning.html", "reputation/warning.js",
     "reputation/PHISHDESTROY-LICENSE.txt", "reputation/source.json",
-    "rules/THIRD_PARTY_NOTICES.md", "rules/easylist.lock.json",
-    "rules/adguard-es-pt/README.md", "rules/adguard-es-pt/LICENSE.txt", "rules/adguard-es-pt/source.txt",
+    "rules/THIRD_PARTY_NOTICES.md", "rules/THIRD_PARTY_NOTICES.en.md", "rules/THIRD_PARTY_NOTICES.pt-BR.md",
+    "rules/easylist.lock.json",
+    "rules/adguard-es-pt/README.md", "rules/adguard-es-pt/README.en.md", "rules/adguard-es-pt/README.pt-BR.md",
+    "rules/adguard-es-pt/LICENSE.txt", "rules/adguard-es-pt/source.txt",
     "rules/adguard-es-pt/source.json", "rules/adguard-es-pt/cosmetic.json",
     "scripts/compile-regional.mjs", "scripts/filter-compiler.mjs",
     *MANIFEST["icons"].values(),

@@ -1,11 +1,19 @@
+import { loadLanguage, localizePage, message } from "../utils/i18n.js";
+
+const savedLanguage = await loadLanguage();
+localizePage();
+
 const byId = (id) => document.getElementById(id);
 const globalProtection = byId("globalProtection");
 const classification = byId("classifyCookies");
+const level = byId("privacyLevel");
+const language = byId("interfaceLanguage");
+const levelHelp = byId("levelHelp");
 const regional = byId("regionalProtection");
 const resetPauses = byId("resetPauses");
 const pausedSites = byId("pausedSites");
 const pausedSummary = byId("pausedSummary");
-const listDateFormat = new Intl.DateTimeFormat("es", { dateStyle: "medium", timeZone: "UTC" });
+const listDateFormat = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: "medium", timeZone: "UTC" });
 function status(element, text, tone = "") {
   element.textContent = text;
   element.dataset.tone = tone;
@@ -13,7 +21,7 @@ function status(element, text, tone = "") {
 
 async function request(action, fields = {}) {
   const response = await chrome.runtime.sendMessage({ action, ...fields });
-  if (!response?.ok) throw new Error(response?.error || "Ghost Cookie no recibió una respuesta de Chrome.");
+  if (!response?.ok) throw new Error(message(response?.errorKey ?? "errorNoResponse"));
   return response;
 }
 
@@ -27,11 +35,14 @@ function renderProtection(protection) {
   globalProtection.indeterminate = protection.partial;
   classification.checked = protection.classifyCookies;
   regional.checked = protection.regionalPreferred;
+  level.value = protection.privacyLevelPreferred;
+  levelHelp.textContent = message("help_" + level.value);
+  level.disabled = false;
   globalProtection.disabled = false;
   classification.disabled = false;
   regional.disabled = false;
   resetPauses.disabled = protection.pausedSites.length === 0;
-  pausedSummary.textContent = "Sitios en pausa (" + protection.pausedSites.length + ")";
+  pausedSummary.textContent = message("pausedSitesCount", String(protection.pausedSites.length));
   byId("pausedEmpty").hidden = protection.pausedSites.length !== 0;
   pausedSites.replaceChildren(...protection.pausedSites.map((site, index) => {
     const item = document.createElement("li");
@@ -40,10 +51,10 @@ function renderProtection(protection) {
     const resume = document.createElement("button");
     resume.type = "button";
     resume.className = "button quiet";
-    resume.textContent = "Reanudar";
-    resume.setAttribute("aria-label", "Reanudar " + site);
+    resume.textContent = message("resume");
+    resume.setAttribute("aria-label", message("resumeDomain", site));
     resume.addEventListener("click", async () => {
-      await changeProtection("settings:resumeSite", { domain: site }, "Se quitó la pausa de " + site + ".");
+      await changeProtection("settings:resumeSite", { domain: site }, message("resumedDomain", site));
       const remaining = pausedSites.querySelectorAll("button");
       (remaining[index] ?? remaining[index - 1] ?? pausedSummary).focus();
     });
@@ -56,6 +67,7 @@ async function changeProtection(action, fields, confirmation) {
   globalProtection.disabled = true;
   classification.disabled = true;
   regional.disabled = true;
+  level.disabled = true;
   resetPauses.disabled = true;
   for (const button of pausedSites.querySelectorAll("button")) button.disabled = true;
   const target = byId("protectionStatus");
@@ -78,21 +90,38 @@ async function showListDate(id, path, key) {
     const metadata = await response.json();
     element.textContent = listDateFormat.format(new Date(metadata[key]));
   } catch {
-    element.textContent = "Fecha no disponible";
+    element.textContent = message("dateUnavailable");
   }
 }
+
+language.value = savedLanguage;
+language.disabled = false;
+language.addEventListener("change", async () => {
+  language.disabled = true;
+  try {
+    await chrome.storage.local.set({ interfaceLanguage: language.value });
+    location.reload();
+  } catch {
+    language.value = savedLanguage;
+    language.disabled = false;
+    status(byId("languageStatus"), message("languageSaveError"), "warn");
+  }
+});
 
 byId("version").textContent = chrome.runtime.getManifest().version;
 globalProtection.addEventListener("change", () => void changeProtection("settings:global", {
   enabled: globalProtection.checked
-}, globalProtection.checked ? "Protección activada." : "Protección en pausa."));
+}, message(globalProtection.checked ? "protectionEnabled" : "protectionPaused")));
+level.addEventListener("change", () => void changeProtection("settings:level", {
+  level: level.value
+}, message("levelSaved")));
 regional.addEventListener("change", () => void changeProtection("settings:regional", {
   enabled: regional.checked
-}, regional.checked ? "Preferencia activada. Se aplica cuando la protección global está activa." : "Filtro regional desactivado."));
+}, message(regional.checked ? "regionalEnabled" : "regionalDisabled")));
 classification.addEventListener("change", () => void changeProtection("settings:classification", {
   enabled: classification.checked
-}, "Preferencia guardada."));
-resetPauses.addEventListener("click", () => void changeProtection("settings:resetPauses", {}, "Se reanudaron todos los sitios."));
+}, message("preferenceSaved")));
+resetPauses.addEventListener("click", () => void changeProtection("settings:resetPauses", {}, message("allSitesResumed")));
 void showListDate("easyListDate", "rules/easylist.lock.json", "revisionUtc");
 void showListDate("regionalListDate", "rules/adguard-es-pt/source.json", "revisionUtc");
 void showListDate("phishListDate", "reputation/source.json", "snapshotDate");

@@ -1,20 +1,25 @@
-# Ficha y envío de Ghost Cookie 1.3.2
+# Ficha y envío de Ghost Cookie 1.4.0
 
-La actualización se carga en las fichas existentes. Usa `dist/ghost-cookie-v1.3.2.zip` en ambas tiendas y comprueba su suma con `dist/ghost-cookie-v1.3.2-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
+**Español** · [English](LISTING.en.md) · [Português (Brasil)](LISTING.pt-BR.md)
+
+La actualización se carga en las fichas existentes. Usa `dist/ghost-cookie-v1.4.0.zip` en ambas tiendas y comprueba su suma con `dist/ghost-cookie-v1.4.0-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
 
 ## Identidad y enlaces
 
 | Campo | Valor |
 | --- | --- |
 | Nombre | Ghost Cookie |
-| Idioma de la ficha | Español (`es`) |
-| Versión del paquete | `1.3.2` |
+| Idiomas del paquete y de la ficha | Español (`es`, predeterminado), inglés (`en`) y portugués de Brasil (`pt_BR`) |
+| Versión del paquete | `1.4.0` |
 | Página del proyecto | `https://github.com/fydearmas/GhostCookie` |
+| Sitio del desarrollador | `https://frankysolutions.com.br/` |
 | Soporte | `https://github.com/fydearmas/GhostCookie/issues` |
 | Política de privacidad | `https://github.com/fydearmas/GhostCookie/blob/main/PROTECTION.md` |
 | Código y licencia del filtro regional | `https://github.com/fydearmas/GhostCookie/tree/main/rules/adguard-es-pt` |
 
 [Chrome Web Store Developer Dashboard de Ghost Cookie](https://chrome.google.com/webstore/devconsole/879ab13b-c40b-44f5-b219-31e9b5bbbade/ndpnnfnhkddkjjjoekljpjiomlppbcmh/edit) · [Microsoft Partner Center de Ghost Cookie](https://partner.microsoft.com/en-us/dashboard/microsoftedge/f2224d70-5d0c-4332-8778-24f21c9ce910/packages/dashboard)
+
+Las capturas de Ajustes de 1280 × 800 están en [español](settings-es.png), [inglés](settings-en.png) y [portugués de Brasil](settings-pt-BR.png).
 
 ## Texto de la ficha
 
@@ -24,26 +29,48 @@ Bloquea anuncios y rastreadores, gestiona cookies y recibe avisos locales de phi
 
 ### Descripción larga en español
 
-Ghost Cookie reduce la publicidad y el rastreo en Chrome y Microsoft Edge con listas de bloqueo que el navegador aplica en el equipo. Usa EasyList y EasyPrivacy para bloquear solicitudes y ocultar elementos publicitarios. EasyPrivacy incluye rutas específicas de medición de Shopify, Vercel y Cloudflare. En Ajustes puedes activar el filtro adicional AdGuard Español/Portugués para sitios en español y portugués.
+Ghost Cookie bloquea anuncios y rastreadores en Chrome y Microsoft Edge y te avisa si un destino está en la lista local de phishing de PhishDestroy. El navegador aplica las listas en tu equipo.
 
-El panel distingue las solicitudes bloqueadas, los rastreadores detectados y los elementos ocultos. Cuando el navegador limita las consultas, muestra el último recuento válido de la página. También muestra las cookies del sitio y te permite eliminar las que selecciones. Puedes pausar el filtrado por sitio o por pestaña y usar **Reanudar y recargar** para volver a cargar la pestaña actual con la protección activa.
+- **Moderada** (predeterminada) bloquea anuncios y rastreadores conocidos con EasyList, EasyPrivacy y reglas de Ghost Cookie. Puedes añadir el filtro regional AdGuard Español/Portugués.
+- **Media** amplía el bloqueo de analítica, diagnósticos y grabaciones de sesión. Quita parámetros de rastreo de algunos enlaces.
+- **Severa** bloquea además recursos externos de terceros. Si un recurso es necesario, puedes permitir su dominio para la pestaña actual.
 
-Si una navegación coincide con la lista local de PhishDestroy, Ghost Cookie muestra un aviso de phishing antes de contactar con el destino. La pausa del filtrado por sitio o pestaña conserva esos avisos. Los filtros, la consulta de reputación y las explicaciones del panel se procesan en el navegador. Ajustes muestra la fecha de las listas instaladas.
+El panel separa los bloqueos de red, las detecciones y los elementos ocultos. También te permite eliminar las cookies del sitio. Puedes pausar el filtrado por sitio o por pestaña sin perder los avisos de phishing. Ajustes incluye las fechas de las listas instaladas. El panel, los ajustes y los avisos están disponibles en español, inglés y portugués de Brasil. Puedes elegir el idioma en Ajustes o usar el del navegador.
+
+### Descripción larga en inglés
+
+Ghost Cookie blocks ads and trackers in Chrome and Microsoft Edge and warns you when a destination matches the local PhishDestroy phishing list. Your browser applies the lists on your device.
+
+- **Moderate** (default) blocks ads and known trackers with EasyList, EasyPrivacy, and Ghost Cookie rules. You can add AdGuard's Spanish and Portuguese regional filter.
+- **Medium** expands blocking for analytics, diagnostics, and session replay. It removes tracking parameters from some links.
+- **Strict** also blocks third-party resources. You can allow a required resource's domain in the current tab.
+
+The popup separates network blocks, tracker detections, and hidden elements. You can also delete the site's cookies. You can pause filtering for a site or tab and still receive phishing warnings. Settings shows the dates of the installed lists. The popup, settings, and warnings are available in Spanish, English, and Brazilian Portuguese. Choose an interface language in Settings or follow your browser language.
+
+### Descripción larga en portugués de Brasil
+
+O Ghost Cookie bloqueia anúncios e rastreadores no Chrome e no Microsoft Edge e avisa quando um destino consta na lista local de phishing do PhishDestroy. O navegador aplica as listas no seu dispositivo.
+
+- **Moderada** (padrão) bloqueia anúncios e rastreadores conhecidos com EasyList, EasyPrivacy e regras do Ghost Cookie. Você pode adicionar o filtro regional do AdGuard para espanhol e português.
+- **Média** amplia o bloqueio de análise, diagnósticos e gravações de sessão. Remove parâmetros de rastreamento de alguns links.
+- **Rigorosa** também bloqueia recursos de terceiros. Você pode liberar o domínio de um recurso necessário na aba atual.
+
+O painel separa os bloqueios de rede, os rastreadores detectados e os elementos ocultos. Você também pode excluir os cookies do site. É possível pausar a filtragem por site ou aba e continuar recebendo alertas de phishing. As configurações exibem as datas das listas instaladas. O painel, as configurações e os alertas estão disponíveis em espanhol, inglês e português do Brasil. Você pode escolher o idioma nas Configurações ou usar o idioma do navegador.
 
 ### Finalidad única para Privacidad
 
 Proteger la privacidad al navegar mediante el bloqueo local de anuncios y rastreadores, la gestión de cookies del sitio activo y avisos de destinos reportados por phishing.
 
-### Novedades de la versión 1.3.2
+### Novedades de la versión 1.4.0
 
-Ghost Cookie vuelve a activar la protección aunque haya pestañas congeladas en segundo plano. La pausa por sitio ofrece **Reanudar y recargar**. El panel conserva el último recuento de bloqueos cuando el navegador limita las consultas. EasyPrivacy amplía la cobertura de rutas específicas de medición de Shopify, Vercel y Cloudflare.
+La versión 1.4.0 incorpora tres niveles acumulativos de protección y permite autorizar un dominio externo por pestaña en Severa. Ajustes permite elegir español, inglés o portugués de Brasil o usar el idioma del navegador. Ajustes incorpora la firma del desarrollador y el enlace a Franky Solutions. También se actualizaron EasyList, EasyPrivacy y PhishDestroy.
 
 ## Chrome Web Store
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.3.2. |
-| **Store listing** | Pega la descripción larga en **Spanish – es**, revisa la categoría **Privacy & Security** y comprueba los enlaces. Usa `settings-es.png` de **1280 × 800** para mostrar Ajustes. El icono requerido está en `icons/icon128.png`. La imagen promocional opcional está en `tile-440x280.png`. |
+| **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.4.0. |
+| **Store listing** | Selecciona español, inglés y portugués de Brasil en el selector de idiomas. Pega la descripción larga correspondiente, revisa la categoría **Privacy & Security** y comprueba los enlaces. Usa la captura de Ajustes en el idioma correspondiente. El icono requerido está en `icons/icon128.png`. La imagen promocional opcional está en `tile-440x280.png`. |
 | **Privacy** | Usa la finalidad única y las justificaciones de abajo. Revisa las declaraciones de datos frente a la política y al acceso local a cookies, actividad y contenido. Indica **No** a código remoto. Comprueba el enlace público de privacidad. |
 | **Test instructions** | Pega el texto breve de Chrome de esta guía. Las pruebas se pueden hacer en páginas públicas. |
 | **Distribution y envío** | Verifica visibilidad pública y regiones. Pulsa **Submit for review** y elige si se publica al aprobarse o si queda en **Ready to publish**. Tras publicar, abre la ficha pública y comprueba la versión. |
@@ -54,10 +81,10 @@ Ghost Cookie vuelve a activar la protección aunque haya pestañas congeladas en
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.3.2. |
+| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.4.0. |
 | **Availability y Properties** | Revisa visibilidad pública, mercados, categoría y enlaces. Conserva la distribución elegida en la ficha. |
 | **Privacy** | Actualiza la finalidad y las justificaciones según el manifiesto nuevo. Indica **No** a código remoto. Revisa las casillas de datos y las certificaciones frente al apartado siguiente. Comprueba el enlace público de privacidad. |
-| **Store listings → Spanish → Edit details** | Pega la descripción larga. La descripción corta sale del manifiesto. Usa el icono de **128 × 128** como mínimo y `settings-es.png` de **1280 × 800** para mostrar Ajustes. `tile-440x280.png` es opcional. |
+| **Store listings → Edit details** | Completa español, inglés y portugués de Brasil. Pega la descripción larga en cada idioma. La descripción corta sale del manifiesto. Usa el icono de **128 × 128** como mínimo y la captura de Ajustes en el idioma correspondiente. `tile-440x280.png` es opcional. |
 | **Notes for certification y Publish** | Selecciona que se puede probar sin credenciales ni información adicional. Si el formulario permite notas opcionales, usa los pasos de certificación de abajo. **Publish** envía a certificación. Comprueba **In the Store** y la versión que muestra la ficha pública tras aprobarse. |
 
 [Actualizar una extensión en Partner Center](https://learn.microsoft.com/en-us/microsoft-edge/extensions/update/update-extension) · [Campos de privacidad, ficha y certificación](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension)
@@ -69,9 +96,9 @@ Ghost Cookie vuelve a activar la protección aunque haya pestañas congeladas en
 | `host_permissions` en HTTP y HTTPS | Aplica filtros visuales a los sitios visitados, evalúa señales de rastreo y permite gestionar las cookies de la pestaña activa. |
 | `cookies` | Consulta las cookies aplicables al sitio activo, muestra sus metadatos y elimina las seleccionadas por el usuario, incluidas las particionadas disponibles. |
 | `activeTab` | Al pulsar el icono, consulta las coincidencias de bloqueo de la pestaña activa para el panel de actividad. |
-| `webNavigation` | Identifica el documento de la pestaña, mantiene las métricas asociadas a la página y termina la pausa de diagnóstico al cambiar de dominio. |
-| `storage` | Guarda en el navegador las preferencias y las pausas por dominio. Conserva la actividad de cada documento durante la sesión. |
-| `declarativeNetRequest` | Aplica los conjuntos de reglas empaquetados para anuncios, rastreo y phishing, y las excepciones que el usuario activa. |
+| `webNavigation` | Identifica el documento de la pestaña, mantiene las métricas asociadas a la página y retira la pausa de diagnóstico y las excepciones de Severa al cambiar de dominio. |
+| `storage` | Guarda en el navegador las preferencias y las pausas por dominio. Conserva la actividad de cada documento durante la sesión y guarda el nivel y el idioma seleccionados. |
+| `declarativeNetRequest` | Aplica las reglas empaquetadas para anuncios, rastreo y phishing, y ejecuta localmente la limpieza de enlaces y las excepciones que el usuario activa. |
 
 El panel utiliza localmente la dirección del documento activo, señales de su contenido y actividad de filtrado. El permiso de cookies permite acceder a cookies del sitio, incluidas las de sesión. El panel muestra nombres, dominios, rutas y categorías estimadas. La extensión procesa esa información localmente. En el formulario se debe distinguir el acceso local descrito en la política de cualquier recogida o transferencia externa que pregunte el campo.
 
@@ -80,15 +107,17 @@ Las listas se descargan y compilan en el proceso de desarrollo. El ZIP incluye l
 ## Instrucciones breves para Chrome
 
 ```text
-No account is required. Open https://d3ward.com/adblock and the Ghost Cookie popup. Choose "Pausar en este sitio", then "Reanudar y recargar". Reopen the popup and verify "Activa". In a test profile, open https://www.setcookie.net/, create a test cookie, and delete it in the popup. Open "Ajustes" to check the optional regional filter and installed list dates.
+No account is required. In Settings, choose English under Interface language. Open https://d3ward.com/adblock and the Ghost Cookie popup. Choose "Pause on this site", then "Resume and reload". Reopen the popup and verify "Active". In a test profile, open https://www.setcookie.net/, create a test cookie, and delete it in the popup. Open Settings to select Moderate, Medium, or Strict and check the level in the popup. On a public site, compare coverage after reloading with each level. Test an ordinary link such as https://example.com/?utm_source=test in Medium to see the query removed. In Settings, use Interface language to switch among Spanish, English, and Brazilian Portuguese or return to the browser language. Open the popup again to verify the selection.
 ```
 
 ## Pasos de certificación para Edge
 
-Ghost Cookie 1.3.2 mejora la pausa por sitio, conserva el último recuento de bloqueos si el navegador limita las consultas y amplía la cobertura de EasyPrivacy para rutas específicas de medición. Se puede probar con sitios públicos y con cookies de un perfil de pruebas, sin credenciales.
+Ghost Cookie 1.4.0 se puede probar con sitios públicos y con cookies de un perfil de pruebas, sin credenciales.
 
 1. Entra en cualquier página HTTP o HTTPS y abre Ghost Cookie desde la barra de extensiones. Comprueba el dominio, el estado, la reputación y las métricas de la página.
 2. Abre **Ajustes → Protección**. Comprueba que **Filtro adicional para sitios en español y portugués** empieza desactivado en un perfil nuevo. Actívalo, verifica la fecha de AdGuard en **Listas instaladas** y vuelve a desactivarlo para comprobar el control. Recarga la página para volver a medir las peticiones de red.
 3. En el panel, pulsa **Pausar en este sitio** y verifica **En pausa en este sitio**. Pulsa **Reanudar y recargar** y vuelve a abrir el panel para confirmar **Activa**. También puedes probar la pausa temporal desde **Este sitio no funciona**.
 4. Abre **Cookies** en un sitio con una cookie de prueba y elimina la cookie seleccionada. Confirma que desaparece del panel.
-5. Para pruebas reproducibles de bloqueo, reversión de filtros, cookies particionadas y phishing simulado en loopback, consulta la [matriz de pruebas de Ghost Cookie](https://github.com/fydearmas/GhostCookie/blob/main/TEST_PAGES.md).
+5. Cambia de Moderada a Media y Severa en Ajustes. Recarga después de cada cambio. Verifica el nivel en el panel y, en Severa, el control para permitir un recurso externo de la pestaña.
+6. En **Ajustes → Idioma de la interfaz**, cambia de idioma. Vuelve a abrir el panel para comprobar la selección y después elige **Idioma del navegador** para regresar al modo automático.
+7. Para pruebas reproducibles de bloqueo, reversión de filtros, cookies particionadas y phishing simulado en loopback, consulta la [matriz de pruebas de Ghost Cookie](https://github.com/fydearmas/GhostCookie/blob/main/TEST_PAGES.md).

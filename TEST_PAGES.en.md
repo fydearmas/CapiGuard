@@ -1,0 +1,74 @@
+# Ghost Cookie test pages
+
+[Español](TEST_PAGES.md) · **English** · [Português (Brasil)](TEST_PAGES.pt-BR.md)
+
+Use separate Chrome and Edge profiles with Ghost Cookie as the only blocker. Keep the browser’s own settings consistent. Record the extension version, browser, operating system, and outcome. Local tests have fixed expected results. On public sites, compare the same page with protection active and paused.
+
+## Public pages
+
+| Case | Page | Steps and expected result |
+| --- | --- | --- |
+| P01 · Ads and tracking | [d3ward Ad Block Test](https://d3ward.com/adblock) | Compare ad and tracker requests in DevTools **Network**. Repeat with protection paused and the cache disabled. Covered requests should be blocked when protection is active. Record individual requests. The site's percentage includes simulated checks. |
+| P02 · Compatibility on an ad-supported page | [The Guardian](https://www.theguardian.com/international) | Open an available article and check navigation, images, and scrolling. Keep the same consent choice for both passes. The article should remain usable. If ads load in the test profile, compare the requests while paused. |
+| P03 · YouTube | [Big Buck Bunny on YouTube](https://www.youtube.com/watch?v=aqz-KE-bpKQ) | Play, pause, seek, and check fullscreen. If supported overlays appear, verify they are hidden. If the player displays an enabled **Skip ad** button, check that it skips. Mark the scenario **Not observed** if the button does not appear. |
+| P04 · Legitimate browsing | [Wikipedia](https://es.wikipedia.org/wiki/Cookie_(inform%C3%A1tica)) | Open the popup using the keyboard, follow two links, and check that the article remains visible and the metrics match the current document. Expect no reported-site warning. |
+| P05 · HTTPS cookies | [HTTPBin test cookies](https://httpbin.org/cookies) | In a test profile, set `ghostcookie_qa=1` with `Path=/` in DevTools **Application → Cookies**. Find and delete it in Ghost Cookie. Reload `/cookies` and confirm removal. Repeat with a test partitioned cookie over HTTPS, checking **Partition Key** before deletion. |
+
+## Local pages and regression checks
+
+The script uses the unpacked ZIP, a loopback server, and a temporary profile. It builds the test pages at runtime and resolves their hostnames to loopback. The phishing test uses a match from the bundled list and confirms that Ghost Cookie warns before the server receives a request for the destination.
+
+| Case | Page or flow | Expected result |
+| --- | --- | --- |
+| L01 · Network and cosmetic filtering | Local `ghostcookie-smoke.test` home page | Two simulated ad and tracker requests are blocked. The test ad is hidden, the content remains visible, and the popup shows tracker detections. |
+| L02 · Site pause | Same home page | Pausing reveals the ad without reloading and allows a new test request. Resuming hides it again. |
+| L03 · Reputation | Local HTTP home page and loopback destination from the list | HTTP appears as an informational signal. Browsing to the listed domain opens the local phishing warning. The test destination receives zero requests. |
+| L04 · Cookies | Local home page and `localhost/cookies` | Delete a session cookie. On the second page, distinguish same-name `HttpOnly` cookies by path and identify the partitioned cookie. Deleting one path preserves the other. Bulk deletion clears the HTTP partition and preserves the same-name HTTPS cookie. |
+| L05 · Global settings | Ghost Cookie Settings | Turning off protection shows **Paused everywhere** and disables the active rulesets. Re-enabling restores the base rulesets and the regional preference. |
+| L06 · Block count | Local home page and two control pages | Both matches remain when the document record is rebuilt. A failed Chromium query shows **Last count**. A new page with no matches shows **0**, and a query without temporary access shows **No data**. |
+| L07 · Lists and pauses | Ghost Cookie Settings | Dates match the ZIP metadata. Resuming one domain preserves the other pause. |
+| L08 · Temporary diagnostics | Two tabs on the same local home page | Pause and reload only affects the selected tab. Resume and reload brings back blocking. Visiting a different domain ends the pause. Phishing warnings stay active. |
+| L09 · Domain-specific cosmetic filter | Local page simulating an EasyList domain | The element with the ad class is hidden. The page content and equivalent elements on other sites remain visible. |
+| L10 · Regional filter | Local page with an AdGuard test domain and resource | The list starts disabled. Enabling it applies the selector and blocks the test request after a reload. The popup attributes the block to AdGuard. The global toggle preserves the preference. Disabling the regional list restores the element. |
+| L11 · Resume and reload | Local home page with another tab frozen | The popup confirms site pause and resume. **Resume and reload** reloads the active tab with filtering on. |
+| L12 · EasyPrivacy paths | Local page with analytics and control paths | Matching Shopify, Vercel, and Cloudflare requests are blocked. Similar paths and queries that contain those strings still work. |
+| M01 · Isolation | Wikipedia and HTTPBin in separate tabs | Pause only one site and confirm filtering is active on the other. Set a test cookie on both. Deleting one leaves the other. Switch tabs and confirm the metrics stay separate. |
+| M02 · Upgrade | Pause a site and enable the regional filter in 1.3.2. Upgrade to 1.4.0 in the same profile. | The ID, pause, regional filter, and cookie classification preferences carry over. **Moderate** is the initial level. For an unpacked build, replace the files in the same folder and select **Reload**. |
+
+### Run local tests
+
+From the project root, use Node.js, Python, and browsers that support Chromium’s extension-test protocol. Replace the ZIP name with the version under test.
+
+~~~sh
+npm test
+npm run build
+python3 -m zipfile -e dist/ghost-cookie-v1.4.0.zip dist/qa-1.4.0
+node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.0
+node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.0
+~~~
+
+Case L04 reproduced a bug in 1.3.0. The 1.3.1 fix was verified on Chrome 158 and Edge 157. The script checks that deletion in the `http://localhost` partition preserves the same-name cookie in the HTTPS partition.
+
+Record the case, browser and version, outcome, and evidence. For a failure, include the steps and the protection state. For variable advertising, record the URL and the specific request or element.
+
+## Protection levels and languages in 1.4.0
+
+| Case | Expected result |
+| --- | --- |
+| Moderate | Allows the control CDN and blocks the known ad and tracker. |
+| Medium | Keeps Moderate’s blocks and blocks the additional telemetry destination. Strips recognized parameters from a tracking-only query. Keeps mixed queries, signatures, and the test login and checkout paths. |
+| Strict | Keeps earlier blocks. Blocks the control CDN and allows same-site resources. A temporary exception restores the exact CDN in the selected tab. Subdomains, other tabs, and known trackers remain blocked. |
+| Languages | Settings, the popup, and phishing warnings follow Spanish, English, or Brazilian Portuguese from either the browser or Settings. The manual choice persists when reopened. **Browser language** restores automatic selection. |
+| Developer credit | Settings displays Frank Yasel de Armas Mora · Franky Solutions and links to the official site. |
+
+Run all 135 [d3ward](https://d3ward.com/adblock) cases for each level. The page total includes hosts, simulated scripts, and cosmetic elements. Compare it with actual browser request blocks because the page can count network errors as blocks.
+
+The following results use the November 22, 2026 lists on Linux, with temporary profiles and the regional filter off.
+
+| Level | d3ward on Chrome 158 | d3ward on Edge 158 | Hosts blocked in both browsers |
+| --- | ---: | ---: | ---: |
+| Moderate | 87/135 | 87/135 | 84/131 |
+| Medium | 88/135 | 89/135 | 86/131 |
+| Strict | 132/135 | 132/135 | 131/131 |
+
+In Strict, the remaining cases are two scripts hosted by the test page and one cosmetic check.

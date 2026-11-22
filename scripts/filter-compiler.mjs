@@ -20,6 +20,8 @@ const subresources = Object.values(resourceTypes).filter(type => type !== "main_
 const domainBatch = 200;
 const genericLimit = 800;
 const allowIdStart = 1000000;
+// Keep explicit list blocks above temporary exceptions to the generic third-party block.
+const listBlockPriority = 3;
 const originPattern = "^https?://[^/?#]+";
 
 // Compile only reviewed EasyPrivacy paths. Anchor them to the URL path so the
@@ -126,7 +128,7 @@ export function compileNetwork(lines, { includePrivacyPaths = false } = {}) {
     const block = type === "block";
     const append = (condition) => compiled.push({
       id: block ? blockId++ : allowId++,
-      priority: block ? 1 : 10,
+      priority: block ? listBlockPriority : 10,
       action: { type },
       condition,
     });
@@ -145,7 +147,7 @@ export function compileNetwork(lines, { includePrivacyPaths = false } = {}) {
     for (const [source, path, resourceTypes] of privacyPathRules) {
       if (!upstream.has(source)) continue;
       compiled.push({
-        id: blockId++, priority: 1, action: { type: "block" },
+        id: blockId++, priority: listBlockPriority, action: { type: "block" },
         condition: { regexFilter: originPattern + path, isUrlFilterCaseSensitive: true, resourceTypes },
       });
     }

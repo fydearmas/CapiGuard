@@ -13,3 +13,8 @@
 .paused-list .button { min-height: 44px; }
 #pausedEmpty { margin-block: .45rem; }
 .status:empty { display: none; }
+.select-setting { display: grid; gap: .4rem; }
+.language-setting { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.select-setting label { font-weight: 650; }
+.select-setting select { width: min(100%, 14rem); }
+.developer-credit { display: flex; flex-wrap: wrap; gap: .25rem .55rem; color: var(--muted); padding-inline: .25rem; }

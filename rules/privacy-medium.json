@@ -1,0 +1,63 @@
+[
+  {
+    "id": 1,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": {
+      "domainType": "thirdParty",
+      "requestDomains": [
+        "api-js.mixpanel.com",
+        "api-eu.mixpanel.com",
+        "cdn.mouseflow.com",
+        "insights.hotjar.com",
+        "edge.fullstory.com",
+        "edge.eu1.fullstory.com",
+        "rs.fullstory.com",
+        "rs.eu1.fullstory.com",
+        "browser-intake-datadoghq.com",
+        "browser-intake-datadoghq.eu",
+        "browser-intake-us3-datadoghq.com",
+        "browser-intake-us5-datadoghq.com",
+        "browser-intake-ap1-datadoghq.com",
+        "browser-intake-ap2-datadoghq.com",
+        "browser-intake-uk1-datadoghq.com",
+        "browser-intake-ddog-gov.com",
+        "browser-intake-us2-ddog-gov.com",
+        "sessions.bugsnag.com",
+        "metrika.yandex.ru",
+        "metrica.yandex.com",
+        "mc.yandex.ru",
+        "mc.yandex.com",
+        "mc.webvisor.com",
+        "mc.webvisor.org",
+        "appmetrica.yandex.ru",
+        "redirect.appmetrica.yandex.com",
+        "impression.appmetrica.yandex.com"
+      ],
+      "excludedResourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 1000001,
+    "priority": 6,
+    "action": { "type": "allow" },
+    "condition": {
+      "regexFilter": "^https?://[^/?#]+/(?:[^?#]*/)?(?:auth|authorize|callback|checkout|login|logout|oauth2?|openid|pay|payment|saml|signin|sign-in|sso)(?:[/?#._-]|$)",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 1000002,
+    "priority": 4,
+    "action": {
+      "type": "redirect",
+      "redirect": { "transform": { "query": "" } }
+    },
+    "condition": {
+      "regexFilter": "^https?://[^/?#]+/[^?#]*[?](?:(?:utm_(?:source|medium|campaign|term|content|id)|fbclid|gclid|msclkid)=[^&#]*(?:&|$))+$",
+      "isUrlFilterCaseSensitive": true,
+      "requestMethods": ["get"],
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

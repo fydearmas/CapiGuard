@@ -1,5 +1,7 @@
 # Avisos de terceros
 
+**Español** · [English](THIRD_PARTY_NOTICES.en.md) · [Português (Brasil)](THIRD_PARTY_NOTICES.pt-BR.md)
+
 ## EasyList y EasyPrivacy
 
 Las reglas de red de `easylist.json` y `easyprivacy.json` y los selectores de
@@ -9,9 +11,8 @@ Las reglas de red de `easylist.json` y `easyprivacy.json` y los selectores de
 El [aviso de licencia de EasyList](https://easylist.to/pages/licence.html)
 permite elegir esa licencia para las adaptaciones.
 
-La revisión y el SHA-256 del archivo fuente están en `easylist.lock.json`.
-El [árbol de origen en GitHub](https://github.com/easylist/easylist/tree/7d321d4a41d4315284d4f8d73ae1f7a7fa515224)
-incluye las reglas originales y las plantillas.
+La revisión, el enlace al archivo fuente y su SHA-256 están en [easylist.lock.json](easylist.lock.json).
+El [repositorio oficial de EasyList](https://github.com/easylist/easylist) incluye las reglas originales y las plantillas.
 
 ## Compilación y cobertura
 
@@ -38,8 +39,8 @@ por dominio. El archivo generado contiene datos de selección y se empaqueta
 sin instrucciones ejecutables de la lista original.
 
 Para actualizar, revisa el nuevo commit de origen, calcula el SHA-256 de su
-archivo, ajusta el archivo de bloqueo y el enlace de atribución, regenera los
-archivos y comprueba cobertura y compatibilidad en Chrome antes de publicar.
+archivo, actualiza el archivo de bloqueo y regenera las listas. Comprueba la
+cobertura y la compatibilidad en Chrome y Edge antes de publicar.
 La extensión usa las reglas empaquetadas, con actualizaciones junto a cada
 lanzamiento.
 

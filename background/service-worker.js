@@ -1,13 +1,15 @@
 import {
-  changeSitePause, changeVisitPause, clearSitePauses, endVisitPause, pagePolicy, protectionReady, readProtection,
-  REGIONAL_FILTER, resumePausedSite, setGlobalProtection, setRegionalProtection
+  changeResourceException, changeSitePause, changeVisitPause, clearSitePauses, endVisitPause, isPrivacyLevel,
+  pagePolicy, protectionReady, readProtection, REGIONAL_FILTER, resumePausedSite, setGlobalProtection,
+  setPrivacyLevel, setRegionalProtection
 } from "./protection.js";
+import { LocalizedError } from "../utils/i18n.js";
 import { getReputation } from "./reputation.js";
 import { expireCookies, getSiteCookies, summarizeCookies } from "./site-cookies.js";
 
 const POPUP = chrome.runtime.getURL("popup/popup.html");
 const OPTIONS = chrome.runtime.getURL("options/options.html");
-const NETWORK_FILTERS = ["tracker_rules", "easylist", "easyprivacy", REGIONAL_FILTER];
+const NETWORK_FILTERS = ["tracker_rules", "easylist", "easyprivacy", REGIONAL_FILTER, "privacy_medium", "privacy_severe"];
 const documentWrites = new Map();
 let policyChange = Promise.resolve();
 let regionalCosmetics;
@@ -73,7 +75,7 @@ async function currentSite(expected) {
   }
   const site = tab?.active ? await getDocument(tab.id) : null;
   if (expected && (site?.tabId !== expected.tabId || site?.documentId !== expected.documentId)) {
-    throw new Error("La página cambió. Actualiza el panel e inténtalo de nuevo.");
+    throw new LocalizedError("errorPageChangedRetry");
   }
   return site;
 }
@@ -150,11 +152,13 @@ async function siteSummary(site, protection) {
     getSiteCookies(site.tabId, site.url).catch(() => null)
   ]);
   const current = await getDocument(site.tabId);
-  if (current?.documentId !== site.documentId) throw new Error("La página cambió. Actualiza el panel.");
+  if (current?.documentId !== site.documentId) throw new LocalizedError("errorPageChanged");
   return {
     tabId: site.tabId, documentId: site.documentId, host: site.url.hostname,
     pause: policy.pause, visitPaused: policy.visitPaused, filtering: policy.enabled, blockSources, blockCountStale,
     blocked: blockSources ? Object.values(blockSources).reduce((total, count) => total + count, 0) : null,
+    resourceExceptions: protection.exceptions.filter(({ tabId, host }) =>
+      tabId === site.tabId && host === site.url.hostname.replace(/\.$/, "")).map(({ domain }) => domain),
     detections: record?.detections ?? [],
     hidden: policy.enabled ? (record?.hidden ?? 0) : 0,
     reputation,
@@ -217,7 +221,7 @@ async function troubleshootSite(expected) {
     const protection = await readProtection();
     const policy = pagePolicy(protection, site.url.hostname, site.tabId);
     if (!protection.enabled || policy.pause) {
-      throw new Error("El filtrado ya está en pausa para esta página.");
+      throw new LocalizedError("errorAlreadyPaused");
     }
     await changeVisitPause(site.tabId, site.url.hostname, !policy.visitPaused);
     try {
@@ -235,7 +239,7 @@ async function clearCookies(message) {
   const site = await currentSite(message.expected);
   const before = await getSiteCookies(site.tabId, site.url);
   if (message.id != null && !before.has(message.id)) {
-    throw new Error("La cookie ya no está disponible. Actualiza el panel.");
+    throw new LocalizedError("errorCookieGone");
   }
   const selected = message.id == null ? before : new Map([[message.id, before.get(message.id)]]);
   await currentSite(message.expected);
@@ -247,7 +251,7 @@ async function clearCookies(message) {
 
 function assertDocument(expected) {
   if (!Number.isInteger(expected?.tabId) || typeof expected?.documentId !== "string") {
-    throw new Error("Abre una página web para usar esta acción.");
+    throw new LocalizedError("errorOpenSite");
   }
   return expected;
 }
@@ -273,6 +277,10 @@ async function handle(message, sender) {
       if (typeof message.enabled !== "boolean") return { ok: false };
       await changePolicy(() => setGlobalProtection(message.enabled));
       return { ok: true, protection: await readProtection() };
+    case "settings:level":
+      if (sender.url !== OPTIONS || !isPrivacyLevel(message.level)) return { ok: false };
+      await changePolicy(() => setPrivacyLevel(message.level));
+      return { ok: true, protection: await readProtection() };
     case "settings:regional":
       if (sender.url !== OPTIONS || typeof message.enabled !== "boolean") return { ok: false };
       await changePolicy(() => setRegionalProtection(message.enabled));
@@ -296,6 +304,20 @@ async function handle(message, sender) {
     case "popup:get": {
       const [site, protection] = await Promise.all([currentSite(), readProtection()]);
       return { ok: true, protection, site: site ? await siteSummary(site, protection) : null };
+    }
+    case "popup:resourceException": {
+      const expected = assertDocument(message.expected);
+      if (typeof message.domain !== "string" || typeof message.allow !== "boolean") return { ok: false };
+      return queuePolicyChange(async () => {
+        const site = await currentSite(expected);
+        const protection = await readProtection();
+        if (message.allow && (protection.privacyLevel !== "severe" ||
+          !pagePolicy(protection, site.url.hostname, site.tabId).enabled)) {
+          throw new LocalizedError("resourceRequiresSevere");
+        }
+        await changeResourceException(site.tabId, site.url.hostname, message.domain, message.allow);
+        return { ok: true };
+      });
     }
     case "popup:troubleshoot":
       return troubleshootSite(assertDocument(message.expected));
@@ -324,8 +346,7 @@ async function handle(message, sender) {
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   handle(message, sender).then(reply, (error) => reply({
     ok: false,
-    error: error instanceof Error && error.message
-      ? error.message : "No se pudo completar la acción en Chrome."
+    errorKey: error instanceof LocalizedError ? error.message : "errorAction"
   }));
   return true;
 });

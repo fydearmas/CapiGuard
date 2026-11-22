@@ -39,3 +39,6 @@ body { width: 390px; min-height: 450px; overflow-x: hidden; }
 dialog { max-width: calc(100% - 2rem); padding: 1rem; border: 1px solid var(--border); border-radius: 12px; color: var(--text); background: var(--surface); }
 dialog::backdrop { background: #100e17bf; }
 dialog form { display: grid; gap: .75rem; }
+.resource-input { display: flex; gap: .4rem; margin-block: .35rem; }
+.resource-input input { min-width: 0; flex: 1; }
+#allowedResources:empty { display: none; }

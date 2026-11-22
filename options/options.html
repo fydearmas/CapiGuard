@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ajustes de Ghost Cookie</title>
+  <title data-i18n="settingsTitle">Ajustes de Ghost Cookie</title>
   <link rel="stylesheet" href="../popup/theme.css">
   <link rel="stylesheet" href="options.css">
 </head>
@@ -11,32 +11,56 @@
   <main class="settings-shell options-shell">
     <header class="settings-header">
       <img src="../icons/icon48.png" width="44" height="44" alt="">
-      <div><p class="section-label">Ghost Cookie <span id="version"></span></p><h1>Ajustes</h1></div>
+      <div><p class="section-label">Ghost Cookie <span id="version"></span></p><h1 data-i18n="settings">Ajustes</h1></div>
     </header>
 
     <section class="settings-card" aria-labelledby="filtersHeading">
-      <h2 id="filtersHeading">Protección</h2>
-      <label class="setting"><input id="globalProtection" type="checkbox" disabled> Activar filtros y avisos de phishing</label>
-      <label class="setting"><input id="classifyCookies" type="checkbox" disabled> Mostrar categorías estimadas de cookies</label>
-      <label class="setting"><input id="regionalProtection" type="checkbox" aria-describedby="regionalHelp" disabled> Filtro adicional para sitios en español y portugués</label>
-      <p id="regionalHelp" class="muted">Añade el filtro regional de AdGuard. Si un sitio falla tras activarlo, puedes desmarcarlo aquí.</p>
+      <h2 id="filtersHeading" data-i18n="protection">Protección</h2>
+      <label class="setting"><input id="globalProtection" type="checkbox" disabled> <span data-i18n="enableProtection">Activar filtros y avisos de phishing</span></label>
+      <div class="select-setting">
+        <label for="privacyLevel" data-i18n="levelLabel">Nivel de protección</label>
+        <select id="privacyLevel" aria-describedby="levelHelp" disabled>
+          <option value="moderate" data-i18n="level_moderate">Moderada</option>
+          <option value="medium" data-i18n="level_medium">Media</option>
+          <option value="severe" data-i18n="level_severe">Severa</option>
+        </select>
+        <p id="levelHelp" class="muted" aria-live="polite"></p>
+      </div>
+      <label class="setting"><input id="classifyCookies" type="checkbox" disabled> <span data-i18n="classifyCookies">Mostrar categorías estimadas de cookies</span></label>
+      <label class="setting"><input id="regionalProtection" type="checkbox" aria-describedby="regionalHelp" disabled> <span data-i18n="regionalFilter">Filtro adicional para sitios en español y portugués</span></label>
+      <p id="regionalHelp" data-i18n="regionalHelp" class="muted">Añade el filtro regional de AdGuard. Si un sitio falla tras activarlo, puedes desmarcarlo aquí.</p>
       <section class="list-versions" aria-labelledby="listVersionsHeading">
-        <h3 id="listVersionsHeading">Listas instaladas</h3>
+        <h3 id="listVersionsHeading" data-i18n="installedLists">Listas instaladas</h3>
         <dl>
-          <div><dt>EasyList y EasyPrivacy</dt><dd id="easyListDate">Consultando…</dd></div>
-          <div><dt>AdGuard Español/Portugués</dt><dd id="regionalListDate">Consultando…</dd></div>
-          <div><dt>PhishDestroy</dt><dd id="phishListDate">Consultando…</dd></div>
+          <div><dt data-i18n="easyListName">EasyList y EasyPrivacy</dt><dd id="easyListDate" data-i18n="checking">Consultando…</dd></div>
+          <div><dt data-i18n="regionalName">AdGuard Español/Portugués</dt><dd id="regionalListDate" data-i18n="checking">Consultando…</dd></div>
+          <div><dt>PhishDestroy</dt><dd id="phishListDate" data-i18n="checking">Consultando…</dd></div>
         </dl>
       </section>
       <details id="pauseDetails">
-        <summary id="pausedSummary">Sitios en pausa</summary>
+        <summary id="pausedSummary" data-i18n="pausedSites">Sitios en pausa</summary>
         <ul id="pausedSites" class="paused-list"></ul>
-        <p id="pausedEmpty" class="muted" hidden>No hay sitios en pausa.</p>
-        <button id="resetPauses" class="button quiet" disabled>Reanudar todos los sitios</button>
+        <p id="pausedEmpty" data-i18n="pausedSitesEmpty" class="muted" hidden>No hay sitios en pausa.</p>
+        <button id="resetPauses" data-i18n="resumeAllSites" class="button quiet" disabled>Reanudar todos los sitios</button>
       </details>
       <p id="protectionStatus" class="status" role="status"></p>
     </section>
 
+    <section class="settings-card select-setting language-setting">
+      <label for="interfaceLanguage" data-i18n="languageLabel">Idioma de la interfaz</label>
+      <select id="interfaceLanguage" disabled>
+        <option value="auto" data-i18n="languageAuto">Idioma del navegador</option>
+        <option value="es" lang="es">Español</option>
+        <option value="en" lang="en">English</option>
+        <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+      </select>
+      <p id="languageStatus" class="status" role="status"></p>
+    </section>
+
+    <footer class="developer-credit">
+      <span data-i18n="developedBy">Desarrollado por</span>
+      <a href="https://frankysolutions.com.br/" target="_blank" rel="noopener noreferrer">Frank Yasel de Armas Mora · Franky Solutions</a>
+    </footer>
   </main>
   <script type="module" src="options.js"></script>
 </body>

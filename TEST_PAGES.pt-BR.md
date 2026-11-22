@@ -1,0 +1,74 @@
+# Páginas de teste do Ghost Cookie
+
+[Español](TEST_PAGES.md) · [English](TEST_PAGES.en.md) · **Português (Brasil)**
+
+Use perfis separados do Chrome e do Edge com o Ghost Cookie como único bloqueador. Mantenha as configurações do navegador iguais nas comparações. Registre a versão da extensão, o navegador, o sistema operacional e o resultado. Os testes locais têm resultados esperados fixos. Em sites públicos, compare a mesma página com a proteção ativa e em pausa.
+
+## Páginas públicas
+
+| Caso | Página | Passos e resultado esperado |
+| --- | --- | --- |
+| P01 · Anúncios e rastreamento | [Teste de bloqueio do d3ward](https://d3ward.com/adblock) | Compare solicitações de anúncios e rastreamento em **Rede** nas DevTools. Repita com a proteção em pausa e o cache desativado. As solicitações cobertas devem ser bloqueadas com a proteção ativa. Registre as solicitações específicas. A porcentagem do site inclui verificações simuladas. |
+| P02 · Compatibilidade em página com anúncios | [The Guardian](https://www.theguardian.com/international) | Abra um artigo disponível e teste navegação, imagens e rolagem. Mantenha a mesma escolha de consentimento nos dois testes. O artigo deve continuar utilizável. Se anúncios carregarem no perfil de teste, compare as solicitações com a proteção em pausa. |
+| P03 · YouTube | [Big Buck Bunny no YouTube](https://www.youtube.com/watch?v=aqz-KE-bpKQ) | Reproduza, pause, avance para outro momento e teste a tela cheia. Se aparecer uma sobreposição compatível, verifique se é ocultada. Se o player mostrar um botão ativo de **Pular anúncio**, verifique se funciona. Se o botão não aparecer, marque como **Não observado**. |
+| P04 · Navegação legítima | [Wikipédia](https://es.wikipedia.org/wiki/Cookie_(inform%C3%A1tica)) | Abra o painel pelo teclado, siga dois links e verifique se o artigo continua visível e se as métricas são do documento atual. O aviso de site denunciado deve ficar ausente. |
+| P05 · Cookies em HTTPS | [Cookies de teste do HTTPBin](https://httpbin.org/cookies) | Em um perfil de teste, crie `ghostcookie_qa=1` com `Path=/` em **Aplicativo → Cookies** nas DevTools. Encontre e exclua o cookie no Ghost Cookie. Recarregue `/cookies` e confirme a remoção. Repita com um cookie particionado de teste em HTTPS e verifique a coluna **Partition Key** antes de excluir. |
+
+## Páginas locais e testes de regressão
+
+O script usa o ZIP descompactado, um servidor em loopback e um perfil temporário. Monta as páginas de teste durante a execução e resolve os domínios para loopback. O teste de phishing usa um destino da lista incluída e confirma que o Ghost Cookie exibe o alerta antes que o servidor receba uma solicitação para esse destino.
+
+| Caso | Página ou fluxo | Resultado esperado |
+| --- | --- | --- |
+| L01 · Bloqueio de rede e visual | Página inicial local `ghostcookie-smoke.test` | Bloqueia as duas solicitações simuladas de anúncios e rastreamento. O anúncio some, o conteúdo segue visível e o painel mostra as detecções. |
+| L02 · Pausa por site | Mesma página | Pausar restaura o anúncio sem recarregar e permite uma nova solicitação de teste. Retomar volta a ocultar o anúncio. |
+| L03 · Reputação | Página HTTP local e destino da lista em loopback | HTTP aparece como sinal informativo. A navegação ao domínio listado abre o alerta local de phishing. O destino de teste recebe zero solicitações. |
+| L04 · Cookies | Página inicial local e `localhost/cookies` | Exclua um cookie de sessão. Na segunda página, diferencie pelo caminho cookies `HttpOnly` com o mesmo nome e identifique o cookie particionado. Excluir um caminho preserva o outro. A exclusão em massa limpa a partição HTTP e preserva o cookie de mesmo nome da partição HTTPS. |
+| L05 · Configurações globais | Configurações do Ghost Cookie | Desativar a proteção exibe **Em pausa global** e desativa os conjuntos ativos. Reativar restaura os conjuntos básicos e a preferência regional. |
+| L06 · Contagem de bloqueios | Página inicial local e duas páginas de controle | As duas correspondências permanecem ao reconstruir o registro do documento. Se a consulta do Chromium falhar, aparece **Última contagem**. Uma página nova sem correspondências mostra **0**. Uma consulta sem permissão temporária mostra **Sem dados**. |
+| L07 · Listas e pausas | Configurações do Ghost Cookie | As datas correspondem aos metadados do ZIP. Retomar em um domínio preserva a outra pausa. |
+| L08 · Diagnóstico temporário | Duas abas na mesma página inicial | Pausar e recarregar afeta só a aba escolhida. Retomar e recarregar restaura o bloqueio. Mudar de domínio encerra a pausa. Os alertas de phishing continuam ativos. |
+| L09 · Filtro visual por domínio | Página local simulando domínio da EasyList | O elemento com a classe de anúncio é ocultado. O conteúdo e elementos equivalentes de outros sites continuam visíveis. |
+| L10 · Filtro regional | Página local com domínio e recurso de teste do AdGuard | A lista começa desativada. Ativá-la aplica o seletor e bloqueia a solicitação de teste após recarregar. O painel atribui o bloqueio ao AdGuard. O controle global mantém a preferência. Desativar o filtro regional restaura o elemento. |
+| L11 · Retomar e recarregar | Página inicial local com outra aba congelada | O painel confirma pausa e retomada no site. **Retomar e recarregar** recarrega a aba ativa com a filtragem ligada. |
+| L12 · Caminhos do EasyPrivacy | Página local com caminhos de análise e controle | Solicitações da Shopify, Vercel e Cloudflare que correspondem aos caminhos de telemetria são bloqueadas. Caminhos parecidos e consultas com os mesmos textos continuam funcionando. |
+| M01 · Isolamento | Wikipédia e HTTPBin em abas separadas | Pause só um site e confirme que o outro continua ativo. Crie um cookie de teste em cada site. Excluir um preserva o outro. Alterne as abas e confira se as métricas ficam separadas. |
+| M02 · Atualização | Pause um site e ative o filtro regional na 1.3.2. Atualize para a 1.4.0 no mesmo perfil. | ID, pausa, filtro regional e classificação de cookies são preservados. **Moderada** é o nível inicial. Para uma versão descompactada, substitua os arquivos na mesma pasta e selecione **Recarregar**. |
+
+### Executar os testes locais
+
+Na raiz do projeto, use Node.js, Python e navegadores compatíveis com o protocolo de teste de extensões do Chromium. Substitua o nome do ZIP pela versão em teste.
+
+~~~sh
+npm test
+npm run build
+python3 -m zipfile -e dist/ghost-cookie-v1.4.0.zip dist/qa-1.4.0
+node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.0
+node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.0
+~~~
+
+O caso L04 reproduziu um erro na 1.3.0. A correção da 1.3.1 foi verificada no Chrome 158 e no Edge 157. O script confirma que excluir o cookie de `http://localhost` preserva o cookie de mesmo nome na partição HTTPS.
+
+Registre o caso, o navegador e sua versão, o resultado e a evidência. Em caso de falha, inclua os passos e o estado da proteção. Para publicidade variável, anote a URL e a solicitação ou o elemento específico.
+
+## Níveis de proteção e idiomas na 1.4.0
+
+| Caso | Resultado esperado |
+| --- | --- |
+| Moderada | Permite o CDN de controle e bloqueia o anúncio e o rastreador conhecido. |
+| Média | Mantém os bloqueios de Moderada e bloqueia o destino adicional de telemetria. Limpa os parâmetros reconhecidos de uma consulta composta apenas por rastreamento. Preserva consultas mistas, assinaturas e caminhos de login e pagamento do teste. |
+| Rigorosa | Mantém os bloqueios anteriores. Bloqueia o CDN de controle e permite recursos do próprio site. Uma exceção temporária libera o CDN exato na aba escolhida. Subdomínios, outras abas e rastreadores conhecidos continuam bloqueados. |
+| Idiomas | Configurações, painel e alerta de phishing usam espanhol, inglês ou português do Brasil pelo navegador ou pelas Configurações. A escolha manual é mantida ao reabrir. **Idioma do navegador** restaura a seleção automática. |
+| Autoria | As Configurações exibem Frank Yasel de Armas Mora · Franky Solutions e um link para o site oficial. |
+
+Execute os 135 casos do [d3ward](https://d3ward.com/adblock) em cada nível. O total da página inclui domínios, scripts simulados e elementos visuais. Compare com os bloqueios reais, pois a página pode contar erros de rede como bloqueios.
+
+Medição com as listas de 22 de novembro de 2026 no Linux, em perfis temporários com o filtro regional desativado.
+
+| Nível | d3ward no Chrome 158 | d3ward no Edge 158 | Domínios bloqueados nos dois |
+| --- | ---: | ---: | ---: |
+| Moderada | 87/135 | 87/135 | 84/131 |
+| Média | 88/135 | 89/135 | 86/131 |
+| Rigorosa | 132/135 | 132/135 | 131/131 |
+
+No nível Rigorosa, os três casos restantes são dois scripts hospedados pelo site de teste e uma verificação visual.

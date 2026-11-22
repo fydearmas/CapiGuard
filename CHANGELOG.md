@@ -1,8 +1,20 @@
 # Historial de Cambios - Ghost Cookie
 
+**Español** · [English](CHANGELOG.en.md) · [Português (Brasil)](CHANGELOG.pt-BR.md)
+
 Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
+
+## [1.4.0] - 2026-11-22
+
+- Tres niveles acumulativos de protección. Moderada conserva los filtros de base. Media añade bloqueo de analítica, diagnósticos y grabaciones de sesión, y elimina parámetros de rastreo de algunos enlaces. Severa añade el bloqueo de recursos de terceros.
+- Excepciones temporales para un dominio de destino exacto en Severa. Están limitadas a la pestaña y mantienen los filtros de anuncios y rastreadores conocidos. Los avisos de phishing se aplican en los tres niveles activos.
+- Panel, Ajustes y aviso de phishing disponibles en español, inglés y portugués de Brasil. Ajustes permite elegir el idioma o seguir el del navegador e incluye la firma de Frank Yasel de Armas Mora y el enlace a Franky Solutions.
+- Verificación del ZIP para los tres idiomas y niveles en Chrome y Edge.
+- Listas de filtros actualizadas. EasyList y EasyPrivacy usan la revisión `9d6443fa1d17` y PhishDestroy usa la revisión `f9bb10a6f9b2`.
+  - EasyList (red) +1268 / −1, EasyPrivacy (red) +62 / −12, filtros visuales +39 / −7 y PhishDestroy +1209 / −1846.
+  - Las listas de red se recompilaron con las prioridades de los tres niveles.
 
 ## [1.3.2]
 

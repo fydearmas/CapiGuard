@@ -1,0 +1,23 @@
+# Compile o Ghost Cookie
+
+[Español](BUILD_README.md) · [English](BUILD_README.en.md) · **Português (Brasil)**
+
+Na raiz do repositório, com Node.js e Python 3.10 ou posterior:
+
+~~~sh
+npm run build
+~~~
+
+O comando reúne o código e as listas compiladas. Gera o ZIP da extensão e o arquivo com a soma SHA-256 em **dist/**. A compilação é reproduzível e mantém os arquivos-fonte intactos.
+
+Para instalar uma versão de desenvolvimento, extraia o ZIP e carregue a pasta descompactada. Envie o ZIP completo às lojas e mantenha a soma de verificação junto dele. O pacote inclui as licenças e os avisos de autoria. Também inclui a fonte do filtro regional e os scripts necessários para reproduzir a adaptação.
+
+## Verificação
+
+~~~sh
+npm test
+~~~
+
+O comando executa os testes unitários e verifica se é possível recompilar o filtro regional com a fonte incluída. No Linux, `bash scripts/verify-extension.sh` também gera o ZIP e testa em perfis temporários do Chrome e do Edge. Os testes cobrem pausa e recarga, última contagem disponível, caminhos de análise, cookies, phishing simulado, os três níveis de proteção, limpeza de links, exceções do modo Rigorosa e os três idiomas da interface. Também verificam a troca de idioma nas Configurações.
+
+Consulte a [matriz de testes](TEST_PAGES.pt-BR.md), os [avisos de terceiros](rules/THIRD_PARTY_NOTICES.pt-BR.md), a [documentação técnica](DOCUMENTATION.pt-BR.md) e o [guia de envio às lojas](packaging/store/LISTING.pt-BR.md).

@@ -1,5 +1,7 @@
 # Páginas de prueba de Ghost Cookie
 
+**Español** · [English](TEST_PAGES.en.md) · [Português (Brasil)](TEST_PAGES.pt-BR.md)
+
 Usa perfiles separados de Chrome y Edge con Ghost Cookie como único bloqueador. Mantén los ajustes propios del navegador iguales entre comparaciones. Registra la versión de Ghost Cookie, el navegador, el sistema operativo y el resultado de cada caso. Las pruebas locales tienen resultados esperados fijos. En sitios públicos, compara la misma página con la protección activa y en pausa.
 
 ## Páginas públicas
@@ -31,7 +33,7 @@ El script usa el ZIP descomprimido, un servidor en loopback y un perfil temporal
 | L11 · Reanudación y recarga | Portada local con otra pestaña congelada | El popup confirma la pausa y la reanudación por sitio. **Reanudar y recargar** vuelve a cargar la pestaña activa con el filtro aplicado. |
 | L12 · Rutas de EasyPrivacy | Página local con rutas de medición y de control | Las solicitudes de Shopify, Vercel y Cloudflare se bloquean al coincidir con las rutas de medición. Las rutas parecidas y las búsquedas que incluyen esos textos siguen funcionando. |
 | M01 · Aislamiento | Wikipedia y HTTPBin en pestañas distintas | Pausa solo un sitio y confirma que el otro sigue activo. Crea una cookie ficticia en cada sitio de prueba y comprueba que borrarla en uno deja la del otro. Cambia de pestaña y verifica que no se mezclan las métricas. |
-| M02 · Actualización | Pausa un sitio y activa el filtro regional en 1.3.1. Actualiza a 1.3.2 en el mismo perfil. | Se conservan el ID, la pausa y las preferencias del filtro regional y de clasificación de cookies. Para paquetes descomprimidos, reemplaza el contenido en la misma carpeta y pulsa **Recargar**. |
+| M02 · Actualización | Pausa un sitio y activa el filtro regional en 1.3.2. Actualiza a 1.4.0 en el mismo perfil. | Se conservan el ID, la pausa y las preferencias del filtro regional y de clasificación de cookies. El nivel inicial es **Moderada**. Para paquetes descomprimidos, reemplaza el contenido en la misma carpeta y pulsa **Recargar**. |
 
 ### Ejecutar las pruebas locales
 
@@ -40,9 +42,9 @@ Desde la raíz del proyecto, con Node.js, Python y navegadores que admitan el pr
 ```sh
 npm test
 npm run build
-python3 -m zipfile -e dist/ghost-cookie-v1.3.2.zip dist/qa-1.3.2
-node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.3.2
-node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.3.2
+python3 -m zipfile -e dist/ghost-cookie-v1.4.0.zip dist/qa-1.4.0
+node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.0
+node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.0
 ```
 
 ### Regresión corregida en la 1.3.1
@@ -50,3 +52,25 @@ node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.3.2
 El fallo se reprodujo en el caso L04 con la 1.3.0. La corrección se verificó en Chrome 158 y Edge 157. El script comprueba tanto el borrado de la cookie particionada en `http://localhost` como la conservación de la cookie del mismo nombre en la partición HTTPS.
 
 Registra cada ejecución con **Caso**, **Navegador y versión**, **Resultado** y **Evidencia**. Para un fallo, anota los pasos y el estado de la protección. Para publicidad variable, anota la URL y la solicitud o elemento observado.
+
+## Niveles y localización de la 1.4.0
+
+| Caso | Resultado esperado |
+| --- | --- |
+| Moderada | Permite un CDN de control y bloquea el anuncio y el rastreador conocido. |
+| Media | Conserva los bloqueos de Moderada y bloquea el destino de telemetría adicional. Elimina parámetros reconocidos de un enlace de seguimiento puro. Conserva las consultas mixtas, las firmas y las rutas de inicio de sesión y pago del caso de prueba. |
+| Severa | Conserva los bloqueos de los niveles previos. Bloquea el CDN de control y permite los recursos del sitio. Un permiso puntual recupera el CDN exacto en la pestaña actual. Sus subdominios, otra pestaña y los rastreadores cubiertos por las listas conservan el bloqueo. |
+| Idiomas | Ajustes, popup y aviso de phishing aparecen en español, inglés y portugués de Brasil cuando el idioma viene del navegador o se selecciona en Ajustes. La elección persiste al reabrir y **Idioma del navegador** restaura la selección automática. |
+| Autoría | Ajustes muestra a Frank Yasel de Armas Mora · Franky Solutions y enlaza al sitio oficial. |
+
+Para comparar [d3ward](https://d3ward.com/adblock), repite la medición completa de 135 casos con cada nivel. El total de la página incluye dominios, scripts simulados y elementos visuales. Revisa también las solicitudes realmente bloqueadas por el navegador, ya que la página puede interpretar un fallo de red como un bloqueo.
+
+Medición del ZIP 1.4.0 con las listas del 22 de noviembre de 2026, filtro regional desactivado y perfiles temporales en Linux.
+
+| Nivel | d3ward en Chrome 158 | d3ward en Edge 158 | Destinos de red bloqueados en ambos |
+| --- | ---: | ---: | ---: |
+| Moderada | 87/135 | 87/135 | 84/131 |
+| Media | 88/135 | 89/135 | 86/131 |
+| Severa | 132/135 | 132/135 | 131/131 |
+
+En Severa, los tres casos restantes corresponden a dos scripts alojados en el mismo sitio de la prueba y un caso de filtrado visual.

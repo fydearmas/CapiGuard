@@ -6,13 +6,24 @@ import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-const [browser, unpacked] = process.argv.slice(2);
+const [browser, unpacked, locale = 'es'] = process.argv.slice(2);
 if (!browser || !unpacked) {
-  console.error('Uso: node tests/browser-smoke.mjs NAVEGADOR CARPETA_DESCOMPRIMIDA');
+  console.error('Uso: node tests/browser-smoke.mjs NAVEGADOR CARPETA_DESCOMPRIMIDA [es|en|pt_BR]');
   process.exit(1);
 }
 const {version} = JSON.parse(await readFile(resolve(unpacked, 'manifest.json')));
+const expectedLocales = {
+  es: { process: 'es_ES', tag: 'es', settings: 'Ajustes', active: 'Activa', warning: 'Bloqueamos un sitio reportado' },
+  en: { process: 'en_US', tag: 'en', settings: 'Settings', active: 'Active', warning: 'We blocked a reported site' },
+  pt_BR: { process: 'pt_BR', tag: 'pt-BR', settings: 'Configurações', active: 'Ativa', warning: 'Bloqueamos um site denunciado' },
+};
+const language = expectedLocales[locale];
+assert.ok(language, 'Idioma de prueba válido');
 const fixtureHost = 'ghostcookie-smoke.test';
+const telemetryHost = 'browser-intake-ap1-datadoghq.com';
+const cdnHost = 'assets.ghostcookie-cdn.test';
+const subdomainHost = 'sub.' + cdnHost;
+const levelResources = [fixtureHost, cdnHost, subdomainHost, telemetryHost, 'doubleclick.net', 'static.doubleclick.net'];
 const cosmeticSource = await readFile(resolve(unpacked, 'rules/cosmetic-selectors.js'), 'utf8');
 const {domains} = JSON.parse(cosmeticSource.slice(cosmeticSource.indexOf(' = ') + 3).trim().slice(0, -1));
 function scopedFixture(scopes) {
@@ -92,9 +103,28 @@ const fixture = createServer((request, response) => {
     response.end(`<main id="content">Contenido</main><aside id="scoped" class="${scopedCase.className}">Anuncio acotado</aside>`);
     return;
   }
+  if (request.url.startsWith('/profile-asset')) {
+    response.setHeader('Content-Type', 'application/javascript');
+    response.end('/* Recurso de prueba */');
+    return;
+  }
   if (hostname !== fixtureHost) {
     response.setHeader('Content-Type', 'application/javascript');
     response.end('window.fixtureScriptLoaded = (window.fixtureScriptLoaded ?? 0) + 1;');
+    return;
+  }
+  if (request.url.split('?')[0] === '/profiles') {
+    const sources = levelResources.map(host => 'http://' + host + ':' + fixture.address().port + '/profile-asset');
+    response.setHeader('Content-Type', 'text/html');
+    response.end(`<!doctype html><main>Prueba de niveles</main><script>
+      window.levelResources = Promise.all(${JSON.stringify(sources)}.map(src => new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = () => resolve(true);
+        script.onerror = () => resolve(false);
+        document.head.append(script);
+      })));
+    </script>`);
     return;
   }
   if (request.url === '/privacy-paths') {
@@ -136,15 +166,18 @@ await new Promise((resolve, reject) => {
 });
 const port = fixture.address().port;
 // DNS de las pruebas apunta a loopback, incluido el destino del caso de phishing.
-const localHosts = [fixtureHost, 'localhost', scopedCase.host, regionalCase.host, regionalAsset, phishingHost, 'doubleclick.net', 'google-analytics.com'];
+const localHosts = [...levelResources, 'localhost', scopedCase.host, regionalCase.host, regionalAsset, phishingHost, 'google-analytics.com'];
 const resolver = [...new Set(localHosts)].map(host => 'MAP ' + host + ' 127.0.0.1').join(', ') + ', MAP * ~NOTFOUND';
 const child = spawn(browser, [
   '--headless=new', '--disable-dev-shm-usage', '--no-first-run',
   '--no-default-browser-check', '--disable-background-networking', '--disable-component-update',
   '--no-proxy-server', '--host-resolver-rules=' + resolver,
-  '--remote-debugging-pipe', '--enable-unsafe-extension-debugging',
+  '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', '--lang=' + language.tag,
   '--user-data-dir=' + profile, 'about:blank',
-], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
+], {
+  stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'],
+  env: { ...process.env, LANGUAGE: language.process, LANG: language.process + '.UTF-8', LC_ALL: language.process + '.UTF-8' },
+});
 let errorLog = '';
 child.stderr.on('data', data => { errorLog = (errorLog + data).slice(-3000); });
 let serial = 0;
@@ -229,7 +262,7 @@ async function openPopup(id, siteUrl) {
   return session;
 }
 
-try {
+async function verify() {
   const {product} = await send('Browser.getVersion');
   const {id} = await send('Extensions.loadUnpacked', {path: resolve(unpacked)});
   const {extensions} = await send('Extensions.getExtensions');
@@ -254,6 +287,26 @@ try {
   console.log(product, version, 'bloquea anuncios y rastreo de red y oculta un anuncio visual');
 
   const popup = await openPopup(id, siteUrl);
+  const signature = await evaluate(settings, `({
+    name: document.querySelector('.developer-credit a').textContent,
+    link: document.querySelector('.developer-credit a').href,
+    heading: document.querySelector('h1').textContent,
+    language: document.documentElement.lang
+  })`);
+  assert.deepEqual(signature, {
+    name: 'Frank Yasel de Armas Mora · Franky Solutions', link: 'https://frankysolutions.com.br/',
+    heading: language.settings, language: language.tag,
+  });
+  assert.equal(await evaluate(popup, 'document.querySelector("#protectionStatus").textContent'), language.active);
+  assert.equal(await evaluate(popup, 'document.documentElement.lang'), language.tag);
+  if (locale !== 'es') {
+    await send('Page.navigate', {url: 'http://' + phishingHost + ':' + port + '/'}, tab);
+    const headline = 'document.querySelector("h1")?.textContent === ' + JSON.stringify(language.warning);
+    await until(() => evaluate(tab, headline + ' && document.documentElement.lang === ' + JSON.stringify(language.tag)),
+      'localización de la advertencia');
+    console.log(product, 'localiza Ajustes, popup y aviso de phishing en', language.tag);
+    return;
+  }
   assert.equal(await evaluate(popup, 'document.querySelector("#protectionStatus").textContent'), 'Activa');
   assert.equal(await evaluate(popup, 'document.querySelector("#trackersBlocked").textContent'), '2');
   const worker = await until(async () => {
@@ -432,13 +485,22 @@ try {
   const assetHits = hits.get(regionalAsset);
   await send('Page.reload', {}, tab);
   await until(() => evaluate(tab, 'document.readyState === "complete" && !window.regionalAdLoaded && ' + regionalDisplay + ' === "none"'), 'el filtro regional bloquea la solicitud y oculta el anuncio');
+  const regionalProbe = 'http://' + regionalAsset + ':' + port + '/regional-ad.js?probe';
+  const blockedAfterLoad = await evaluate(tab, `new Promise(resolve => {
+    const script = document.createElement('script');
+    script.src = ${JSON.stringify(regionalProbe)};
+    script.onerror = () => resolve(true);
+    script.onload = () => resolve(false);
+    document.head.append(script);
+  })`);
+  assert.equal(blockedAfterLoad, true);
   assert.equal(hits.get(regionalAsset), assetHits);
   const regionalPopup = await openPopup(id, regionalUrl);
   const regionalActivity = await evaluate(regionalPopup, `({
     count: document.querySelector('#trackersBlocked').textContent,
     sources: document.querySelector('#blockSources').textContent
   })`);
-  assert.match(regionalActivity.sources, /AdGuard Español\/Portugués 1/, 'Recuento regional: ' + regionalActivity.count + ' · ' + regionalActivity.sources);
+  assert.match(regionalActivity.sources, /AdGuard Español\/Portugués [12]/, 'Recuento regional: ' + regionalActivity.count + ' · ' + regionalActivity.sources);
 
   const globalControl = 'document.querySelector("#globalProtection")';
   await until(() => evaluate(settings, '!' + globalControl + '.disabled'), 'ajustes listos');
@@ -500,6 +562,116 @@ try {
   await until(() => evaluate(tab, 'Boolean(window.privacyPaths)'), 'página con rutas de analítica y controles');
   assert.deepEqual(await evaluate(tab, 'window.privacyPaths'), [false, false, false, true, true, true, false, false, true]);
   console.log(product, 'bloquea rutas de medición y conserva solicitudes con rutas parecidas');
+
+  const changeLevel = async (level, expectedRulesets) => {
+    const select = 'document.querySelector("#privacyLevel")';
+    await until(() => evaluate(settings, '!' + select + '.disabled'), 'selector de nivel activo');
+    await evaluate(settings, select + '.value = ' + JSON.stringify(level) + '; ' + select + '.dispatchEvent(new Event("change"))');
+    await until(() => evaluate(settings, '!' + select + '.disabled && ' + select + '.value === ' + JSON.stringify(level)),
+      'nivel guardado');
+    const ids = await evaluate(settings, 'chrome.declarativeNetRequest.getEnabledRulesets()');
+    assert.deepEqual(ids.filter(id => id.startsWith('privacy_')).sort(), expectedRulesets);
+  };
+  const profilesUrl = siteUrl + 'profiles';
+  const levels = async (session = tab, url = profilesUrl) => {
+    await send('Page.navigate', {url}, session);
+    await until(() => evaluate(session, 'location.href === ' + JSON.stringify(url) + ' && Boolean(window.levelResources)'),
+      'página de prueba de niveles');
+    return evaluate(session, 'window.levelResources');
+  };
+  assert.equal(await evaluate(settings, 'document.querySelector("#privacyLevel").value'), 'moderate');
+  assert.deepEqual(await levels(), [true, true, true, true, false, false]);
+  await changeLevel('medium', ['privacy_medium']);
+  assert.deepEqual(await levels(), [true, true, true, false, false, false]);
+  for (const [path, result] of [
+    ['catalog?utm_source=blog&fbclid=fixture', 'catalog'],
+    ['catalog?utm_source=blog&variant=7', 'catalog?utm_source=blog&variant=7'],
+    ['download?utm_source=blog&sig=fixture', 'download?utm_source=blog&sig=fixture'],
+    ['account/checkout?utm_source=blog', 'account/checkout?utm_source=blog'],
+    ['login?utm_source=blog', 'login?utm_source=blog'],
+  ]) {
+    await send('Page.navigate', {url: siteUrl + path}, tab);
+    await until(() => evaluate(tab, 'document.readyState === "complete" && location.href === ' +
+      JSON.stringify(siteUrl + result)), 'limpieza de navegación ' + path).catch(async (error) => {
+      throw new Error(error.message + ' · ' + await evaluate(tab, 'location.href'));
+    });
+  }
+  console.log(product, 'Moderada conserva la base. Media añade telemetría y limpia enlaces sin tocar controles sensibles');
+
+  await changeLevel('severe', ['privacy_medium', 'privacy_severe']);
+  assert.deepEqual(await levels(), [true, false, false, false, false, false]);
+  const strictPopup = await openPopup(id, profilesUrl);
+  assert.equal(await evaluate(strictPopup, 'document.querySelector("#currentLevel").textContent'), 'Nivel · Severa');
+  const allowDomain = async (popup, domain) => {
+    await evaluate(popup, 'document.querySelector("#resourceExceptions").open = true; ' +
+      'document.querySelector("#resourceDomain").value = ' + JSON.stringify(domain) +
+      '; document.querySelector("#resourceForm").requestSubmit(); true');
+    await until(() => evaluate(popup, 'document.querySelector("#allowedResources").textContent.includes(' + JSON.stringify(domain) + ')'),
+      'permiso agregado para ' + domain);
+  };
+  await allowDomain(strictPopup, cdnHost);
+  await evaluate(strictPopup, 'document.querySelector("#allowedResources button").click()');
+  await until(() => evaluate(strictPopup, '!document.querySelector("#allowedResources button") && ' +
+    'document.activeElement === document.querySelector("#resourceDomain")'), 'permiso revocado desde el panel');
+  await allowDomain(strictPopup, cdnHost);
+  await allowDomain(strictPopup, 'static.doubleclick.net');
+  await allowDomain(strictPopup, telemetryHost);
+  assert.deepEqual(await levels(), [true, true, false, false, false, false]);
+  const duplicateUrl = profilesUrl + '?tab=2';
+  const {targetId: strictOtherTarget} = await send('Target.createTarget', {url: duplicateUrl});
+  const strictOther = await attach(strictOtherTarget);
+  await until(() => evaluate(strictOther, 'Boolean(window.levelResources)'), 'segunda pestaña sin excepción');
+  assert.deepEqual(await evaluate(strictOther, 'window.levelResources'), [true, false, false, false, false, false]);
+  await send('Target.closeTarget', {targetId: strictOtherTarget});
+  await send('Target.activateTarget', {targetId: page.targetId});
+
+  await send('Page.navigate', {url: secondUrl}, tab);
+  await until(() => evaluate(settings, 'chrome.declarativeNetRequest.getSessionRules().then(rules => rules.length === 0)'),
+    'excepciones eliminadas al salir del dominio');
+  assert.deepEqual(await levels(), [true, false, false, false, false, false]);
+
+  const warningTarget = 'http://' + phishingHost + ':' + port + '/login?utm_source=fixture';
+  await send('Page.navigate', {url: warningTarget}, tab);
+  await until(() => evaluate(tab, 'location.href === ' + JSON.stringify(warning)), 'el aviso de phishing gana sobre la limpieza en Severa');
+  assert.equal(hits.get(phishingHost), undefined);
+  console.log(product, 'Severa bloquea terceros, permite excepciones exactas y temporales y conserva el bloqueo de anuncios, rastreadores y phishing');
+
+  const languageSelect = 'document.querySelector("#interfaceLanguage")';
+  assert.equal(await evaluate(settings, languageSelect + '.value'), 'auto');
+  for (const [choice, translation] of [
+    ['pt-BR', expectedLocales.pt_BR], ['en', expectedLocales.en],
+    ['es', expectedLocales.es], ['auto', expectedLocales.es],
+  ]) {
+    await evaluate(settings, languageSelect + '.value = ' + JSON.stringify(choice) + '; ' +
+      languageSelect + '.dispatchEvent(new Event("change"))');
+    await until(() => evaluate(settings, '!' + languageSelect + '.disabled && ' + languageSelect + '.value === ' +
+      JSON.stringify(choice) + ' && document.documentElement.lang === ' + JSON.stringify(translation.tag) +
+      ' && document.querySelector("h1").textContent === ' + JSON.stringify(translation.settings)),
+      'Ajustes conserva y aplica el idioma ' + choice);
+
+    await levels();
+    const translatedPopup = await openPopup(id, profilesUrl);
+    assert.equal(await evaluate(translatedPopup, 'document.querySelector("#protectionStatus").textContent'), translation.active);
+    assert.equal(await evaluate(translatedPopup, 'document.documentElement.lang'), translation.tag);
+    if (choice === 'pt-BR') {
+      assert.equal(await evaluate(translatedPopup, 'document.querySelector("#currentLevel").textContent'), 'Nível Rigorosa');
+      await evaluate(translatedPopup, 'document.querySelector("#resourceExceptions").open = true; ' +
+        'document.querySelector("#resourceDomain").value = "*.example.test"; ' +
+        'document.querySelector("#resourceForm").requestSubmit(); true');
+      await until(() => evaluate(translatedPopup, 'document.querySelector("#notice").textContent === ' +
+        '"Digite um domínio como cdn.exemplo.com."'), 'erro localizado da exceção');
+    }
+
+    await send('Page.navigate', {url: warningTarget}, tab);
+    await until(() => evaluate(tab, 'document.documentElement.lang === ' + JSON.stringify(translation.tag) +
+      ' && document.querySelector("h1")?.textContent === ' + JSON.stringify(translation.warning)),
+      'aviso de phishing en el idioma seleccionado ' + choice);
+  }
+  console.log(product, 'cambia el idioma desde Ajustes y aplica la preferencia al popup, los errores y el aviso local');
+}
+
+try {
+  await verify();
 } catch (error) {
   console.error(error.stack, '\n' + errorLog);
   process.exitCode = 1;

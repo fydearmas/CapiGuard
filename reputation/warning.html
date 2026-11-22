@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ghost Cookie · Sitio bloqueado</title>
+  <title data-i18n="warningTitle">Ghost Cookie · Sitio bloqueado</title>
   <link rel="stylesheet" href="../popup/theme.css">
 </head>
 <body class="standalone">
   <main class="settings-shell warning-shell">
     <img src="../icons/icon48.png" width="44" height="44" alt="">
     <p class="section-label">Ghost Cookie</p>
-    <h1>Bloqueamos un sitio reportado</h1>
-    <p>Este destino coincide con la lista local de sitios reportados por phishing o fraude. Si tenías que iniciar sesión o hacer un pago, abre el sitio oficial desde un marcador o escribe su dirección.</p>
+    <h1 data-i18n="warningHeading">Bloqueamos un sitio reportado</h1>
+    <p data-i18n="warningBody">Este destino coincide con la lista local de sitios reportados por phishing o fraude. Si tenías que iniciar sesión o hacer un pago, abre el sitio oficial desde un marcador o escribe su dirección.</p>
     <div class="form-actions">
-      <a class="button primary" href="about:blank">Salir del sitio bloqueado</a>
-      <a class="button quiet" href="https://phishdestroy.io/">Consultar al proveedor de la lista</a>
+      <a class="button primary" href="about:blank" data-i18n="warningLeave">Salir del sitio bloqueado</a>
+      <a class="button quiet" href="https://phishdestroy.io/" data-i18n="warningProvider">Consultar al proveedor de la lista</a>
     </div>
   </main>
+  <script type="module" src="warning.js"></script>
 </body>
 </html>

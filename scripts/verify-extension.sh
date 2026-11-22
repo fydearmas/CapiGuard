@@ -16,6 +16,8 @@ fi
 for browser in google-chrome microsoft-edge; do
   browser_path=$(command -v "$browser")
   python3 -m zipfile -e "dist/ghost-cookie-v$version.zip" "$qa_dir/$browser"
-  XDG_CONFIG_HOME="$qa_dir/$browser-config" XDG_DATA_HOME="$qa_dir/$browser-data" \
-    dbus-run-session -- node tests/browser-smoke.mjs "$browser_path" "$qa_dir/$browser"
+  for locale in es en pt_BR; do
+    XDG_CONFIG_HOME="$qa_dir/$browser-config" XDG_DATA_HOME="$qa_dir/$browser-data" \
+      dbus-run-session -- node tests/browser-smoke.mjs "$browser_path" "$qa_dir/$browser" "$locale"
+  done
 done

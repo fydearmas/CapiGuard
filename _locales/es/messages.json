@@ -4,5 +4,443 @@
   },
   "extensionDescription": {
     "message": "Bloquea anuncios y rastreadores, gestiona cookies y recibe avisos locales de phishing."
+  },
+  "languageTag": {
+    "message": "es"
+  },
+  "settingsTitle": {
+    "message": "Ajustes de Ghost Cookie"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "protection": {
+    "message": "Protección"
+  },
+  "enableProtection": {
+    "message": "Activar filtros y avisos de phishing"
+  },
+  "levelLabel": {
+    "message": "Nivel de protección"
+  },
+  "level_moderate": {
+    "message": "Moderada"
+  },
+  "level_medium": {
+    "message": "Media"
+  },
+  "level_severe": {
+    "message": "Severa"
+  },
+  "help_moderate": {
+    "message": "Bloquea anuncios y rastreadores conocidos. Muestra avisos de phishing."
+  },
+  "help_medium": {
+    "message": "Añade filtros para analítica, diagnósticos y grabaciones de sesión. Quita parámetros de seguimiento de algunos enlaces."
+  },
+  "help_severe": {
+    "message": "Bloquea además recursos de terceros. Algunos videos, pagos o inicios de sesión podrían fallar. Puedes permitir un dominio desde el panel de la pestaña."
+  },
+  "levelSaved": {
+    "message": "Nivel guardado. Recarga las pestañas abiertas para aplicar el cambio desde el inicio."
+  },
+  "currentLevel": {
+    "message": "Nivel · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "developedBy": {
+    "message": "Desarrollado por"
+  },
+  "classifyCookies": {
+    "message": "Mostrar categorías estimadas de cookies"
+  },
+  "regionalFilter": {
+    "message": "Filtro adicional para sitios en español y portugués"
+  },
+  "regionalHelp": {
+    "message": "Añade el filtro regional de AdGuard. Si un sitio falla tras activarlo, puedes desmarcarlo aquí."
+  },
+  "regionalName": {
+    "message": "AdGuard Español/Portugués"
+  },
+  "installedLists": {
+    "message": "Listas instaladas"
+  },
+  "checking": {
+    "message": "Comprobando…"
+  },
+  "pausedSites": {
+    "message": "Sitios en pausa"
+  },
+  "pausedSitesCount": {
+    "message": "Sitios en pausa ($VALUE$)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pausedSitesEmpty": {
+    "message": "No hay sitios en pausa."
+  },
+  "resumeAllSites": {
+    "message": "Reanudar todos los sitios"
+  },
+  "resume": {
+    "message": "Reanudar"
+  },
+  "resumeDomain": {
+    "message": "Reanudar $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resumedDomain": {
+    "message": "Se quitó la pausa de $VALUE$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "dateUnavailable": {
+    "message": "Fecha no disponible"
+  },
+  "protectionEnabled": {
+    "message": "Protección activada."
+  },
+  "protectionPaused": {
+    "message": "Protección en pausa."
+  },
+  "regionalEnabled": {
+    "message": "Preferencia activada. Se aplica cuando la protección global está activa."
+  },
+  "regionalDisabled": {
+    "message": "Filtro regional desactivado."
+  },
+  "preferenceSaved": {
+    "message": "Preferencia guardada."
+  },
+  "allSitesResumed": {
+    "message": "Se reanudaron todos los sitios."
+  },
+  "phishingActive": {
+    "message": "Los avisos de phishing siguen activos."
+  },
+  "sitePause": {
+    "message": "Pausar en este sitio"
+  },
+  "resumeReload": {
+    "message": "Reanudar y recargar"
+  },
+  "refresh": {
+    "message": "Actualizar"
+  },
+  "troubleshoot": {
+    "message": "Este sitio no funciona"
+  },
+  "troubleshootHelp": {
+    "message": "Prueba a recargar esta pestaña con el filtrado en pausa. Puedes reanudarlo aquí. La pausa termina al salir del dominio o cerrar la pestaña."
+  },
+  "pauseReload": {
+    "message": "Pausar y recargar"
+  },
+  "reportProblem": {
+    "message": "Reportar problema"
+  },
+  "resourceExceptions": {
+    "message": "Permitir un recurso externo"
+  },
+  "resourceHelp": {
+    "message": "Permite el dominio exacto en esta pestaña. El permiso termina al cambiar de sitio o cerrar la pestaña. Los filtros de anuncios y rastreadores conocidos siguen activos."
+  },
+  "resourceDomain": {
+    "message": "Dominio del recurso"
+  },
+  "resourceExample": {
+    "message": "cdn.ejemplo.com"
+  },
+  "allowOnce": {
+    "message": "Permitir"
+  },
+  "revokeResource": {
+    "message": "Revocar"
+  },
+  "revokeResourceDomain": {
+    "message": "Revocar permiso para $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resourceRequiresSevere": {
+    "message": "Activa la protección Severa en este sitio para permitir un recurso."
+  },
+  "invalidResourceDomain": {
+    "message": "Introduce un dominio como cdn.ejemplo.com."
+  },
+  "resourceLimit": {
+    "message": "Puedes permitir hasta 12 dominios en esta pestaña."
+  },
+  "pageActivity": {
+    "message": "Actividad de esta página"
+  },
+  "blockedRequests": {
+    "message": "Solicitudes bloqueadas"
+  },
+  "detectedTrackers": {
+    "message": "Rastreadores detectados"
+  },
+  "filteredElements": {
+    "message": "Elementos filtrados"
+  },
+  "noData": {
+    "message": "Sin datos"
+  },
+  "lastCount": {
+    "message": "Último recuento"
+  },
+  "siteReputation": {
+    "message": "Reputación del sitio"
+  },
+  "siteDetails": {
+    "message": "Detalles del sitio"
+  },
+  "activity": {
+    "message": "Actividad"
+  },
+  "cookies": {
+    "message": "Cookies"
+  },
+  "noTrackers": {
+    "message": "Sin rastreadores detectados."
+  },
+  "siteCookies": {
+    "message": "Cookies de este sitio"
+  },
+  "deleteAll": {
+    "message": "Eliminar todas"
+  },
+  "deleteAllQuestion": {
+    "message": "¿Eliminar todas las cookies?"
+  },
+  "reloginHelp": {
+    "message": "Puede que tengas que volver a iniciar sesión en este sitio."
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "deleteCookies": {
+    "message": "Eliminar cookies"
+  },
+  "noActivePage": {
+    "message": "Sin página web activa"
+  },
+  "protectionPartial": {
+    "message": "Estado de protección incompleto"
+  },
+  "pausedGlobal": {
+    "message": "En pausa global"
+  },
+  "pausedSite": {
+    "message": "En pausa en este sitio"
+  },
+  "pausedTab": {
+    "message": "En pausa en esta pestaña"
+  },
+  "active": {
+    "message": "Activa"
+  },
+  "resumeSite": {
+    "message": "Reanudar en este sitio"
+  },
+  "noDataHelp": {
+    "message": "El navegador aún no ofrece datos de bloqueo para esta página."
+  },
+  "staleDataHelp": {
+    "message": "El navegador no pudo actualizar el recuento de esta página."
+  },
+  "activityHelp": {
+    "message": "Los bloqueos cuentan solicitudes de red. Las detecciones señalan rastreadores vistos en la página y el filtro visual oculta elementos."
+  },
+  "activityPaused": {
+    "message": "El filtrado de anuncios y rastreadores está en pausa para esta página."
+  },
+  "blocksByList": {
+    "message": "Bloqueos por lista · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteReported": {
+    "message": "Sitio reportado"
+  },
+  "riskUnavailable": {
+    "message": "Lista local no disponible"
+  },
+  "riskReview": {
+    "message": "Señales para revisar"
+  },
+  "riskNone": {
+    "message": "Sin amenazas conocidas"
+  },
+  "riskInsecure": {
+    "message": "Conexión sin HTTPS"
+  },
+  "riskInternational": {
+    "message": "El dominio contiene caracteres internacionales"
+  },
+  "riskLookalike": {
+    "message": "El dominio se parece al de una marca"
+  },
+  "riskLocalMatch": {
+    "message": "Coincidencia con la lista local"
+  },
+  "riskKnownHelp": {
+    "message": "El dominio coincide con la lista local de PhishDestroy. Abre el sitio oficial antes de introducir datos."
+  },
+  "riskUnavailableHelp": {
+    "message": "No se pudo consultar la lista local de PhishDestroy."
+  },
+  "riskReviewHelp": {
+    "message": "Son señales observadas en la dirección de la página. Verifica el dominio antes de iniciar sesión o pagar."
+  },
+  "riskNoneHelp": {
+    "message": "El dominio no coincide con sitios reportados en la lista instalada de PhishDestroy."
+  },
+  "trackerPaused": {
+    "message": "La detección de rastreadores está en pausa."
+  },
+  "pageCode": {
+    "message": "Código en la página"
+  },
+  "analytics": {
+    "message": "Analítica"
+  },
+  "social": {
+    "message": "Redes sociales"
+  },
+  "advertising": {
+    "message": "Publicidad"
+  },
+  "noCookies": {
+    "message": "Sin cookies de este sitio."
+  },
+  "cookiesUnavailable": {
+    "message": "El navegador no pudo consultar estas cookies."
+  },
+  "partitioned": {
+    "message": "Particionada"
+  },
+  "delete": {
+    "message": "Eliminar"
+  },
+  "deleteCookieName": {
+    "message": "Eliminar cookie $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "oneCookieRemoved": {
+    "message": "Se eliminó 1 cookie."
+  },
+  "cookiesRemoved": {
+    "message": "Cookies eliminadas: $VALUE$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "cookiesRemaining": {
+    "message": "Aún quedan $VALUE$ de las seleccionadas.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "cookie_essential": {
+    "message": "Esencial"
+  },
+  "cookie_functional": {
+    "message": "Funcional"
+  },
+  "cookie_tracking": {
+    "message": "Rastreo"
+  },
+  "cookie_advertising": {
+    "message": "Publicidad"
+  },
+  "cookie_unknown": {
+    "message": "Desconocida"
+  },
+  "reloadToApply": {
+    "message": "Recarga la página para aplicar el cambio desde el inicio."
+  },
+  "warningTitle": {
+    "message": "Ghost Cookie · Sitio bloqueado"
+  },
+  "warningHeading": {
+    "message": "Bloqueamos un sitio reportado"
+  },
+  "warningBody": {
+    "message": "Este destino coincide con la lista local de sitios reportados por phishing o fraude. Si tenías que iniciar sesión o hacer un pago, abre el sitio oficial desde un marcador o escribe su dirección."
+  },
+  "warningLeave": {
+    "message": "Salir del sitio bloqueado"
+  },
+  "warningProvider": {
+    "message": "Consultar al proveedor de la lista"
+  },
+  "errorNoResponse": {
+    "message": "Ghost Cookie no recibió una respuesta del navegador."
+  },
+  "errorPageChangedRetry": {
+    "message": "La página cambió. Actualiza el panel e inténtalo de nuevo."
+  },
+  "errorPageChanged": {
+    "message": "La página cambió. Actualiza el panel."
+  },
+  "errorAlreadyPaused": {
+    "message": "El filtrado ya está en pausa para esta página."
+  },
+  "errorCookieGone": {
+    "message": "La cookie ya no está disponible. Actualiza el panel."
+  },
+  "errorOpenSite": {
+    "message": "Abre una página web para usar esta acción."
+  },
+  "errorAction": {
+    "message": "No se pudo completar la acción en el navegador."
+  },
+  "errorCookieStore": {
+    "message": "El navegador no encontró el almacén de cookies de esta pestaña."
+  },
+  "pauseLimit": {
+    "message": "Alcanzaste el límite de sitios en pausa."
+  },
+  "languageLabel": {
+    "message": "Idioma de la interfaz"
+  },
+  "languageAuto": {
+    "message": "Idioma del navegador"
+  },
+  "languageSaveError": {
+    "message": "No se pudo guardar el idioma."
+  },
+  "easyListName": {
+    "message": "EasyList y EasyPrivacy"
   }
 }
