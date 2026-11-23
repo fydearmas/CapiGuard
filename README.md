@@ -1,4 +1,4 @@
-# Ghost Cookie 1.4.0
+# Ghost Cookie 1.4.1
 
 **Español** · [English](README.en.md) · [Português (Brasil)](README.pt-BR.md)
 
@@ -10,7 +10,7 @@ Extensión de escritorio para **Chrome y Microsoft Edge** con soporte para las r
 
 Las versiones distribuidas en tiendas se instalan desde la ficha de cada navegador. Para una instalación descomprimida de desarrollo:
 
-1. Extrae **ghost-cookie-v1.4.0.zip** en una carpeta fija.
+1. Extrae **ghost-cookie-v1.4.1.zip** en una carpeta fija.
 2. Abre la página de extensiones de Chrome en **chrome://extensions/**.
 3. Activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta que contiene **manifest.json**.
 4. Abre una página nueva o recarga la pestaña donde quieras usar el filtro visual. Fija el icono de Ghost Cookie si quieres abrir el panel desde la barra.

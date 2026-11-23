@@ -1,4 +1,4 @@
-# Privacidad y permisos de Ghost Cookie 1.4.0
+# Privacidad y permisos de Ghost Cookie 1.4.1
 
 **Español** · [English](PROTECTION.en.md) · [Português (Brasil)](PROTECTION.pt-BR.md)
 
@@ -16,8 +16,8 @@ Ghost Cookie puede leer la actividad necesaria para aplicar filtros y gestionar 
 
 ## Procesamiento local
 
-Franky Solutions distribuye Ghost Cookie. La extensión aplica localmente los filtros de publicidad, rastreo y reputación. Los eventos de actividad de cada pestaña se guardan durante la sesión del navegador. El panel calcula su explicación en el equipo. Los filtros se actualizan al instalar una nueva versión desde la tienda. La extensión procesa la URL del documento activo y señales del contenido para aplicar los filtros. Consulta las cookies del sitio para listar sus metadatos y borrarlas a petición del usuario. Los valores de las cookies permanecen en el navegador. El enlace para reportar problemas abre el formulario de GitHub en blanco. El filtro regional y las métricas funcionan sin transferir datos de navegación a servicios externos. El idioma de la interfaz, el nivel elegido y las pausas por dominio se guardan en el dispositivo. En Severa, los dominios de recursos externos que permitas se guardan como reglas de sesión de la pestaña. Se retiran al cambiar de dominio, cerrar la pestaña o salir del navegador. Los niveles Media y Severa aplican localmente reglas que eliminan parámetros de seguimiento en ciertas navegaciones. El enlace de autoría en Ajustes abre el sitio de Franky Solutions cuando lo pulsas.
+Franky Solutions distribuye Ghost Cookie. La extensión aplica localmente los filtros de publicidad, rastreo y reputación. Los eventos de actividad de cada pestaña se guardan durante la sesión del navegador. El panel calcula su explicación en el equipo. Los filtros se actualizan al instalar una nueva versión desde la tienda. La extensión procesa la URL del documento activo y señales del contenido para aplicar los filtros. Consulta las cookies del sitio para listar sus metadatos y borrarlas a petición del usuario. Los valores de las cookies permanecen en el navegador. El enlace para reportar problemas abre el formulario de GitHub en blanco. El filtro regional y las métricas funcionan sin transferir datos de navegación a servicios externos. El idioma de la interfaz, el nivel elegido y las pausas por dominio se guardan en el dispositivo. En Severa, los dominios de recursos externos que permitas se guardan como reglas de sesión de la pestaña. Se retiran al cambiar de dominio, cerrar la pestaña o salir del navegador. Los niveles Media y Severa aplican localmente reglas que eliminan parámetros de seguimiento en ciertas navegaciones. El enlace de autoría en Ajustes abre el sitio web del desarrollador cuando lo pulsas.
 
 El uso de información obtenido mediante las APIs del navegador sigue los requisitos de Uso Limitado aplicables de Chrome Web Store. [Política de Uso Limitado](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
 
-Para consultas sobre privacidad, utiliza el contacto oficial de [Franky Solutions](https://frankysolutions.com.br/).
+Para consultas sobre privacidad, contacta con el desarrollador a través de su [sitio web](https://frankdearmas.dev/).

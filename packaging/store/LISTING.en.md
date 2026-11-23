@@ -1,8 +1,8 @@
-# Ghost Cookie 1.4.0 store listing and submission
+# Ghost Cookie 1.4.1 store listing and submission
 
 [Español](LISTING.md) · **English** · [Português (Brasil)](LISTING.pt-BR.md)
 
-Update the existing listings using `dist/ghost-cookie-v1.4.0.zip`. Verify the archive against `dist/ghost-cookie-v1.4.0-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
+Update the existing listings using `dist/ghost-cookie-v1.4.1.zip`. Verify the archive against `dist/ghost-cookie-v1.4.1-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
 
 ## Identity and assets
 
@@ -11,7 +11,7 @@ Update the existing listings using `dist/ghost-cookie-v1.4.0.zip`. Verify the ar
 | Name | Ghost Cookie |
 | Listing languages | Spanish (`es`, default), English (`en`), Brazilian Portuguese (`pt_BR`) |
 | Project | [GitHub repository](https://github.com/fydearmas/GhostCookie) |
-| Developer | [Franky Solutions](https://frankysolutions.com.br/) |
+| Developer | [Frank Yasel de Armas Mora](https://frankdearmas.dev/) |
 | Support | [GitHub issues](https://github.com/fydearmas/GhostCookie/issues) |
 | Privacy policy | [Public policy and language links](https://github.com/fydearmas/GhostCookie/blob/main/PROTECTION.md) |
 | Regional filter | [Source and license](https://github.com/fydearmas/GhostCookie/tree/main/rules/adguard-es-pt) |
@@ -26,13 +26,13 @@ The short descriptions come from the manifest. Copy the matching long descriptio
 
 Suggested single purpose for the privacy form: protect browsing privacy through local ad and tracker blocking, cookie management for the active site, and warnings about reported phishing destinations.
 
-Version 1.4.0 adds three cumulative protection levels, per-tab domain exceptions in Strict, and a manual language selector or browser-language setting. Settings shows the developer credit and website. The release also updates EasyList, EasyPrivacy, and PhishDestroy.
+Version 1.4.1 corrects the developer website shown in Settings and in the extension metadata. It also updates EasyList, EasyPrivacy, PhishDestroy, and the AdGuard Spanish/Portuguese filter.
 
 ## Chrome Web Store
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.0. |
+| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.1. |
 | **Store listing** | Select each supported language and paste its long description. Check **Privacy & Security**, links, and the screenshot for that language. Supply the icon and optional promo tile. |
 | **Privacy** | Provide the single purpose and permission justifications. Review data declarations against the policy and the extension's local access to cookies, activity, and content. Select **No** for remote code and verify the public policy link. |
 | **Test instructions** | Use the public-site reviewer instructions below. |
@@ -44,7 +44,7 @@ Version 1.4.0 adds three cumulative protection levels, per-tab domain exceptions
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.0. |
+| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.1. |
 | **Availability and Properties** | Check public visibility, markets, category, and links. Keep the existing distribution selection. |
 | **Privacy** | Update the single purpose and permission justifications. Select **No** for remote code. Review the data disclosures and certifications, and check the public policy link. |
 | **Store listings → Edit details** | Paste each long description. The short description comes from the manifest. Provide the icon, at least 128 × 128, and the matching Settings screenshot. The promo tile is optional. |

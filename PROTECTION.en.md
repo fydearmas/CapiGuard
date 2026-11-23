@@ -1,4 +1,4 @@
-# Ghost Cookie 1.4.0 privacy and permissions
+# Ghost Cookie 1.4.1 privacy and permissions
 
 [Español](PROTECTION.md) · **English** · [Português (Brasil)](PROTECTION.pt-BR.md)
 
@@ -18,8 +18,8 @@ Ghost Cookie can read the activity needed to apply filters and manage site cooki
 
 Franky Solutions distributes Ghost Cookie. The extension applies ad, tracker, and reputation filters on the device. Activity events for each tab are kept for the browser session, and the popup calculates explanations locally. Filters update when you install a new store version. The extension processes the active document URL and signals from its content to apply filters. It reads site cookies to list their metadata and deletes them at your request. Cookie values stay in the browser. The report link opens an empty GitHub form. The regional filter and metrics work without transferring browsing data to third-party services.
 
-The interface language, protection level, and paused domains are stored on the device. In Strict mode, external resource domains you allow are stored as session rules for that tab. They are removed when you change domains, close the tab, or exit the browser. Medium and Strict apply local rules to remove tracking parameters on certain navigations. The developer link in Settings opens the Franky Solutions site when you click it.
+The interface language, protection level, and paused domains are stored on the device. In Strict mode, external resource domains you allow are stored as session rules for that tab. They are removed when you change domains, close the tab, or exit the browser. Medium and Strict apply local rules to remove tracking parameters on certain navigations. The developer link in Settings opens the developer’s website when you click it.
 
 Use of information received through browser APIs adheres to the applicable Chrome Web Store Limited Use requirements. [Limited Use policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
 
-For privacy questions, use the official [Franky Solutions contact](https://frankysolutions.com.br/).
+For privacy questions, contact the developer through his [website](https://frankdearmas.dev/).

@@ -290,12 +290,13 @@ async function verify() {
   const signature = await evaluate(settings, `({
     name: document.querySelector('.developer-credit a').textContent,
     link: document.querySelector('.developer-credit a').href,
+    homepage: chrome.runtime.getManifest().homepage_url,
     heading: document.querySelector('h1').textContent,
     language: document.documentElement.lang
   })`);
   assert.deepEqual(signature, {
-    name: 'Frank Yasel de Armas Mora · Franky Solutions', link: 'https://frankysolutions.com.br/',
-    heading: language.settings, language: language.tag,
+    name: 'Frank Yasel de Armas Mora', link: 'https://frankdearmas.dev/',
+    homepage: 'https://frankdearmas.dev/', heading: language.settings, language: language.tag,
   });
   assert.equal(await evaluate(popup, 'document.querySelector("#protectionStatus").textContent'), language.active);
   assert.equal(await evaluate(popup, 'document.documentElement.lang'), language.tag);
@@ -308,7 +309,19 @@ async function verify() {
     return;
   }
   assert.equal(await evaluate(popup, 'document.querySelector("#protectionStatus").textContent'), 'Activa');
-  assert.equal(await evaluate(popup, 'document.querySelector("#trackersBlocked").textContent'), '2');
+  const blockCount = 'document.querySelector("#trackersBlocked").textContent';
+  const refreshReady = '!document.querySelector("#refresh").disabled';
+  let initialCount = await evaluate(popup, blockCount);
+  // Chromium may publish rule matches after the popup takes its first snapshot.
+  // Limit refreshes so this assertion leaves quota for the rest of the suite.
+  for (let retry = 0; initialCount !== '2' && retry < 2; retry++) {
+    await sleep(1000);
+    await until(() => evaluate(popup, refreshReady), 'popup ready to refresh');
+    await evaluate(popup, 'document.querySelector("#refresh").click()');
+    await until(() => evaluate(popup, refreshReady), 'popup count refreshed');
+    initialCount = await evaluate(popup, blockCount);
+  }
+  assert.equal(initialCount, '2', 'recuento inicial del popup');
   const worker = await until(async () => {
     const {targetInfos} = await send('Target.getTargets');
     return targetInfos.find(target => target.type === 'service_worker' && target.url === 'chrome-extension://' + id + '/background/service-worker.js');

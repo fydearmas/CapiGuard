@@ -42,9 +42,9 @@ Na raiz do projeto, use Node.js, Python e navegadores compatíveis com o protoco
 ~~~sh
 npm test
 npm run build
-python3 -m zipfile -e dist/ghost-cookie-v1.4.0.zip dist/qa-1.4.0
-node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.0
-node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.0
+python3 -m zipfile -e dist/ghost-cookie-v1.4.1.zip dist/qa-1.4.1
+node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.1
+node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.1
 ~~~
 
 O caso L04 reproduziu um erro na 1.3.0. A correção da 1.3.1 foi verificada no Chrome 158 e no Edge 157. O script confirma que excluir o cookie de `http://localhost` preserva o cookie de mesmo nome na partição HTTPS.
@@ -59,7 +59,7 @@ Registre o caso, o navegador e sua versão, o resultado e a evidência. Em caso 
 | Média | Mantém os bloqueios de Moderada e bloqueia o destino adicional de telemetria. Limpa os parâmetros reconhecidos de uma consulta composta apenas por rastreamento. Preserva consultas mistas, assinaturas e caminhos de login e pagamento do teste. |
 | Rigorosa | Mantém os bloqueios anteriores. Bloqueia o CDN de controle e permite recursos do próprio site. Uma exceção temporária libera o CDN exato na aba escolhida. Subdomínios, outras abas e rastreadores conhecidos continuam bloqueados. |
 | Idiomas | Configurações, painel e alerta de phishing usam espanhol, inglês ou português do Brasil pelo navegador ou pelas Configurações. A escolha manual é mantida ao reabrir. **Idioma do navegador** restaura a seleção automática. |
-| Autoria | As Configurações exibem Frank Yasel de Armas Mora · Franky Solutions e um link para o site oficial. |
+| Autoria | As Configurações exibem Frank Yasel de Armas Mora e um link para o [site do desenvolvedor](https://frankdearmas.dev/). |
 
 Execute os 135 casos do [d3ward](https://d3ward.com/adblock) em cada nível. O total da página inclui domínios, scripts simulados e elementos visuais. Compare com os bloqueios reais, pois a página pode contar erros de rede como bloqueios.
 

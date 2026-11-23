@@ -1,6 +1,6 @@
 {
   "name": "ghost-cookie-build",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Build tools for Ghost Cookie extension",
   "scripts": {

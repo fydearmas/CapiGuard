@@ -6,6 +6,11 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
 
+## [1.4.1] - 2026-11-23
+
+- Corregido el enlace al [sitio del desarrollador](https://frankdearmas.dev/) en Ajustes, el manifiesto y la documentación. La firma de Ajustes muestra el nombre del desarrollador.
+- Listas actualizadas. EasyList y EasyPrivacy usan la revisión `953ba7ea46e6`, PhishDestroy usa `c07de23ab187` y el filtro AdGuard Español/Portugués usa la versión `2.0.36.54`.
+
 ## [1.4.0] - 2026-11-22
 
 - Tres niveles acumulativos de protección. Moderada conserva los filtros de base. Media añade bloqueo de analítica, diagnósticos y grabaciones de sesión, y elimina parámetros de rastreo de algunos enlaces. Severa añade el bloqueo de recursos de terceros.

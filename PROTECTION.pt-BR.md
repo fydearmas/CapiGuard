@@ -1,4 +1,4 @@
-# Privacidade e permissões do Ghost Cookie 1.4.0
+# Privacidade e permissões do Ghost Cookie 1.4.1
 
 [Español](PROTECTION.md) · [English](PROTECTION.en.md) · **Português (Brasil)**
 
@@ -18,8 +18,8 @@ O Ghost Cookie pode ler a atividade necessária para aplicar filtros e gerenciar
 
 A Franky Solutions distribui o Ghost Cookie. A extensão aplica filtros de publicidade, rastreamento e reputação no dispositivo. Os eventos de atividade de cada aba ficam armazenados durante a sessão do navegador. O painel calcula suas explicações localmente. Os filtros são atualizados com a instalação de uma nova versão pela loja. A extensão processa o endereço do documento ativo e sinais do conteúdo para aplicar os filtros. Consulta os cookies do site para listar seus metadados e os exclui a seu pedido. Os valores dos cookies ficam no navegador. O link para relatar problemas abre um formulário vazio no GitHub. O filtro regional e as métricas funcionam sem transferir dados de navegação para serviços externos.
 
-O idioma da interface, o nível de proteção e os domínios em pausa ficam armazenados no dispositivo. No modo Rigoroso, os domínios de recursos externos que você libera são armazenados como regras de sessão da aba. Eles são removidos ao mudar de domínio, fechar a aba ou sair do navegador. Os níveis Média e Rigorosa aplicam regras locais para remover parâmetros de rastreamento em certas navegações. O link do desenvolvedor nas Configurações abre o site da Franky Solutions quando clicado.
+O idioma da interface, o nível de proteção e os domínios em pausa ficam armazenados no dispositivo. No modo Rigoroso, os domínios de recursos externos que você libera são armazenados como regras de sessão da aba. Eles são removidos ao mudar de domínio, fechar a aba ou sair do navegador. Os níveis Média e Rigorosa aplicam regras locais para remover parâmetros de rastreamento em certas navegações. O link nas Configurações abre o site do desenvolvedor quando clicado.
 
 O uso de informações obtidas pelas APIs do navegador segue os requisitos de Uso Limitado aplicáveis da Chrome Web Store. [Política de Uso Limitado](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
 
-Para dúvidas sobre privacidade, use o [contato oficial da Franky Solutions](https://frankysolutions.com.br/).
+Para dúvidas sobre privacidade, entre em contato com o desenvolvedor pelo [site](https://frankdearmas.dev/).

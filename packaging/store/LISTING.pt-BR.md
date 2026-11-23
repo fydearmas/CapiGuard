@@ -1,8 +1,8 @@
-# Ficha e envio do Ghost Cookie 1.4.0 às lojas
+# Ficha e envio do Ghost Cookie 1.4.1 às lojas
 
 [Español](LISTING.md) · [English](LISTING.en.md) · **Português (Brasil)**
 
-Atualize as fichas existentes com `dist/ghost-cookie-v1.4.0.zip`. Confira o arquivo com a soma em `dist/ghost-cookie-v1.4.0-SHA256SUMS.txt`. Antes de enviar, confirme que a branch pública `main` contém a política de privacidade atualizada e os avisos de licença.
+Atualize as fichas existentes com `dist/ghost-cookie-v1.4.1.zip`. Confira o arquivo com a soma em `dist/ghost-cookie-v1.4.1-SHA256SUMS.txt`. Antes de enviar, confirme que a branch pública `main` contém a política de privacidade atualizada e os avisos de licença.
 
 ## Identificação e imagens
 
@@ -11,7 +11,7 @@ Atualize as fichas existentes com `dist/ghost-cookie-v1.4.0.zip`. Confira o arqu
 | Nome | Ghost Cookie |
 | Idiomas da ficha | Espanhol (`es`, padrão), inglês (`en`) e português do Brasil (`pt_BR`) |
 | Projeto | [Repositório no GitHub](https://github.com/fydearmas/GhostCookie) |
-| Desenvolvedor | [Franky Solutions](https://frankysolutions.com.br/) |
+| Desenvolvedor | [Frank Yasel de Armas Mora](https://frankdearmas.dev/) |
 | Suporte | [Issues no GitHub](https://github.com/fydearmas/GhostCookie/issues) |
 | Política de privacidade | [Política pública e links dos idiomas](https://github.com/fydearmas/GhostCookie/blob/main/PROTECTION.md) |
 | Filtro regional | [Fonte e licença](https://github.com/fydearmas/GhostCookie/tree/main/rules/adguard-es-pt) |
@@ -26,13 +26,13 @@ As descrições curtas vêm do manifesto. Copie as descrições longas correspon
 
 Finalidade sugerida para o formulário de privacidade: proteger a privacidade na navegação por meio de bloqueio local de anúncios e rastreadores, gestão de cookies do site ativo e alertas de destinos denunciados por phishing.
 
-A versão 1.4.0 acrescenta três níveis cumulativos, exceções de domínio por aba no nível Rigorosa e a seleção manual de idioma ou uso do idioma do navegador. As Configurações mostram a autoria e o site do desenvolvedor. A versão também atualiza EasyList, EasyPrivacy e PhishDestroy.
+A versão 1.4.1 corrige o endereço do site do desenvolvedor nas Configurações e nos metadados da extensão. Ela também atualiza EasyList, EasyPrivacy, PhishDestroy e o filtro AdGuard Espanhol/Português.
 
 ## Chrome Web Store
 
 | Tela | O que atualizar ou conferir |
 | --- | --- |
-| **Package** | Na ficha existente, selecione **Upload New Package** e confira a versão 1.4.0. |
+| **Package** | Na ficha existente, selecione **Upload New Package** e confira a versão 1.4.1. |
 | **Store listing** | Selecione cada idioma e cole sua descrição longa. Confira a categoria **Privacy & Security**, os links e a captura no idioma correspondente. Envie o ícone e, opcionalmente, a imagem promocional. |
 | **Privacy** | Preencha a finalidade única e as justificativas de permissões. Confira as declarações de dados com a política e o acesso local a cookies, atividade e conteúdo. Selecione **No** em código remoto e verifique o link público da política. |
 | **Test instructions** | Use as instruções de teste abaixo. |
@@ -44,7 +44,7 @@ A versão 1.4.0 acrescenta três níveis cumulativos, exceções de domínio por
 
 | Tela | O que atualizar ou conferir |
 | --- | --- |
-| **Extension overview / Packages** | Inicie uma atualização para a extensão existente, troque o ZIP e confira se o painel indica 1.4.0. |
+| **Extension overview / Packages** | Inicie uma atualização para a extensão existente, troque o ZIP e confira se o painel indica 1.4.1. |
 | **Availability e Properties** | Confira visibilidade pública, mercados, categoria e links. Mantenha a distribuição já escolhida na ficha. |
 | **Privacy** | Atualize a finalidade e as justificativas. Selecione **No** em código remoto. Revise as declarações de dados e as certificações e confira o link público da política. |
 | **Store listings → Edit details** | Cole cada descrição longa. A curta vem do manifesto. Use o ícone de pelo menos 128 × 128 e a captura no idioma certo. A imagem promocional é opcional. |

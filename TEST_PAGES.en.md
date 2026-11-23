@@ -42,9 +42,9 @@ From the project root, use Node.js, Python, and browsers that support Chromium�
 ~~~sh
 npm test
 npm run build
-python3 -m zipfile -e dist/ghost-cookie-v1.4.0.zip dist/qa-1.4.0
-node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.0
-node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.0
+python3 -m zipfile -e dist/ghost-cookie-v1.4.1.zip dist/qa-1.4.1
+node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.1
+node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.1
 ~~~
 
 Case L04 reproduced a bug in 1.3.0. The 1.3.1 fix was verified on Chrome 158 and Edge 157. The script checks that deletion in the `http://localhost` partition preserves the same-name cookie in the HTTPS partition.
@@ -59,7 +59,7 @@ Record the case, browser and version, outcome, and evidence. For a failure, incl
 | Medium | Keeps Moderate’s blocks and blocks the additional telemetry destination. Strips recognized parameters from a tracking-only query. Keeps mixed queries, signatures, and the test login and checkout paths. |
 | Strict | Keeps earlier blocks. Blocks the control CDN and allows same-site resources. A temporary exception restores the exact CDN in the selected tab. Subdomains, other tabs, and known trackers remain blocked. |
 | Languages | Settings, the popup, and phishing warnings follow Spanish, English, or Brazilian Portuguese from either the browser or Settings. The manual choice persists when reopened. **Browser language** restores automatic selection. |
-| Developer credit | Settings displays Frank Yasel de Armas Mora · Franky Solutions and links to the official site. |
+| Developer credit | Settings displays Frank Yasel de Armas Mora and links to the [developer’s website](https://frankdearmas.dev/). |
 
 Run all 135 [d3ward](https://d3ward.com/adblock) cases for each level. The page total includes hosts, simulated scripts, and cosmetic elements. Compare it with actual browser request blocks because the page can count network errors as blocks.
 

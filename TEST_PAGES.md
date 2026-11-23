@@ -42,9 +42,9 @@ Desde la raíz del proyecto, con Node.js, Python y navegadores que admitan el pr
 ```sh
 npm test
 npm run build
-python3 -m zipfile -e dist/ghost-cookie-v1.4.0.zip dist/qa-1.4.0
-node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.0
-node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.0
+python3 -m zipfile -e dist/ghost-cookie-v1.4.1.zip dist/qa-1.4.1
+node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.1
+node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.1
 ```
 
 ### Regresión corregida en la 1.3.1
@@ -61,7 +61,7 @@ Registra cada ejecución con **Caso**, **Navegador y versión**, **Resultado** y
 | Media | Conserva los bloqueos de Moderada y bloquea el destino de telemetría adicional. Elimina parámetros reconocidos de un enlace de seguimiento puro. Conserva las consultas mixtas, las firmas y las rutas de inicio de sesión y pago del caso de prueba. |
 | Severa | Conserva los bloqueos de los niveles previos. Bloquea el CDN de control y permite los recursos del sitio. Un permiso puntual recupera el CDN exacto en la pestaña actual. Sus subdominios, otra pestaña y los rastreadores cubiertos por las listas conservan el bloqueo. |
 | Idiomas | Ajustes, popup y aviso de phishing aparecen en español, inglés y portugués de Brasil cuando el idioma viene del navegador o se selecciona en Ajustes. La elección persiste al reabrir y **Idioma del navegador** restaura la selección automática. |
-| Autoría | Ajustes muestra a Frank Yasel de Armas Mora · Franky Solutions y enlaza al sitio oficial. |
+| Autoría | Ajustes muestra a Frank Yasel de Armas Mora y enlaza al [sitio web del desarrollador](https://frankdearmas.dev/). |
 
 Para comparar [d3ward](https://d3ward.com/adblock), repite la medición completa de 135 casos con cada nivel. El total de la página incluye dominios, scripts simulados y elementos visuales. Revisa también las solicitudes realmente bloqueadas por el navegador, ya que la página puede interpretar un fallo de red como un bloqueo.
 

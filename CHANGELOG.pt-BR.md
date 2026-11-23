@@ -1,8 +1,13 @@
-# Notas da versão 1.4.0 do Ghost Cookie
+# Notas de versão do Ghost Cookie
 
 [Español](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Português (Brasil)**
 
-22 de novembro de 2026
+## 1.4.1 · 23 de novembro de 2026
+
+- Corrigido o [site do desenvolvedor](https://frankdearmas.dev/) nas Configurações, no manifesto e na documentação. A autoria nas Configurações exibe o nome do desenvolvedor.
+- Atualizadas EasyList e EasyPrivacy para a revisão `953ba7ea46e6`, PhishDestroy para `c07de23ab187` e o filtro AdGuard Espanhol/Português para a versão `2.0.36.54`.
+
+## 1.4.0 · 22 de novembro de 2026
 
 - Três níveis cumulativos de proteção. Moderada mantém os filtros básicos. Média amplia a cobertura de análise, diagnóstico e gravação de sessões e remove parâmetros de rastreamento de alguns links. Rigorosa também bloqueia recursos de terceiros.
 - O nível Rigorosa permite liberar temporariamente o domínio exato de um recurso em uma aba específica. As regras de anúncios e rastreadores conhecidos mantêm sua prioridade. Os alertas de phishing funcionam nos três níveis ativos.

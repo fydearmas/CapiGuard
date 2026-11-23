@@ -1,8 +1,8 @@
-# Ficha y envío de Ghost Cookie 1.4.0
+# Ficha y envío de Ghost Cookie 1.4.1
 
 **Español** · [English](LISTING.en.md) · [Português (Brasil)](LISTING.pt-BR.md)
 
-La actualización se carga en las fichas existentes. Usa `dist/ghost-cookie-v1.4.0.zip` en ambas tiendas y comprueba su suma con `dist/ghost-cookie-v1.4.0-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
+La actualización se carga en las fichas existentes. Usa `dist/ghost-cookie-v1.4.1.zip` en ambas tiendas y comprueba su suma con `dist/ghost-cookie-v1.4.1-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
 
 ## Identidad y enlaces
 
@@ -10,9 +10,9 @@ La actualización se carga en las fichas existentes. Usa `dist/ghost-cookie-v1.4
 | --- | --- |
 | Nombre | Ghost Cookie |
 | Idiomas del paquete y de la ficha | Español (`es`, predeterminado), inglés (`en`) y portugués de Brasil (`pt_BR`) |
-| Versión del paquete | `1.4.0` |
+| Versión del paquete | `1.4.1` |
 | Página del proyecto | `https://github.com/fydearmas/GhostCookie` |
-| Sitio del desarrollador | `https://frankysolutions.com.br/` |
+| Sitio del desarrollador | `https://frankdearmas.dev/` |
 | Soporte | `https://github.com/fydearmas/GhostCookie/issues` |
 | Política de privacidad | `https://github.com/fydearmas/GhostCookie/blob/main/PROTECTION.md` |
 | Código y licencia del filtro regional | `https://github.com/fydearmas/GhostCookie/tree/main/rules/adguard-es-pt` |
@@ -61,15 +61,15 @@ O painel separa os bloqueios de rede, os rastreadores detectados e os elementos 
 
 Proteger la privacidad al navegar mediante el bloqueo local de anuncios y rastreadores, la gestión de cookies del sitio activo y avisos de destinos reportados por phishing.
 
-### Novedades de la versión 1.4.0
+### Novedades de la versión 1.4.1
 
-La versión 1.4.0 incorpora tres niveles acumulativos de protección y permite autorizar un dominio externo por pestaña en Severa. Ajustes permite elegir español, inglés o portugués de Brasil o usar el idioma del navegador. Ajustes incorpora la firma del desarrollador y el enlace a Franky Solutions. También se actualizaron EasyList, EasyPrivacy y PhishDestroy.
+La 1.4.1 corrige la dirección del sitio web del desarrollador en Ajustes y en los metadatos de la extensión. También actualiza EasyList, EasyPrivacy, PhishDestroy y el filtro AdGuard Español/Portugués.
 
 ## Chrome Web Store
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.4.0. |
+| **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.4.1. |
 | **Store listing** | Selecciona español, inglés y portugués de Brasil en el selector de idiomas. Pega la descripción larga correspondiente, revisa la categoría **Privacy & Security** y comprueba los enlaces. Usa la captura de Ajustes en el idioma correspondiente. El icono requerido está en `icons/icon128.png`. La imagen promocional opcional está en `tile-440x280.png`. |
 | **Privacy** | Usa la finalidad única y las justificaciones de abajo. Revisa las declaraciones de datos frente a la política y al acceso local a cookies, actividad y contenido. Indica **No** a código remoto. Comprueba el enlace público de privacidad. |
 | **Test instructions** | Pega el texto breve de Chrome de esta guía. Las pruebas se pueden hacer en páginas públicas. |
@@ -81,7 +81,7 @@ La versión 1.4.0 incorpora tres niveles acumulativos de protección y permite a
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.4.0. |
+| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.4.1. |
 | **Availability y Properties** | Revisa visibilidad pública, mercados, categoría y enlaces. Conserva la distribución elegida en la ficha. |
 | **Privacy** | Actualiza la finalidad y las justificaciones según el manifiesto nuevo. Indica **No** a código remoto. Revisa las casillas de datos y las certificaciones frente al apartado siguiente. Comprueba el enlace público de privacidad. |
 | **Store listings → Edit details** | Completa español, inglés y portugués de Brasil. Pega la descripción larga en cada idioma. La descripción corta sale del manifiesto. Usa el icono de **128 × 128** como mínimo y la captura de Ajustes en el idioma correspondiente. `tile-440x280.png` es opcional. |
@@ -112,7 +112,7 @@ No account is required. In Settings, choose English under Interface language. Op
 
 ## Pasos de certificación para Edge
 
-Ghost Cookie 1.4.0 se puede probar con sitios públicos y con cookies de un perfil de pruebas, sin credenciales.
+Ghost Cookie 1.4.1 se puede probar con sitios públicos y con cookies de un perfil de pruebas, sin credenciales.
 
 1. Entra en cualquier página HTTP o HTTPS y abre Ghost Cookie desde la barra de extensiones. Comprueba el dominio, el estado, la reputación y las métricas de la página.
 2. Abre **Ajustes → Protección**. Comprueba que **Filtro adicional para sitios en español y portugués** empieza desactivado en un perfil nuevo. Actívalo, verifica la fecha de AdGuard en **Listas instaladas** y vuelve a desactivarlo para comprobar el control. Recarga la página para volver a medir las peticiones de red.

@@ -1,8 +1,13 @@
-# Ghost Cookie 1.4.0 release notes
+# Ghost Cookie release notes
 
 [Español](CHANGELOG.md) · **English** · [Português (Brasil)](CHANGELOG.pt-BR.md)
 
-November 22, 2026
+## 1.4.1 · November 23, 2026
+
+- Corrected the [developer website](https://frankdearmas.dev/) in Settings, the manifest, and the documentation. The Settings credit shows the developer’s name.
+- Updated EasyList and EasyPrivacy to revision `953ba7ea46e6`, PhishDestroy to `c07de23ab187`, and the AdGuard Spanish/Portuguese filter to `2.0.36.54`.
+
+## 1.4.0 · November 22, 2026
 
 - Three cumulative protection levels. Moderate keeps the base filters. Medium expands coverage of analytics, diagnostics, and session replay, and removes tracking parameters from some links. Strict also blocks third-party resources.
 - Strict can temporarily allow an exact resource domain for a specific tab. Known ad and tracker rules retain their priority. Phishing warnings are available at all three active levels.
