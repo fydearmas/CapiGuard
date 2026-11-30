@@ -10,11 +10,11 @@ Update the existing listings using `dist/capiguard-v1.4.2.zip`. Verify the archi
 | --- | --- |
 | Name | CapiGuard |
 | Listing languages | Spanish (`es`, default), English (`en`), Brazilian Portuguese (`pt_BR`) |
-| Project | [GitHub repository](https://github.com/fydearmas/GhostCookie) |
+| Project | [GitHub repository](https://github.com/fydearmas/CapiGuard) |
 | Developer | [Frank Yasel de Armas Mora](https://frankdearmas.dev/) |
-| Support | [GitHub issues](https://github.com/fydearmas/GhostCookie/issues) |
-| Privacy policy | [Public policy and language links](https://github.com/fydearmas/GhostCookie/blob/main/PROTECTION.md) |
-| Regional filter | [Source and license](https://github.com/fydearmas/GhostCookie/tree/main/rules/adguard-es-pt) |
+| Support | [GitHub issues](https://github.com/fydearmas/CapiGuard/issues) |
+| Privacy policy | [Public policy and language links](https://github.com/fydearmas/CapiGuard/blob/main/PROTECTION.md) |
+| Regional filter | [Source and license](https://github.com/fydearmas/CapiGuard/tree/main/rules/adguard-es-pt) |
 
 Use the matching [Spanish](settings-es.png), [English](settings-en.png), or [Brazilian Portuguese](settings-pt-BR.png) Settings screenshot at 1280 × 800. The icon is [icon128.png](../../icons/icon128.png). [The promo tile](tile-440x280.png) is optional.
 

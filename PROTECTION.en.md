@@ -2,7 +2,7 @@
 
 [Español](PROTECTION.md) · **English** · [Português (Brasil)](PROTECTION.pt-BR.md)
 
-For earlier versions, see the policies for [1.4.1](https://github.com/fydearmas/GhostCookie/blob/7a4a59ebee4dc03ed5fbdc0977cdbfa741452528/PROTECTION.en.md), [1.3.2](https://github.com/fydearmas/GhostCookie/blob/a4dc5d40a232ff7d6bb3c5fc98bd7066da43099c/PROTECTION.md), [1.3.1](https://github.com/fydearmas/GhostCookie/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md), and [1.3.0](https://github.com/fydearmas/GhostCookie/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
+For earlier versions, see the policies for [1.4.1](https://github.com/fydearmas/CapiGuard/blob/7a4a59ebee4dc03ed5fbdc0977cdbfa741452528/PROTECTION.en.md), [1.3.2](https://github.com/fydearmas/CapiGuard/blob/a4dc5d40a232ff7d6bb3c5fc98bd7066da43099c/PROTECTION.md), [1.3.1](https://github.com/fydearmas/CapiGuard/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md), and [1.3.0](https://github.com/fydearmas/CapiGuard/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
 
 CapiGuard can read the activity needed to apply filters and manage site cookies. The popup displays cookie metadata and the block count for the current page. If the browser limits queries, the extension keeps the last count per list for that document. Temporary document activity is discarded when you navigate to another document, close the tab, or end the browser session.
 

@@ -11,11 +11,11 @@ La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.4.2.
 | Nombre | CapiGuard |
 | Idiomas del paquete y de la ficha | Español (`es`, predeterminado), inglés (`en`) y portugués de Brasil (`pt_BR`) |
 | Versión del paquete | `1.4.2` |
-| Página del proyecto | [Repositorio público](https://github.com/fydearmas/GhostCookie) |
+| Página del proyecto | [Repositorio público](https://github.com/fydearmas/CapiGuard) |
 | Sitio del desarrollador | `https://frankdearmas.dev/` |
-| Soporte | [Incidencias](https://github.com/fydearmas/GhostCookie/issues) |
-| Política de privacidad | [Política con enlaces en los tres idiomas](https://github.com/fydearmas/GhostCookie/blob/main/PROTECTION.md) |
-| Código y licencia del filtro regional | [Fuente y licencia](https://github.com/fydearmas/GhostCookie/tree/main/rules/adguard-es-pt) |
+| Soporte | [Incidencias](https://github.com/fydearmas/CapiGuard/issues) |
+| Política de privacidad | [Política con enlaces en los tres idiomas](https://github.com/fydearmas/CapiGuard/blob/main/PROTECTION.md) |
+| Código y licencia del filtro regional | [Fuente y licencia](https://github.com/fydearmas/CapiGuard/tree/main/rules/adguard-es-pt) |
 
 [Chrome Web Store Developer Dashboard de CapiGuard](https://chrome.google.com/webstore/devconsole/879ab13b-c40b-44f5-b219-31e9b5bbbade/ndpnnfnhkddkjjjoekljpjiomlppbcmh/edit) · [Microsoft Partner Center de CapiGuard](https://partner.microsoft.com/en-us/dashboard/microsoftedge/f2224d70-5d0c-4332-8778-24f21c9ce910/packages/dashboard)
 
@@ -128,4 +128,4 @@ CapiGuard 1.4.2 se puede probar con sitios públicos y con cookies de un perfil 
 4. Abre **Cookies** en un sitio con una cookie de prueba y elimina la cookie seleccionada. Confirma que desaparece del panel.
 5. Cambia de Moderada a Media y Severa en Ajustes. Recarga después de cada cambio. Verifica el nivel en el panel y, en Severa, el control para permitir un recurso externo de la pestaña.
 6. En **Ajustes → Idioma de la interfaz**, cambia de idioma. Vuelve a abrir el panel para comprobar la selección y después elige **Idioma del navegador** para regresar al modo automático.
-7. Para pruebas reproducibles de bloqueo, reversión de filtros, cookies particionadas y phishing simulado en loopback, consulta la [matriz de pruebas de CapiGuard](https://github.com/fydearmas/GhostCookie/blob/main/TEST_PAGES.md).
+7. Para pruebas reproducibles de bloqueo, reversión de filtros, cookies particionadas y phishing simulado en loopback, consulta la [matriz de pruebas de CapiGuard](https://github.com/fydearmas/CapiGuard/blob/main/TEST_PAGES.md).

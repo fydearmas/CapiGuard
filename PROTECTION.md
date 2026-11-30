@@ -2,7 +2,7 @@
 
 **Español** · [English](PROTECTION.en.md) · [Português (Brasil)](PROTECTION.pt-BR.md)
 
-Para versiones anteriores, consulta las políticas de [1.4.1](https://github.com/fydearmas/GhostCookie/blob/7a4a59ebee4dc03ed5fbdc0977cdbfa741452528/PROTECTION.md), [1.3.2](https://github.com/fydearmas/GhostCookie/blob/a4dc5d40a232ff7d6bb3c5fc98bd7066da43099c/PROTECTION.md), [1.3.1](https://github.com/fydearmas/GhostCookie/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md) y [1.3.0](https://github.com/fydearmas/GhostCookie/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
+Para versiones anteriores, consulta las políticas de [1.4.1](https://github.com/fydearmas/CapiGuard/blob/7a4a59ebee4dc03ed5fbdc0977cdbfa741452528/PROTECTION.md), [1.3.2](https://github.com/fydearmas/CapiGuard/blob/a4dc5d40a232ff7d6bb3c5fc98bd7066da43099c/PROTECTION.md), [1.3.1](https://github.com/fydearmas/CapiGuard/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md) y [1.3.0](https://github.com/fydearmas/CapiGuard/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
 
 CapiGuard puede leer la actividad necesaria para aplicar filtros y gestionar cookies del sitio. Al abrir el popup, muestra los metadatos de cookies y el recuento de bloqueos de la página actual. Si el navegador limita las consultas, la extensión conserva el último recuento por lista de ese documento. La actividad temporal del documento se descarta al navegar a otro documento, cerrar la pestaña o terminar la sesión del navegador.
 

@@ -10,11 +10,11 @@ Atualize as fichas existentes com `dist/capiguard-v1.4.2.zip`. Confira o arquivo
 | --- | --- |
 | Nome | CapiGuard |
 | Idiomas da ficha | Espanhol (`es`, padrão), inglês (`en`) e português do Brasil (`pt_BR`) |
-| Projeto | [Repositório no GitHub](https://github.com/fydearmas/GhostCookie) |
+| Projeto | [Repositório no GitHub](https://github.com/fydearmas/CapiGuard) |
 | Desenvolvedor | [Frank Yasel de Armas Mora](https://frankdearmas.dev/) |
-| Suporte | [Issues no GitHub](https://github.com/fydearmas/GhostCookie/issues) |
-| Política de privacidade | [Política pública e links dos idiomas](https://github.com/fydearmas/GhostCookie/blob/main/PROTECTION.md) |
-| Filtro regional | [Fonte e licença](https://github.com/fydearmas/GhostCookie/tree/main/rules/adguard-es-pt) |
+| Suporte | [Issues no GitHub](https://github.com/fydearmas/CapiGuard/issues) |
+| Política de privacidade | [Política pública e links dos idiomas](https://github.com/fydearmas/CapiGuard/blob/main/PROTECTION.md) |
+| Filtro regional | [Fonte e licença](https://github.com/fydearmas/CapiGuard/tree/main/rules/adguard-es-pt) |
 
 Use a captura de Configurações de 1280 × 800 em [espanhol](settings-es.png), [inglês](settings-en.png) ou [português do Brasil](settings-pt-BR.png). O ícone está em [icon128.png](../../icons/icon128.png). [A imagem promocional](tile-440x280.png) é opcional.
 

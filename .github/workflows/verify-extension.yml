@@ -1,4 +1,4 @@
-name: Verify Ghost Cookie
+name: Verify CapiGuard
 run-name: Verify CapiGuard
 
 on:
