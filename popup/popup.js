@@ -16,7 +16,7 @@ const riskExplanation = {
   review: message("riskReviewHelp"),
   none: message("riskNoneHelp")
 };
-const listNames = { easylist: "EasyList", easyprivacy: "EasyPrivacy", tracker_rules: "Ghost Cookie", adguard_es_pt: message("regionalName"),
+const listNames = { easylist: "EasyList", easyprivacy: "EasyPrivacy", tracker_rules: "CapiGuard", adguard_es_pt: message("regionalName"),
   privacy_medium: message("level_medium"), privacy_severe: message("level_severe") };
 const categories = { Analytics: message("analytics"), "Social Media": message("social"), Advertising: message("advertising") };
 const resourceForm = byId("resourceForm");

@@ -1,10 +1,14 @@
-# Ghost Cookie 1.4.1 privacy and permissions
+# CapiGuard 1.4.2 privacy and permissions
 
 [Español](PROTECTION.md) · **English** · [Português (Brasil)](PROTECTION.pt-BR.md)
 
-For earlier versions, see the policies for [Ghost Cookie 1.3.2](https://github.com/fydearmas/GhostCookie/blob/a4dc5d40a232ff7d6bb3c5fc98bd7066da43099c/PROTECTION.md), [Ghost Cookie 1.3.1](https://github.com/fydearmas/GhostCookie/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md), and [Ghost Cookie 1.3.0](https://github.com/fydearmas/GhostCookie/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
+For earlier versions, see the policies for [1.4.1](https://github.com/fydearmas/GhostCookie/blob/7a4a59ebee4dc03ed5fbdc0977cdbfa741452528/PROTECTION.en.md), [1.3.2](https://github.com/fydearmas/GhostCookie/blob/a4dc5d40a232ff7d6bb3c5fc98bd7066da43099c/PROTECTION.md), [1.3.1](https://github.com/fydearmas/GhostCookie/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md), and [1.3.0](https://github.com/fydearmas/GhostCookie/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
 
-Ghost Cookie can read the activity needed to apply filters and manage site cookies. The popup displays cookie metadata and the block count for the current page. If the browser limits queries, the extension keeps the last count per list for that document. Temporary document activity is discarded when you navigate to another document, close the tab, or end the browser session.
+CapiGuard can read the activity needed to apply filters and manage site cookies. The popup displays cookie metadata and the block count for the current page. If the browser limits queries, the extension keeps the last count per list for that document. Temporary document activity is discarded when you navigate to another document, close the tab, or end the browser session.
+
+## Cookies and authentication data
+
+CapiGuard works without an account and does not ask for passwords, PINs, or API keys. The current version has no AI services. When you open the popup or manage cookies, the browser returns the cookies applicable to the active site. These can include sign-in cookies, and the browser API includes their values. CapiGuard discards cookie values when reading cookies. It does not store, display, or transmit them. The popup displays metadata such as the name, domain, and path, and can delete cookies at your request. Deleting a session cookie can sign you out.
 
 ## Browser permissions
 
@@ -16,7 +20,7 @@ Ghost Cookie can read the activity needed to apply filters and manage site cooki
 
 ## Local processing
 
-Franky Solutions distributes Ghost Cookie. The extension applies ad, tracker, and reputation filters on the device. Activity events for each tab are kept for the browser session, and the popup calculates explanations locally. Filters update when you install a new store version. The extension processes the active document URL and signals from its content to apply filters. It reads site cookies to list their metadata and deletes them at your request. Cookie values stay in the browser. The report link opens an empty GitHub form. The regional filter and metrics work without transferring browsing data to third-party services.
+Frank Yasel de Armas Mora distributes CapiGuard. The extension processes the active page URL, content signals, and filtering activity on the device to apply filters, check phishing destinations, and display metrics. Lists update when you install a new store version. CapiGuard does not send browsing data, page content, or cookies to external services. The report link opens an empty GitHub form.
 
 The interface language, protection level, and paused domains are stored on the device. In Strict mode, external resource domains you allow are stored as session rules for that tab. They are removed when you change domains, close the tab, or exit the browser. Medium and Strict apply local rules to remove tracking parameters on certain navigations. The developer link in Settings opens the developer’s website when you click it.
 

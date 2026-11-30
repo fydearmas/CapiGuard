@@ -1,8 +1,14 @@
-# Ghost Cookie 1.4.1
+# CapiGuard 1.4.2
+
+![CapiGuard](icons/icon128.png)
 
 **Español** · [English](README.en.md) · [Português (Brasil)](README.pt-BR.md)
 
 Extensión de escritorio para **Chrome y Microsoft Edge** con soporte para las reglas de Manifest V3 de Chromium 145 o posterior. Bloquea anuncios y rastreadores, muestra la actividad de la página y advierte sobre sitios que coinciden con la lista local de reputación.
+
+CapiGuard 1.4.2 llega como actualización en las fichas existentes. Conserva tus preferencias y sitios en pausa.
+
+La versión 1.4.2 incluye revisiones del 30 de noviembre de 2026 de EasyList, EasyPrivacy, PhishDestroy y el filtro regional de AdGuard. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
 
 ## Instalar
 
@@ -10,12 +16,12 @@ Extensión de escritorio para **Chrome y Microsoft Edge** con soporte para las r
 
 Las versiones distribuidas en tiendas se instalan desde la ficha de cada navegador. Para una instalación descomprimida de desarrollo:
 
-1. Extrae **ghost-cookie-v1.4.1.zip** en una carpeta fija.
+1. Extrae **capiguard-v1.4.2.zip** en una carpeta fija.
 2. Abre la página de extensiones de Chrome en **chrome://extensions/**.
 3. Activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta que contiene **manifest.json**.
-4. Abre una página nueva o recarga la pestaña donde quieras usar el filtro visual. Fija el icono de Ghost Cookie si quieres abrir el panel desde la barra.
+4. Abre una página nueva o recarga la pestaña donde quieras usar el filtro visual. Fija el icono de CapiGuard si quieres abrir el panel desde la barra.
 
-Si ya usabas una instalación descomprimida, actualiza su carpeta original y pulsa **Recargar** en la tarjeta de Ghost Cookie para conservar el ID de la extensión.
+Si ya usabas una instalación descomprimida, actualiza su carpeta original y pulsa **Recargar** en la tarjeta de CapiGuard para conservar el ID de la extensión.
 
 ## Protección y privacidad
 
@@ -29,11 +35,11 @@ En **Ajustes → Protección** puedes elegir un nivel. El panel muestra el nivel
 
 En **Ajustes → Idioma de la interfaz**, elige español, inglés, portugués de Brasil o **Idioma del navegador**. La elección se guarda en el dispositivo y se aplica al panel, Ajustes y el aviso de phishing. En el modo automático, el español actúa como respaldo.
 
-- **Anuncios y rastreadores.** Ghost Cookie usa reglas de Chrome, un subconjunto compilado de EasyList y EasyPrivacy y filtros visuales reversibles. El panel muestra solicitudes bloqueadas, rastreadores detectados y elementos filtrados. En YouTube, el filtro puede ocultar elementos e intentar pulsar el botón de salto cuando el reproductor lo muestra.
+- **Anuncios y rastreadores.** CapiGuard usa reglas de Chrome, un subconjunto compilado de EasyList y EasyPrivacy y filtros visuales reversibles. El panel muestra solicitudes bloqueadas, rastreadores detectados y elementos filtrados. En YouTube, el filtro puede ocultar elementos e intentar pulsar el botón de salto cuando el reproductor lo muestra.
 - **Filtro regional.** En **Ajustes → Protección**, activa el filtro de AdGuard para sitios en español y portugués. Es opcional. La fecha de su revisión aparece en **Listas instaladas**.
 - **Pausa.** La pausa por sitio cubre su dominio y subdominios para anuncios y rastreo. Puedes reanudar el sitio y recargar la pestaña actual en un paso. **Este sitio no funciona** pausa el filtrado de la pestaña y recarga la página. Esa pausa termina al reanudar o salir del dominio. Los avisos de reputación siguen activos durante ambas pausas. El interruptor general de Ajustes controla todos los filtros y avisos.
 - **Cookies.** El panel permite borrar las cookies del sitio actual, incluidas las disponibles en la partición de esa página. Las categorías son estimaciones basadas en el nombre de la cookie.
 - **Reputación.** La lista de PhishDestroy se consulta en el equipo y se actualiza con las versiones de la extensión. **Sin amenazas conocidas** significa que la lista incluida carece de una coincidencia. El filtro de anuncios tampoco puede abarcar todo rastreo, publicidad integrada en el contenido o técnicas de identificación.
 - **Datos.** Los recuentos y detecciones se guardan durante la sesión por pestaña. La extensión conserva las preferencias y los dominios que pongas en pausa. Los filtros y avisos funcionan sin enviar el historial de navegación.
 
-[Privacidad](PROTECTION.md) · [Páginas de prueba](TEST_PAGES.md) · [Documentación técnica](DOCUMENTATION.md) · [Empaquetado y verificación](BUILD_README.md) · [Cambios de la versión](CHANGELOG.md) · [Licencia MIT del código de Ghost Cookie](LICENSE) · [Avisos de terceros](rules/THIRD_PARTY_NOTICES.md)
+[Privacidad](PROTECTION.md) · [Páginas de prueba](TEST_PAGES.md) · [Documentación técnica](DOCUMENTATION.md) · [Empaquetado y verificación](BUILD_README.md) · [Cambios de la versión](CHANGELOG.md) · [Licencia MIT del código de CapiGuard](LICENSE) · [Avisos de terceros](rules/THIRD_PARTY_NOTICES.md)

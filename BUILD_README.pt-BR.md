@@ -1,4 +1,4 @@
-# Compile o Ghost Cookie
+# Compile o CapiGuard
 
 [Español](BUILD_README.md) · [English](BUILD_README.en.md) · **Português (Brasil)**
 
@@ -9,6 +9,8 @@ npm run build
 ~~~
 
 O comando reúne o código e as listas compiladas. Gera o ZIP da extensão e o arquivo com a soma SHA-256 em **dist/**. A compilação é reproduzível e mantém os arquivos-fonte intactos.
+
+O ZIP se chama `capiguard-v<versão>.zip` e a soma está em `capiguard-v<versão>-SHA256SUMS.txt`. Consulte as [revisões da versão 1.4.2](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
 
 Para instalar uma versão de desenvolvimento, extraia o ZIP e carregue a pasta descompactada. Envie o ZIP completo às lojas e mantenha a soma de verificação junto dele. O pacote inclui as licenças e os avisos de autoria. Também inclui a fonte do filtro regional e os scripts necessários para reproduzir a adaptação.
 

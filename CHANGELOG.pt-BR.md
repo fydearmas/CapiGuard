@@ -1,6 +1,11 @@
-# Notas de versão do Ghost Cookie
+# Notas de versão do CapiGuard
 
 [Español](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Português (Brasil)**
+
+## 1.4.2 · 30 de novembro de 2026
+
+- O CapiGuard estreia com novo nome, ícone da capivara guerreira e interface em verde-petróleo. As Configurações explicam a nova identidade e confirmam que as preferências são mantidas. A política e as fichas explicam o processamento local. A extensão descarta os valores dos cookies ao recebê-los do navegador.
+- Listas atualizadas em 30 de novembro de 2026. EasyList e EasyPrivacy usam `3d42a7443676`, PhishDestroy usa `1592effe8d73` e o filtro AdGuard Espanhol/Português usa `2.0.36.58`. Consulte as [revisões e fontes](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
 
 ## 1.4.1 · 23 de novembro de 2026
 

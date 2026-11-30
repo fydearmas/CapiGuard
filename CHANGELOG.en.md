@@ -1,6 +1,11 @@
-# Ghost Cookie release notes
+# CapiGuard release notes
 
 [Español](CHANGELOG.md) · **English** · [Português (Brasil)](CHANGELOG.pt-BR.md)
+
+## 1.4.2 · November 30, 2026
+
+- CapiGuard introduces a new name, a warrior capybara icon, and a petrol-teal interface. Settings explains the new identity and confirms that preferences carry over. The privacy policy and listings describe local processing. The extension discards cookie values as soon as the browser returns them.
+- Updated the lists on November 30, 2026. EasyList and EasyPrivacy use `3d42a7443676`, PhishDestroy uses `1592effe8d73`, and the AdGuard Spanish/Portuguese filter uses `2.0.36.58`. See the [revisions and source metadata](DOCUMENTATION.en.md#rules-and-updates).
 
 ## 1.4.1 · November 23, 2026
 

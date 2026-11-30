@@ -54,11 +54,11 @@ def main():
     if static_count > GUARANTEED_STATIC_RULES:
         raise SystemExit("Las listas empaquetadas superan el mínimo de reglas estáticas garantizado por Chromium.")
     DIST.mkdir(exist_ok=True)
-    package_path = DIST / f"ghost-cookie-v{VERSION}.zip"
+    package_path = DIST / f"capiguard-v{VERSION}.zip"
     create_zip(package_path, EXTENSION)
     print(package_path.relative_to(ROOT))
     checksums = f"{hashlib.sha256(package_path.read_bytes()).hexdigest()}  {package_path.name}\n"
-    (DIST / f"ghost-cookie-v{VERSION}-SHA256SUMS.txt").write_text(
+    (DIST / f"capiguard-v{VERSION}-SHA256SUMS.txt").write_text(
         checksums, encoding="ascii", newline="\n"
     )
 

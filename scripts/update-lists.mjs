@@ -43,7 +43,7 @@ async function latestRevision(repo, path) {
   const url = new URL("https://api.github.com/repos/" + repo + "/commits");
   url.searchParams.set("per_page", "1");
   if (path) url.searchParams.set("path", path);
-  const headers = { Accept: "application/vnd.github+json", "User-Agent": "GhostCookie-list-updater" };
+  const headers = { Accept: "application/vnd.github+json", "User-Agent": "CapiGuard-list-updater" };
   if (process.env.GH_TOKEN) headers.Authorization = "Bearer " + process.env.GH_TOKEN;
   const [entry] = JSON.parse(await download(url, 1024 * 1024, headers));
   const commit = entry?.sha;
@@ -77,7 +77,7 @@ function networkRules(source) {
 }
 
 function cosmeticRules(source) {
-  const assignment = source.match(/^globalThis\.ghostCookieCosmeticRules = (.+);$/m);
+  const assignment = source.match(/^globalThis\.capiguardCosmeticRules = (.+);$/m);
   if (!assignment) throw new Error("Formato inesperado de los filtros visuales.");
   return cosmeticEntries(JSON.parse(assignment[1]));
 }
@@ -183,7 +183,7 @@ async function prepareLists(stage) {
   const rows = summaries.map(({ list, before, after, added, removed }) =>
     "| " + [list, before, after, added.length, removed.length].join(" | ") + " |");
   const report = [
-    "## Listas propuestas para Ghost Cookie", "",
+    "## Listas propuestas para CapiGuard", "",
     ...sources.map(({ name, old, next }) => "- " + name + " `" + old.slice(0, 12) + "` → `" + next.slice(0, 12) + "`"),
     "", "| Lista | Antes | Después | Añadidas | Retiradas |", "| --- | ---: | ---: | ---: | ---: |",
     ...rows, "", "Los totales se comparan por dominio o regla efectiva y selector.", "",
@@ -193,7 +193,7 @@ async function prepareLists(stage) {
   for (const path of changed) await copyFile(join(stage, path), join(root, path));
 }
 
-const stage = await mkdtemp(join(tmpdir(), "ghostcookie-filter-update-"));
+const stage = await mkdtemp(join(tmpdir(), "capiguard-filter-update-"));
 try {
   await prepareLists(stage);
 } finally {

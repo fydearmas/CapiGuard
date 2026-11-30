@@ -1,8 +1,8 @@
-# Ghost Cookie test pages
+# CapiGuard test pages
 
 [Español](TEST_PAGES.md) · **English** · [Português (Brasil)](TEST_PAGES.pt-BR.md)
 
-Use separate Chrome and Edge profiles with Ghost Cookie as the only blocker. Keep the browser’s own settings consistent. Record the extension version, browser, operating system, and outcome. Local tests have fixed expected results. On public sites, compare the same page with protection active and paused.
+Use separate Chrome and Edge profiles with CapiGuard as the only blocker. Keep the browser’s own settings consistent. Record the extension version, browser, operating system, and outcome. Local tests have fixed expected results. On public sites, compare the same page with protection active and paused.
 
 ## Public pages
 
@@ -12,21 +12,21 @@ Use separate Chrome and Edge profiles with Ghost Cookie as the only blocker. Kee
 | P02 · Compatibility on an ad-supported page | [The Guardian](https://www.theguardian.com/international) | Open an available article and check navigation, images, and scrolling. Keep the same consent choice for both passes. The article should remain usable. If ads load in the test profile, compare the requests while paused. |
 | P03 · YouTube | [Big Buck Bunny on YouTube](https://www.youtube.com/watch?v=aqz-KE-bpKQ) | Play, pause, seek, and check fullscreen. If supported overlays appear, verify they are hidden. If the player displays an enabled **Skip ad** button, check that it skips. Mark the scenario **Not observed** if the button does not appear. |
 | P04 · Legitimate browsing | [Wikipedia](https://es.wikipedia.org/wiki/Cookie_(inform%C3%A1tica)) | Open the popup using the keyboard, follow two links, and check that the article remains visible and the metrics match the current document. Expect no reported-site warning. |
-| P05 · HTTPS cookies | [HTTPBin test cookies](https://httpbin.org/cookies) | In a test profile, set `ghostcookie_qa=1` with `Path=/` in DevTools **Application → Cookies**. Find and delete it in Ghost Cookie. Reload `/cookies` and confirm removal. Repeat with a test partitioned cookie over HTTPS, checking **Partition Key** before deletion. |
+| P05 · HTTPS cookies | [HTTPBin test cookies](https://httpbin.org/cookies) | In a test profile, set `capiguard_qa=1` with `Path=/` in DevTools **Application → Cookies**. Find and delete it in CapiGuard. Reload `/cookies` and confirm removal. Repeat with a test partitioned cookie over HTTPS, checking **Partition Key** before deletion. |
 
 ## Local pages and regression checks
 
-The script uses the unpacked ZIP, a loopback server, and a temporary profile. It builds the test pages at runtime and resolves their hostnames to loopback. The phishing test uses a match from the bundled list and confirms that Ghost Cookie warns before the server receives a request for the destination.
+The script uses the unpacked ZIP, a loopback server, and a temporary profile. It builds the test pages at runtime and resolves their hostnames to loopback. The phishing test uses a match from the bundled list and confirms that CapiGuard warns before the server receives a request for the destination.
 
 | Case | Page or flow | Expected result |
 | --- | --- | --- |
-| L01 · Network and cosmetic filtering | Local `ghostcookie-smoke.test` home page | Two simulated ad and tracker requests are blocked. The test ad is hidden, the content remains visible, and the popup shows tracker detections. |
+| L01 · Network and cosmetic filtering | Local `capiguard-smoke.test` home page | Two simulated ad and tracker requests are blocked. The test ad is hidden, the content remains visible, and the popup shows tracker detections. |
 | L02 · Site pause | Same home page | Pausing reveals the ad without reloading and allows a new test request. Resuming hides it again. |
 | L03 · Reputation | Local HTTP home page and loopback destination from the list | HTTP appears as an informational signal. Browsing to the listed domain opens the local phishing warning. The test destination receives zero requests. |
 | L04 · Cookies | Local home page and `localhost/cookies` | Delete a session cookie. On the second page, distinguish same-name `HttpOnly` cookies by path and identify the partitioned cookie. Deleting one path preserves the other. Bulk deletion clears the HTTP partition and preserves the same-name HTTPS cookie. |
-| L05 · Global settings | Ghost Cookie Settings | Turning off protection shows **Paused everywhere** and disables the active rulesets. Re-enabling restores the base rulesets and the regional preference. |
+| L05 · Global settings | CapiGuard Settings | Turning off protection shows **Paused everywhere** and disables the active rulesets. Re-enabling restores the base rulesets and the regional preference. |
 | L06 · Block count | Local home page and two control pages | Both matches remain when the document record is rebuilt. A failed Chromium query shows **Last count**. A new page with no matches shows **0**, and a query without temporary access shows **No data**. |
-| L07 · Lists and pauses | Ghost Cookie Settings | Dates match the ZIP metadata. Resuming one domain preserves the other pause. |
+| L07 · Lists and pauses | CapiGuard Settings | Dates match the ZIP metadata. Resuming one domain preserves the other pause. |
 | L08 · Temporary diagnostics | Two tabs on the same local home page | Pause and reload only affects the selected tab. Resume and reload brings back blocking. Visiting a different domain ends the pause. Phishing warnings stay active. |
 | L09 · Domain-specific cosmetic filter | Local page simulating an EasyList domain | The element with the ad class is hidden. The page content and equivalent elements on other sites remain visible. |
 | L10 · Regional filter | Local page with an AdGuard test domain and resource | The list starts disabled. Enabling it applies the selector and blocks the test request after a reload. The popup attributes the block to AdGuard. The global toggle preserves the preference. Disabling the regional list restores the element. |
@@ -37,15 +37,18 @@ The script uses the unpacked ZIP, a loopback server, and a temporary profile. It
 
 ### Run local tests
 
-From the project root, use Node.js, Python, and browsers that support Chromium’s extension-test protocol. Replace the ZIP name with the version under test.
+From the project root, use Node.js, Python, and browsers that support Chromium’s extension-test protocol.
 
 ~~~sh
 npm test
 npm run build
-python3 -m zipfile -e dist/ghost-cookie-v1.4.1.zip dist/qa-1.4.1
-node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.1
-node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.1
+version=$(node -p "require('./manifest.json').version")
+python3 -m zipfile -e "dist/capiguard-v$version.zip" "dist/qa-$version"
+node tests/browser-smoke.mjs "$(command -v google-chrome)" "dist/qa-$version"
+node tests/browser-smoke.mjs "$(command -v microsoft-edge)" "dist/qa-$version"
 ~~~
+
+The ZIP test also checks that the CapiGuard name and icon load in Settings. The [cookie test](tests/site-cookies.test.mjs) verifies that values are discarded and deletion preserves the domain, path, store, and partition.
 
 Case L04 reproduced a bug in 1.3.0. The 1.3.1 fix was verified on Chrome 158 and Edge 157. The script checks that deletion in the `http://localhost` partition preserves the same-name cookie in the HTTPS partition.
 

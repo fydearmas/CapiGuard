@@ -1,4 +1,4 @@
-# Build Ghost Cookie
+# Build CapiGuard
 
 [Español](BUILD_README.md) · **English** · [Português (Brasil)](BUILD_README.pt-BR.md)
 
@@ -9,6 +9,8 @@ npm run build
 ~~~
 
 The command bundles the code and compiled lists. It creates a ZIP and SHA-256 checksum file in **dist/**. Build output is reproducible without modifying the source.
+
+The archive is named `capiguard-v<version>.zip` and the checksum file is named `capiguard-v<version>-SHA256SUMS.txt`. See the [revisions bundled with 1.4.2](DOCUMENTATION.en.md#rules-and-updates).
 
 To install a development build, extract the ZIP and load the unpacked directory. Distribute the complete ZIP to the stores and keep the checksum with it. The package includes licenses and attribution. It also contains the regional filter source and the scripts needed to reproduce that adaptation.
 

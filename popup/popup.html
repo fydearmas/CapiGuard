@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ghost Cookie</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <title>CapiGuard</title>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <main class="popup-shell">
     <header class="topbar">
-      <div class="wordmark"><img src="../icons/icon48.png" width="30" height="30" alt="">Ghost Cookie</div>
+      <div class="wordmark"><img src="../icons/icon48.png" width="30" height="30" alt="">CapiGuard</div>
       <button id="openSettings" data-i18n="settings" class="button quiet">Ajustes</button>
     </header>
 
@@ -85,6 +86,7 @@
           <p class="muted" data-i18n="siteCookies">Cookies de este sitio</p>
           <button id="clearAllCookies" data-i18n="deleteAll" class="button danger" disabled>Eliminar todas</button>
         </div>
+        <p class="muted" data-i18n="cookiePrivacy">El panel muestra solo metadatos. Los valores de las cookies se descartan al consultarlas.</p>
         <p id="cookieEmpty" class="muted"></p>
         <ul id="cookiesList" class="data-list"></ul>
       </section>

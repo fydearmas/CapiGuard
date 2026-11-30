@@ -10,7 +10,7 @@
     "button.ytp-skip-ad-button-modern",
   ].join(",");
 
-  globalThis.ghostCookieYouTube = {
+  globalThis.capiguardYouTube = {
     selectors: [
       "#player-ads",
       "#masthead-ad",

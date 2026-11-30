@@ -1,8 +1,8 @@
-# Páginas de prueba de Ghost Cookie
+# Páginas de prueba de CapiGuard
 
 **Español** · [English](TEST_PAGES.en.md) · [Português (Brasil)](TEST_PAGES.pt-BR.md)
 
-Usa perfiles separados de Chrome y Edge con Ghost Cookie como único bloqueador. Mantén los ajustes propios del navegador iguales entre comparaciones. Registra la versión de Ghost Cookie, el navegador, el sistema operativo y el resultado de cada caso. Las pruebas locales tienen resultados esperados fijos. En sitios públicos, compara la misma página con la protección activa y en pausa.
+Usa perfiles separados de Chrome y Edge con CapiGuard como único bloqueador. Mantén los ajustes propios del navegador iguales entre comparaciones. Registra la versión de CapiGuard, el navegador, el sistema operativo y el resultado de cada caso. Las pruebas locales tienen resultados esperados fijos. En sitios públicos, compara la misma página con la protección activa y en pausa.
 
 ## Páginas públicas
 
@@ -12,21 +12,21 @@ Usa perfiles separados de Chrome y Edge con Ghost Cookie como único bloqueador.
 | P02 · Compatibilidad en una página con publicidad | [The Guardian](https://www.theguardian.com/international) | Abre un artículo disponible y prueba navegación, imágenes y desplazamiento. Conserva la misma elección de consentimiento en las dos pasadas. El contenido principal debe ser usable con la protección activa. Si se carga publicidad en el perfil de prueba, compara las solicitudes con la protección en pausa. |
 | P03 · YouTube | [Big Buck Bunny en YouTube](https://www.youtube.com/watch?v=aqz-KE-bpKQ) | Reproduce, pausa, salta a otro minuto y prueba pantalla completa. Si aparece una superposición compatible, verifica que se oculta. Si el reproductor muestra un botón visible y habilitado de **Saltar anuncio**, verifica el salto. Si no aparece ese escenario, márcalo como **No observado**. |
 | P04 · Navegación legítima | [Wikipedia](https://es.wikipedia.org/wiki/Cookie_(inform%C3%A1tica)) | Abre y despliega el popup con el teclado, sigue dos enlaces y comprueba que el artículo sigue visible y que las métricas corresponden al documento actual. No debe aparecer el aviso de sitio reportado. |
-| P05 · Cookies en HTTPS | [HTTPBin, cookies de prueba](https://httpbin.org/cookies) | En un perfil de pruebas, crea `ghostcookie_qa=1` con `Path=/` desde **Aplicación → Cookies** de DevTools. Comprueba que aparece en Ghost Cookie, bórrala individualmente y recarga `/cookies`. La cookie de prueba debe desaparecer. Repite con una cookie particionada de prueba en HTTPS y verifica la columna **Partition Key** de DevTools antes de borrarla. |
+| P05 · Cookies en HTTPS | [HTTPBin, cookies de prueba](https://httpbin.org/cookies) | En un perfil de pruebas, crea `capiguard_qa=1` con `Path=/` desde **Aplicación → Cookies** de DevTools. Comprueba que aparece en CapiGuard, bórrala individualmente y recarga `/cookies`. La cookie de prueba debe desaparecer. Repite con una cookie particionada de prueba en HTTPS y verifica la columna **Partition Key** de DevTools antes de borrarla. |
 
 ## Páginas locales y controles de regresión
 
-El script usa el ZIP descomprimido, un servidor en loopback y un perfil temporal. Construye los escenarios en cada ejecución y dirige los nombres de las pruebas a ese servidor. Para el caso de phishing toma una coincidencia de la lista empaquetada y comprueba que el navegador muestra el aviso de Ghost Cookie antes de que el servidor reciba una petición para ese destino.
+El script usa el ZIP descomprimido, un servidor en loopback y un perfil temporal. Construye los escenarios en cada ejecución y dirige los nombres de las pruebas a ese servidor. Para el caso de phishing toma una coincidencia de la lista empaquetada y comprueba que el navegador muestra el aviso de CapiGuard antes de que el servidor reciba una petición para ese destino.
 
 | Caso | Página o flujo | Resultado esperado |
 | --- | --- | --- |
-| L01 · Bloqueo y filtro visual | Portada local `ghostcookie-smoke.test` | Se bloquean las dos solicitudes simuladas de anuncios y rastreo. Se oculta el anuncio de prueba y el contenido principal sigue visible. El popup recoge los rastreadores detectados. |
+| L01 · Bloqueo y filtro visual | Portada local `capiguard-smoke.test` | Se bloquean las dos solicitudes simuladas de anuncios y rastreo. Se oculta el anuncio de prueba y el contenido principal sigue visible. El popup recoge los rastreadores detectados. |
 | L02 · Pausa del sitio | Misma portada | Pausar restaura el anuncio visual sin recargar y deja pasar una solicitud de prueba nueva. Reanudar oculta de nuevo el anuncio. |
 | L03 · Reputación | Portada HTTP y destino de la lista simulado en loopback | HTTP aparece como señal informativa. Navegar a una coincidencia de la lista abre el aviso local de phishing, con cero peticiones al destino de prueba. |
 | L04 · Cookies | Portada local y `localhost/cookies` | El popup borra una cookie de sesión. En la segunda página distingue cookies `HttpOnly` del mismo nombre por ruta y etiqueta la cookie particionada. Borrar una ruta conserva la otra. El borrado total elimina las cookies de la partición HTTP y conserva una cookie del mismo nombre en la partición HTTPS. |
-| L05 · Ajustes globales | Ajustes de Ghost Cookie | Desactivar protección muestra **En pausa global** y deshabilita todos los conjuntos activos. Reactivarla restaura las listas base y la preferencia regional. |
+| L05 · Ajustes globales | Ajustes de CapiGuard | Desactivar protección muestra **En pausa global** y deshabilita todos los conjuntos activos. Reactivarla restaura las listas base y la preferencia regional. |
 | L06 · Contador de bloqueos | Portada local y dos páginas de control | Las dos coincidencias siguen en el contador al reconstruir el registro del documento. Si falla la consulta de Chromium, el popup muestra el valor guardado con **Último recuento**. Una navegación nueva sin coincidencias muestra **0** y la consulta sin permiso temporal muestra **Sin datos**. |
-| L07 · Listas y pausas | Ajustes de Ghost Cookie | Las fechas coinciden con los metadatos en el ZIP. Reanudar un dominio deja la otra pausa en vigor. |
+| L07 · Listas y pausas | Ajustes de CapiGuard | Las fechas coinciden con los metadatos en el ZIP. Reanudar un dominio deja la otra pausa en vigor. |
 | L08 · Diagnóstico temporal | Dos pestañas en la misma portada local | Pausar y recargar afecta solo a la pestaña elegida. Reanudar y recargar restaura el bloqueo. Visitar otro dominio termina la pausa y el aviso de phishing sigue activo. |
 | L09 · Filtro visual por dominio | Página local con un dominio de EasyList simulado | Se oculta el elemento con la clase de anuncio. El contenido principal y los elementos equivalentes de otros sitios permanecen visibles. |
 | L10 · Filtro regional | Página local con un dominio y un recurso de prueba de AdGuard | La lista comienza desactivada. Al activarla se aplica el selector y se bloquea la solicitud de prueba tras recargar. El popup atribuye la coincidencia a AdGuard. Cambiar la protección global conserva la preferencia. Desactivar el filtro regional restaura el elemento. |
@@ -37,15 +37,18 @@ El script usa el ZIP descomprimido, un servidor en loopback y un perfil temporal
 
 ### Ejecutar las pruebas locales
 
-Desde la raíz del proyecto, con Node.js, Python y navegadores que admitan el protocolo de pruebas de extensiones de Chromium. Estos comandos usan los binarios habituales en Linux. Sustituye el nombre del ZIP por la versión que estés evaluando.
+Desde la raíz del proyecto, con Node.js, Python y navegadores que admitan el protocolo de pruebas de extensiones de Chromium. Estos comandos usan los binarios habituales en Linux.
 
 ```sh
 npm test
 npm run build
-python3 -m zipfile -e dist/ghost-cookie-v1.4.1.zip dist/qa-1.4.1
-node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.1
-node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.1
+version=$(node -p "require('./manifest.json').version")
+python3 -m zipfile -e "dist/capiguard-v$version.zip" "dist/qa-$version"
+node tests/browser-smoke.mjs "$(command -v google-chrome)" "dist/qa-$version"
+node tests/browser-smoke.mjs "$(command -v microsoft-edge)" "dist/qa-$version"
 ```
+
+La prueba del ZIP también comprueba que el nombre CapiGuard y su icono se cargan en Ajustes. La [prueba de cookies](tests/site-cookies.test.mjs) verifica que se descartan sus valores y que el borrado conserva el alcance de dominio, ruta, almacén y partición.
 
 ### Regresión corregida en la 1.3.1
 

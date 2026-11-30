@@ -1,6 +1,6 @@
 {
   "extensionName": {
-    "message": "Ghost Cookie"
+    "message": "CapiGuard"
   },
   "extensionDescription": {
     "message": "Block ads and trackers, manage cookies, and get local phishing warnings."
@@ -9,7 +9,10 @@
     "message": "en"
   },
   "settingsTitle": {
-    "message": "Ghost Cookie Settings"
+    "message": "CapiGuard Settings"
+  },
+  "brandNote": {
+    "message": "CapiGuard has a new name and icon to make the extension easier to recognize in the stores. Your settings and paused sites are kept."
   },
   "settings": {
     "message": "Settings"
@@ -222,6 +225,9 @@
   "noTrackers": {
     "message": "No trackers detected."
   },
+  "cookiePrivacy": {
+    "message": "The panel shows metadata only. Cookie values are discarded when cookies are read."
+  },
   "siteCookies": {
     "message": "Cookies from this site"
   },
@@ -390,7 +396,7 @@
     "message": "Reload the page to apply the change from the start."
   },
   "warningTitle": {
-    "message": "Ghost Cookie · Site blocked"
+    "message": "CapiGuard · Site blocked"
   },
   "warningHeading": {
     "message": "We blocked a reported site"
@@ -405,7 +411,7 @@
     "message": "Visit the list provider"
   },
   "errorNoResponse": {
-    "message": "Ghost Cookie didn’t receive a response from the browser."
+    "message": "CapiGuard didn’t receive a response from the browser."
   },
   "errorPageChangedRetry": {
     "message": "The page changed. Refresh the popup and try again."

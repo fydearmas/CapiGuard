@@ -19,9 +19,9 @@ const expectedLocales = {
 };
 const language = expectedLocales[locale];
 assert.ok(language, 'Idioma de prueba válido');
-const fixtureHost = 'ghostcookie-smoke.test';
+const fixtureHost = 'capiguard-smoke.test';
 const telemetryHost = 'browser-intake-ap1-datadoghq.com';
-const cdnHost = 'assets.ghostcookie-cdn.test';
+const cdnHost = 'assets.capiguard-cdn.test';
 const subdomainHost = 'sub.' + cdnHost;
 const levelResources = [fixtureHost, cdnHost, subdomainHost, telemetryHost, 'doubleclick.net', 'static.doubleclick.net'];
 const cosmeticSource = await readFile(resolve(unpacked, 'rules/cosmetic-selectors.js'), 'utf8');
@@ -29,7 +29,7 @@ const {domains} = JSON.parse(cosmeticSource.slice(cosmeticSource.indexOf(' = ') 
 function scopedFixture(scopes) {
   for (const [host, selectors] of Object.entries(scopes)) {
     const match = selectors.map(selector => selector.match(/^\[class\*="([a-zA-Z0-9_-]+)"\]$/)).find(Boolean);
-    if (match) return {host, className: `ghostcookie-qa-${match[1]}-scope`};
+    if (match) return {host, className: `capiguard-qa-${match[1]}-scope`};
   }
   throw new Error('La lista debería contener selectores por atributo acotados por dominio');
 }
@@ -55,7 +55,7 @@ const rules = JSON.parse(await readFile(resolve(unpacked, 'rules/reputation.json
 const phishingHost = rules.flatMap(rule => rule.condition.requestDomains)
   .find(host => /^[a-z]+[a-z0-9-]+\.(?:net|com)$/.test(host));
 assert.ok(phishingHost, 'El paquete debe incluir un dominio de reputación para este caso');
-const profile = await mkdtemp(join(tmpdir(), 'ghostcookie-smoke-'));
+const profile = await mkdtemp(join(tmpdir(), 'capiguard-smoke-'));
 const cosmeticSelector = '.AdContainer';
 const hits = new Map();
 const privacyFixturePaths = [
@@ -155,7 +155,7 @@ const fixture = createServer((request, response) => {
   }
   response.setHeader('Set-Cookie', 'sample_session=fixture; Path=/; SameSite=Lax');
   const port = fixture.address().port;
-  response.end('<!doctype html><title>Ghost Cookie fixture</title><main id="content">Contenido</main>'
+  response.end('<!doctype html><title>CapiGuard fixture</title><main id="content">Contenido</main>'
     + '<aside id="test-ad" class="' + cosmeticSelector.slice(1) + '">Anuncio</aside>'
     + '<script src="http://doubleclick.net:' + port + '/advert.js"></script>'
     + '<script src="http://google-analytics.com:' + port + '/tracker.js"></script>');
@@ -275,6 +275,13 @@ async function verify() {
   const settings = await attach(settingsTarget);
   await until(() => evaluate(settings, 'document.querySelector("#version")?.textContent === ' + JSON.stringify(version)
     + ' && document.querySelector("#globalProtection")?.checked'), 'settings loaded');
+  assert.match(await evaluate(settings, 'document.title'), /CapiGuard/);
+  assert.equal(await evaluate(settings, 'chrome.runtime.getManifest().name'), 'CapiGuard');
+  const localeMessages = JSON.parse(await readFile(resolve(unpacked, `_locales/${locale}/messages.json`), 'utf8'));
+  assert.equal(await evaluate(settings, 'document.querySelector(".brand-note").textContent.trim()'),
+    localeMessages.brandNote.message);
+  assert.equal(await evaluate(settings, 'document.querySelector(".brand-note").hidden'), version !== '1.4.2');
+  await until(() => evaluate(settings, 'document.images[0].naturalWidth === 48'), 'icono de Ajustes cargado');
   await send('Target.activateTarget', {targetId: page.targetId});
   const siteUrl = 'http://' + fixtureHost + ':' + port + '/';
   await send('Page.navigate', {url: siteUrl}, tab);
@@ -544,6 +551,8 @@ async function verify() {
     + ' && document.readyState === "complete"'), 'página de cookies');
   const cookiePopup = await openPopup(id, cookieUrl);
   await evaluate(cookiePopup, 'document.querySelector("#tabCookies").click()');
+  assert.equal(await evaluate(cookiePopup, 'document.querySelector(".wordmark").textContent.trim()'), 'CapiGuard');
+  assert.ok(await evaluate(cookiePopup, 'document.querySelector("[data-i18n=cookiePrivacy]").textContent.trim()'));
   await until(() => evaluate(cookiePopup, 'document.querySelectorAll("#cookiesList li").length === 3'), 'lista de cookies de prueba');
   assert.match(await evaluate(cookiePopup, 'document.querySelector("#cookiesList").textContent'), /qa_partitioned.*Particionada/i);
   await evaluate(cookiePopup, '[...document.querySelectorAll("#cookiesList li")].find(row => row.textContent.includes("/cookies")).querySelector("button").click()');

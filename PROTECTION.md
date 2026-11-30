@@ -1,10 +1,14 @@
-# Privacidad y permisos de Ghost Cookie 1.4.1
+# Privacidad y permisos de CapiGuard 1.4.2
 
 **Español** · [English](PROTECTION.en.md) · [Português (Brasil)](PROTECTION.pt-BR.md)
 
-Para versiones anteriores, consulta las políticas de [Ghost Cookie 1.3.2](https://github.com/fydearmas/GhostCookie/blob/a4dc5d40a232ff7d6bb3c5fc98bd7066da43099c/PROTECTION.md), [Ghost Cookie 1.3.1](https://github.com/fydearmas/GhostCookie/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md) y [Ghost Cookie 1.3.0](https://github.com/fydearmas/GhostCookie/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
+Para versiones anteriores, consulta las políticas de [1.4.1](https://github.com/fydearmas/GhostCookie/blob/7a4a59ebee4dc03ed5fbdc0977cdbfa741452528/PROTECTION.md), [1.3.2](https://github.com/fydearmas/GhostCookie/blob/a4dc5d40a232ff7d6bb3c5fc98bd7066da43099c/PROTECTION.md), [1.3.1](https://github.com/fydearmas/GhostCookie/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md) y [1.3.0](https://github.com/fydearmas/GhostCookie/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
 
-Ghost Cookie puede leer la actividad necesaria para aplicar filtros y gestionar cookies del sitio. Al abrir el popup, muestra los metadatos de cookies y el recuento de bloqueos de la página actual. Si el navegador limita las consultas, la extensión conserva el último recuento por lista de ese documento. La actividad temporal del documento se descarta al navegar a otro documento, cerrar la pestaña o terminar la sesión del navegador.
+CapiGuard puede leer la actividad necesaria para aplicar filtros y gestionar cookies del sitio. Al abrir el popup, muestra los metadatos de cookies y el recuento de bloqueos de la página actual. Si el navegador limita las consultas, la extensión conserva el último recuento por lista de ese documento. La actividad temporal del documento se descarta al navegar a otro documento, cerrar la pestaña o terminar la sesión del navegador.
+
+## Cookies y datos de autenticación
+
+CapiGuard funciona sin cuenta y no solicita contraseñas, PIN ni claves de API. La versión actual no incluye servicios de IA. Al abrir el panel o gestionar cookies, el navegador proporciona las cookies aplicables al sitio activo. Entre ellas puede haber cookies de inicio de sesión, y la API del navegador incluye sus valores. CapiGuard descarta esos valores al consultar las cookies y no los guarda, muestra ni envía. El panel muestra metadatos como el nombre, el dominio y la ruta, y la extensión puede borrar cookies cuando se lo pides. Eliminar una cookie de sesión puede cerrar tu sesión.
 
 ## Permisos de Chrome
 
@@ -16,7 +20,9 @@ Ghost Cookie puede leer la actividad necesaria para aplicar filtros y gestionar 
 
 ## Procesamiento local
 
-Franky Solutions distribuye Ghost Cookie. La extensión aplica localmente los filtros de publicidad, rastreo y reputación. Los eventos de actividad de cada pestaña se guardan durante la sesión del navegador. El panel calcula su explicación en el equipo. Los filtros se actualizan al instalar una nueva versión desde la tienda. La extensión procesa la URL del documento activo y señales del contenido para aplicar los filtros. Consulta las cookies del sitio para listar sus metadatos y borrarlas a petición del usuario. Los valores de las cookies permanecen en el navegador. El enlace para reportar problemas abre el formulario de GitHub en blanco. El filtro regional y las métricas funcionan sin transferir datos de navegación a servicios externos. El idioma de la interfaz, el nivel elegido y las pausas por dominio se guardan en el dispositivo. En Severa, los dominios de recursos externos que permitas se guardan como reglas de sesión de la pestaña. Se retiran al cambiar de dominio, cerrar la pestaña o salir del navegador. Los niveles Media y Severa aplican localmente reglas que eliminan parámetros de seguimiento en ciertas navegaciones. El enlace de autoría en Ajustes abre el sitio web del desarrollador cuando lo pulsas.
+Frank Yasel de Armas Mora distribuye CapiGuard. La extensión procesa la URL de la página activa, señales del contenido y actividad de filtrado en el dispositivo para aplicar los filtros, comprobar destinos de phishing y mostrar métricas. Las listas se actualizan al instalar una nueva versión desde la tienda. CapiGuard no envía datos de navegación, contenido ni cookies a servicios externos. El enlace para reportar problemas abre un formulario de GitHub en blanco.
+
+El idioma, el nivel de protección y las pausas por dominio se guardan en el dispositivo. En Severa, los dominios de recursos externos que permitas se guardan como reglas de sesión de la pestaña. Se retiran al cambiar de dominio, cerrar la pestaña o salir del navegador. Los niveles Media y Severa aplican reglas locales que eliminan parámetros de seguimiento en ciertas navegaciones. El enlace de autoría en Ajustes abre el sitio web del desarrollador cuando lo pulsas.
 
 El uso de información obtenido mediante las APIs del navegador sigue los requisitos de Uso Limitado aplicables de Chrome Web Store. [Política de Uso Limitado](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
 

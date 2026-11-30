@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "__MSG_extensionDescription__",
-  "author": "Franky Solutions",
+  "author": "Frank Yasel de Armas Mora",
   "homepage_url": "https://frankdearmas.dev/",
   "permissions": [
     "cookies",
@@ -24,7 +24,7 @@
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     },
-    "default_title": "Ghost Cookie"
+    "default_title": "__MSG_extensionName__"
   },
   "web_accessible_resources": [
     {

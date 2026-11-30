@@ -1,8 +1,8 @@
-# Páginas de teste do Ghost Cookie
+# Páginas de teste do CapiGuard
 
 [Español](TEST_PAGES.md) · [English](TEST_PAGES.en.md) · **Português (Brasil)**
 
-Use perfis separados do Chrome e do Edge com o Ghost Cookie como único bloqueador. Mantenha as configurações do navegador iguais nas comparações. Registre a versão da extensão, o navegador, o sistema operacional e o resultado. Os testes locais têm resultados esperados fixos. Em sites públicos, compare a mesma página com a proteção ativa e em pausa.
+Use perfis separados do Chrome e do Edge com o CapiGuard como único bloqueador. Mantenha as configurações do navegador iguais nas comparações. Registre a versão da extensão, o navegador, o sistema operacional e o resultado. Os testes locais têm resultados esperados fixos. Em sites públicos, compare a mesma página com a proteção ativa e em pausa.
 
 ## Páginas públicas
 
@@ -12,21 +12,21 @@ Use perfis separados do Chrome e do Edge com o Ghost Cookie como único bloquead
 | P02 · Compatibilidade em página com anúncios | [The Guardian](https://www.theguardian.com/international) | Abra um artigo disponível e teste navegação, imagens e rolagem. Mantenha a mesma escolha de consentimento nos dois testes. O artigo deve continuar utilizável. Se anúncios carregarem no perfil de teste, compare as solicitações com a proteção em pausa. |
 | P03 · YouTube | [Big Buck Bunny no YouTube](https://www.youtube.com/watch?v=aqz-KE-bpKQ) | Reproduza, pause, avance para outro momento e teste a tela cheia. Se aparecer uma sobreposição compatível, verifique se é ocultada. Se o player mostrar um botão ativo de **Pular anúncio**, verifique se funciona. Se o botão não aparecer, marque como **Não observado**. |
 | P04 · Navegação legítima | [Wikipédia](https://es.wikipedia.org/wiki/Cookie_(inform%C3%A1tica)) | Abra o painel pelo teclado, siga dois links e verifique se o artigo continua visível e se as métricas são do documento atual. O aviso de site denunciado deve ficar ausente. |
-| P05 · Cookies em HTTPS | [Cookies de teste do HTTPBin](https://httpbin.org/cookies) | Em um perfil de teste, crie `ghostcookie_qa=1` com `Path=/` em **Aplicativo → Cookies** nas DevTools. Encontre e exclua o cookie no Ghost Cookie. Recarregue `/cookies` e confirme a remoção. Repita com um cookie particionado de teste em HTTPS e verifique a coluna **Partition Key** antes de excluir. |
+| P05 · Cookies em HTTPS | [Cookies de teste do HTTPBin](https://httpbin.org/cookies) | Em um perfil de teste, crie `capiguard_qa=1` com `Path=/` em **Aplicativo → Cookies** nas DevTools. Encontre e exclua o cookie no CapiGuard. Recarregue `/cookies` e confirme a remoção. Repita com um cookie particionado de teste em HTTPS e verifique a coluna **Partition Key** antes de excluir. |
 
 ## Páginas locais e testes de regressão
 
-O script usa o ZIP descompactado, um servidor em loopback e um perfil temporário. Monta as páginas de teste durante a execução e resolve os domínios para loopback. O teste de phishing usa um destino da lista incluída e confirma que o Ghost Cookie exibe o alerta antes que o servidor receba uma solicitação para esse destino.
+O script usa o ZIP descompactado, um servidor em loopback e um perfil temporário. Monta as páginas de teste durante a execução e resolve os domínios para loopback. O teste de phishing usa um destino da lista incluída e confirma que o CapiGuard exibe o alerta antes que o servidor receba uma solicitação para esse destino.
 
 | Caso | Página ou fluxo | Resultado esperado |
 | --- | --- | --- |
-| L01 · Bloqueio de rede e visual | Página inicial local `ghostcookie-smoke.test` | Bloqueia as duas solicitações simuladas de anúncios e rastreamento. O anúncio some, o conteúdo segue visível e o painel mostra as detecções. |
+| L01 · Bloqueio de rede e visual | Página inicial local `capiguard-smoke.test` | Bloqueia as duas solicitações simuladas de anúncios e rastreamento. O anúncio some, o conteúdo segue visível e o painel mostra as detecções. |
 | L02 · Pausa por site | Mesma página | Pausar restaura o anúncio sem recarregar e permite uma nova solicitação de teste. Retomar volta a ocultar o anúncio. |
 | L03 · Reputação | Página HTTP local e destino da lista em loopback | HTTP aparece como sinal informativo. A navegação ao domínio listado abre o alerta local de phishing. O destino de teste recebe zero solicitações. |
 | L04 · Cookies | Página inicial local e `localhost/cookies` | Exclua um cookie de sessão. Na segunda página, diferencie pelo caminho cookies `HttpOnly` com o mesmo nome e identifique o cookie particionado. Excluir um caminho preserva o outro. A exclusão em massa limpa a partição HTTP e preserva o cookie de mesmo nome da partição HTTPS. |
-| L05 · Configurações globais | Configurações do Ghost Cookie | Desativar a proteção exibe **Em pausa global** e desativa os conjuntos ativos. Reativar restaura os conjuntos básicos e a preferência regional. |
+| L05 · Configurações globais | Configurações do CapiGuard | Desativar a proteção exibe **Em pausa global** e desativa os conjuntos ativos. Reativar restaura os conjuntos básicos e a preferência regional. |
 | L06 · Contagem de bloqueios | Página inicial local e duas páginas de controle | As duas correspondências permanecem ao reconstruir o registro do documento. Se a consulta do Chromium falhar, aparece **Última contagem**. Uma página nova sem correspondências mostra **0**. Uma consulta sem permissão temporária mostra **Sem dados**. |
-| L07 · Listas e pausas | Configurações do Ghost Cookie | As datas correspondem aos metadados do ZIP. Retomar em um domínio preserva a outra pausa. |
+| L07 · Listas e pausas | Configurações do CapiGuard | As datas correspondem aos metadados do ZIP. Retomar em um domínio preserva a outra pausa. |
 | L08 · Diagnóstico temporário | Duas abas na mesma página inicial | Pausar e recarregar afeta só a aba escolhida. Retomar e recarregar restaura o bloqueio. Mudar de domínio encerra a pausa. Os alertas de phishing continuam ativos. |
 | L09 · Filtro visual por domínio | Página local simulando domínio da EasyList | O elemento com a classe de anúncio é ocultado. O conteúdo e elementos equivalentes de outros sites continuam visíveis. |
 | L10 · Filtro regional | Página local com domínio e recurso de teste do AdGuard | A lista começa desativada. Ativá-la aplica o seletor e bloqueia a solicitação de teste após recarregar. O painel atribui o bloqueio ao AdGuard. O controle global mantém a preferência. Desativar o filtro regional restaura o elemento. |
@@ -37,15 +37,18 @@ O script usa o ZIP descompactado, um servidor em loopback e um perfil temporári
 
 ### Executar os testes locais
 
-Na raiz do projeto, use Node.js, Python e navegadores compatíveis com o protocolo de teste de extensões do Chromium. Substitua o nome do ZIP pela versão em teste.
+Na raiz do projeto, use Node.js, Python e navegadores compatíveis com o protocolo de teste de extensões do Chromium.
 
 ~~~sh
 npm test
 npm run build
-python3 -m zipfile -e dist/ghost-cookie-v1.4.1.zip dist/qa-1.4.1
-node tests/browser-smoke.mjs "$(command -v google-chrome)" dist/qa-1.4.1
-node tests/browser-smoke.mjs "$(command -v microsoft-edge)" dist/qa-1.4.1
+version=$(node -p "require('./manifest.json').version")
+python3 -m zipfile -e "dist/capiguard-v$version.zip" "dist/qa-$version"
+node tests/browser-smoke.mjs "$(command -v google-chrome)" "dist/qa-$version"
+node tests/browser-smoke.mjs "$(command -v microsoft-edge)" "dist/qa-$version"
 ~~~
+
+O teste do ZIP também confirma que o nome e o ícone do CapiGuard aparecem nas Configurações. O [teste de cookies](tests/site-cookies.test.mjs) verifica se os valores são descartados e se a exclusão respeita domínio, caminho, armazenamento e partição.
 
 O caso L04 reproduziu um erro na 1.3.0. A correção da 1.3.1 foi verificada no Chrome 158 e no Edge 157. O script confirma que excluir o cookie de `http://localhost` preserva o cookie de mesmo nome na partição HTTPS.
 

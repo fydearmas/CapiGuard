@@ -29,7 +29,10 @@ export async function getSiteCookies(tabId, url) {
   for (const cookie of batches.flat()) {
     const cookieHost = cookie.domain.replace(/^\./, "");
     if (host === cookieHost || (!cookie.hostOnly && host.endsWith("." + cookieHost))) {
-      result.set(cookieIdentity(cookie), cookie);
+      // Keep only the metadata used by the popup and deletion. Cookie values can contain session tokens.
+      const { name, domain, path, hostOnly, storeId, partitionKey, secure, httpOnly, sameSite } = cookie;
+      const metadata = { name, domain, path, hostOnly, storeId, partitionKey, secure, httpOnly, sameSite };
+      result.set(cookieIdentity(metadata), metadata);
     }
   }
   return result;

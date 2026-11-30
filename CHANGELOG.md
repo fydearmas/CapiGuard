@@ -1,10 +1,15 @@
-# Historial de Cambios - Ghost Cookie
+# Historial de Cambios - CapiGuard
 
 **Español** · [English](CHANGELOG.en.md) · [Português (Brasil)](CHANGELOG.pt-BR.md)
 
 Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
+
+## [1.4.2] - 2026-11-30
+
+- CapiGuard estrena nombre, icono de la capibara guerrera e interfaz en verde petróleo. Ajustes explica el cambio de identidad y la continuidad de las preferencias. La política y las fichas explican el procesamiento local. La extensión descarta el valor de las cookies al recibirlas del navegador.
+- Listas actualizadas al 30 de noviembre de 2026. EasyList y EasyPrivacy en `3d42a7443676`, PhishDestroy en `1592effe8d73` y el filtro AdGuard Español/Portugués en `2.0.36.58`. Consulta las [revisiones y la procedencia](DOCUMENTATION.md#reglas-y-actualizaciones).
 
 ## [1.4.1] - 2026-11-23
 
@@ -139,7 +144,7 @@ plugin_browser/
 
 ### 🎉 Lanzamiento Inicial
 
-Primera versión de Ghost Cookie con todas las funcionalidades principales.
+Primera versión de la extensión con todas las funcionalidades principales.
 
 ### ✨ Características Añadidas
 
@@ -344,4 +349,4 @@ Este changelog sigue el formato de [Keep a Changelog](https://keepachangelog.com
 
 ---
 
-**Ghost Cookie Team** - 2025
+**Equipo del proyecto** - 2025

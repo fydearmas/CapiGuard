@@ -108,7 +108,10 @@ language.addEventListener("change", async () => {
   }
 });
 
-byId("version").textContent = chrome.runtime.getManifest().version;
+const { version } = chrome.runtime.getManifest();
+byId("version").textContent = version;
+const brandNote = byId("brandNote");
+brandNote.hidden = brandNote.dataset.version !== version;
 globalProtection.addEventListener("change", () => void changeProtection("settings:global", {
   enabled: globalProtection.checked
 }, message(globalProtection.checked ? "protectionEnabled" : "protectionPaused")));

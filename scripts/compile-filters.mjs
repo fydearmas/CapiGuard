@@ -50,7 +50,7 @@ if (args.length !== 1 || !/^[a-f0-9]{40}$/.test(lock.commit) || !/^[a-f0-9]{64}$
 }
 const archive = resolve(args[0]);
 if (await checksum(archive) !== lock.archiveSha256) throw Error("EasyList archive does not match the locked SHA-256");
-const temporary = mkdtempSync(join(tmpdir(), "ghostcookie-easylist-"));
+const temporary = mkdtempSync(join(tmpdir(), "capiguard-easylist-"));
 try {
   const source = join(temporary, "source");
   mkdirSync(source);
@@ -74,7 +74,7 @@ try {
   const files = {
     "easylist.json": renderJSON(adRules),
     "easyprivacy.json": renderJSON(privacyRules),
-    "cosmetic-selectors.js": banner + "globalThis.ghostCookieCosmeticRules = " + JSON.stringify(cosmetic) + ";\n",
+    "cosmetic-selectors.js": banner + "globalThis.capiguardCosmeticRules = " + JSON.stringify(cosmetic) + ";\n",
   };
   for (const [file, data] of Object.entries(files)) {
     const destination = join(rulesPath, file);

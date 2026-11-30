@@ -44,7 +44,7 @@
   const MAX_FILTERED_ELEMENTS = 5000;
   const SCAN_DELAY_MS = 120;
 
-  const youtube = globalThis.ghostCookieYouTube;
+  const youtube = globalThis.capiguardYouTube;
   const pendingRoots = new Set();
   const filteredElements = new Set();
   const detections = new Map();
@@ -68,7 +68,7 @@
   function createCosmeticSheet() {
     const {
       generic = [], domains = {}, exceptions = {}, skipGeneric = [], skipAll = [],
-    } = globalThis.ghostCookieCosmeticRules ?? {};
+    } = globalThis.capiguardCosmeticRules ?? {};
     const hosts = domainsFor(location.hostname);
     const excluded = new Set(
       ["*", ...hosts].flatMap((host) => Object.hasOwn(exceptions, host) ? exceptions[host] : [])

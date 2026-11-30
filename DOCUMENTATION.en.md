@@ -1,4 +1,4 @@
-# Ghost Cookie technical documentation
+# CapiGuard technical documentation
 
 [Español](DOCUMENTATION.md) · **English** · [Português (Brasil)](DOCUMENTATION.pt-BR.md)
 
@@ -11,10 +11,18 @@
 - **Strict exceptions.** The general third-party block has priority 1. An exception scoped to the tab, site domain, and exact resource domain has priority 2. Known ad and tracker rules have priority 3 or 4. Bundled compatibility exceptions and phishing warnings retain their priorities. Chromium determines whether requests are third-party relative to the initiating domain. Top-level navigations have separate rules. [Declarative Net Request API](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest)
 - **Interface languages.** In **Browser language** mode, Chromium selects the catalog `es`, `en`, or `pt_BR`. Settings can save an explicit choice in `interfaceLanguage`. The popup, Settings, and the warning use the matching catalog from `_locales`. Tests cover browser language detection and manual switching.
 - **Regional filter.** The bundled `adguard_es_pt` ruleset starts disabled. The extension stores the preference while protection is paused and reapplies it on resume. Chromium evaluates the network rules. The worker sends the content script the visual selectors for that domain.
-- **Cookies.** The worker finds the tab’s store and partition, limits access to the current host and applicable parent domains, and sends metadata to the popup. Deletion expires cookies by domain, path, store, and partition, then checks how many remain.
+- **Cookies.** The worker finds the tab’s store and partition, limits access to the current host and applicable parent domains, and discards cookie values on receipt. The popup receives metadata only. Deletion expires cookies by domain, path, store, and partition, then checks how many remain.
 - **Reputation.** A match in the local PhishDestroy list redirects top-level navigation to a warning with priority over a site pause. The popup shows the reputation assessment along with HTTPS, internationalized domain, and lookalike-domain signals. Individual signals are informational.
 
 ## Rules and updates
+
+Revisions bundled with CapiGuard 1.4.2. The linked metadata records the full revision, the source, and its SHA-256.
+
+| Source | Revision | Source date (UTC) |
+| --- | --- | --- |
+| EasyList + EasyPrivacy | [`3d42a7443676`](rules/easylist.lock.json) | 2026-11-30 |
+| PhishDestroy | [`1592effe8d73`](reputation/source.json) | 2026-11-30 |
+| AdGuard Spanish/Portuguese | [`2.0.36.58`](rules/adguard-es-pt/source.json) | 2026-11-30 |
 
 The [regional filter](rules/adguard-es-pt/README.en.md) is compiled from the official AdGuard text pinned by version, date, and SHA-256. The ZIP includes the source, notices, and reproducible build scripts.
 
@@ -24,9 +32,9 @@ The EasyPrivacy converter supports reviewed Shopify, Vercel, and Cloudflare tele
 
 Medium includes dedicated analytics, diagnostic, and session capture domains maintained in [privacy-medium.json](rules/privacy-medium.json). URL cleanup applies to GET navigations whose queries consist entirely of recognized tracking parameters. Common authentication, callback, and payment paths are excluded. [Datadog RUM domains](https://docs.datadoghq.com/real_user_monitoring/guide/browser-sdk-upgrade/) · [Fullstory domains](https://help.fullstory.com/hc/en-us/articles/360020622854-Can-I-use-Content-Security-Policy-CSP-with-Fullstory) · [Yandex Metrica tags](https://www.yandex.com/support/metrica/en/code/install-counter-csp)
 
-The private **Refresh Ghost Cookie filter lists** workflow checks revisions daily and performs a full update every five days or on manual request. It pins the source revisions and hashes, uses the same compilers, and tests the ZIP in both browsers. A successful run with changes opens a pull request for review. The PR gives counts, and the Actions report contains individual changes in `changes.json`. If a list PR is already open, the workflow saves the report without replacing that proposal.
+The private list update workflow (`refresh-filter-lists.yml`) checks revisions daily and performs a full update every five days or on manual request. It pins the source revisions and hashes, uses the same compilers, and tests the ZIP in both browsers. A successful run with effective rule changes opens a pull request for review. The PR gives counts, and the Actions report contains individual changes in `changes.json`. If a list PR is already open, the workflow saves the report without replacing that proposal.
 
-**Verify Ghost Cookie / Verify ZIP in Chrome and Edge** tests each PR against `main`. Approved code is copied to the public repository after integration in the private repository. A published store update delivers the new lists to users. Settings shows the installed revision dates.
+**Verify ZIP in Chrome and Edge** tests each PR against `main`. Approved code is copied to the public repository after integration in the private repository. A published store update delivers the new lists to users. Settings shows the installed revision dates.
 
 To prepare lists locally, run `node scripts/update-lists.mjs` in a clean branch and review `dist/list-update`. A failed download, compile, or comparison leaves the installed files in place.
 

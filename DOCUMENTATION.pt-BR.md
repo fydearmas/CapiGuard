@@ -1,4 +1,4 @@
-# Documentação técnica do Ghost Cookie
+# Documentação técnica do CapiGuard
 
 [Español](DOCUMENTATION.md) · [English](DOCUMENTATION.en.md) · **Português (Brasil)**
 
@@ -11,10 +11,18 @@
 - **Exceções do nível Rigorosa.** O bloqueio geral de terceiros tem prioridade 1. Uma exceção limitada à aba, ao domínio do site e ao domínio exato do recurso tem prioridade 2. As regras de anúncios e rastreadores conhecidos têm prioridade 3 ou 4. As exceções de compatibilidade e os alertas de phishing mantêm suas prioridades. O Chromium identifica um recurso de terceiros em relação ao domínio que iniciou a solicitação. Navegações de nível superior seguem regras próprias. [API Declarative Net Request](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest)
 - **Idiomas da interface.** No modo **Idioma do navegador**, o Chromium seleciona o catálogo `es`, `en` ou `pt_BR`. As Configurações podem guardar uma escolha explícita em `interfaceLanguage`. O painel, as Configurações e o alerta usam o catálogo correspondente em `_locales`. Os testes cobrem a detecção do idioma do navegador e a troca manual.
 - **Filtro regional.** O conjunto `adguard_es_pt` vem desativado. A extensão guarda a preferência durante a pausa e a reaplica ao retomar a proteção. O Chromium avalia as regras de rede. O worker fornece ao script de conteúdo os seletores visuais do domínio.
-- **Cookies.** O worker identifica o armazenamento e a partição da aba, limita o acesso ao host atual e aos domínios superiores aplicáveis e envia metadados ao painel. Ao excluir, expira os cookies por domínio, caminho, armazenamento e partição e verifica quantos restaram.
+- **Cookies.** O worker identifica o armazenamento e a partição da aba, limita o acesso ao host atual e aos domínios superiores aplicáveis e descarta os valores dos cookies assim que os recebe. O painel recebe apenas metadados. Ao excluir, expira os cookies por domínio, caminho, armazenamento e partição e verifica quantos restaram.
 - **Reputação.** Uma correspondência na lista local do PhishDestroy redireciona a navegação principal para um alerta com prioridade sobre a pausa por site. O painel exibe a avaliação de reputação e sinais sobre HTTPS, caracteres internacionais e domínios semelhantes aos de marcas. Sinais isolados são informativos.
 
 ## Regras e atualizações
+
+Revisões incluídas no CapiGuard 1.4.2. Os metadados nos links registram a revisão completa, a fonte e seu SHA-256.
+
+| Fonte | Revisão | Data da fonte (UTC) |
+| --- | --- | --- |
+| EasyList + EasyPrivacy | [`3d42a7443676`](rules/easylist.lock.json) | 2026-11-30 |
+| PhishDestroy | [`1592effe8d73`](reputation/source.json) | 2026-11-30 |
+| AdGuard Espanhol/Português | [`2.0.36.58`](rules/adguard-es-pt/source.json) | 2026-11-30 |
 
 O [filtro regional](rules/adguard-es-pt/README.pt-BR.md) é compilado a partir do texto oficial do AdGuard, fixado por versão, data e SHA-256. O ZIP contém a fonte, os avisos e os scripts de compilação reproduzível.
 
@@ -24,9 +32,9 @@ O conversor do EasyPrivacy aceita caminhos de telemetria validados de Shopify, V
 
 Média inclui domínios de análise, diagnóstico e gravação de sessões mantidos em [privacy-medium.json](rules/privacy-medium.json). A limpeza de URL se aplica a navegações GET cuja consulta contém apenas parâmetros de rastreamento reconhecidos. Caminhos comuns de autenticação, retorno e pagamento ficam fora da limpeza. [Domínios do Datadog RUM](https://docs.datadoghq.com/real_user_monitoring/guide/browser-sdk-upgrade/) · [Domínios do Fullstory](https://help.fullstory.com/hc/en-us/articles/360020622854-Can-I-use-Content-Security-Policy-CSP-with-Fullstory) · [Tags do Yandex Metrica](https://www.yandex.com/support/metrica/en/code/install-counter-csp)
 
-O fluxo privado **Refresh Ghost Cookie filter lists** consulta as revisões diariamente e faz uma atualização completa a cada cinco dias ou quando acionado manualmente. Fixa as revisões e os hashes das fontes, reutiliza os compiladores e testa o ZIP nos dois navegadores. Uma execução bem-sucedida com mudanças abre um pull request para revisão. O PR traz os totais, e o relatório no Actions inclui as alterações individuais em `changes.json`. Quando já existe um PR de listas aberto, o relatório é salvo e a proposta existente é preservada.
+O fluxo privado de atualização (`refresh-filter-lists.yml`) consulta as revisões diariamente e faz uma atualização completa a cada cinco dias ou quando acionado manualmente. Fixa as revisões e os hashes das fontes, reutiliza os compiladores e testa o ZIP nos dois navegadores. Uma execução bem-sucedida com mudanças abre um pull request para revisão. O PR traz os totais, e o relatório no Actions inclui as alterações individuais em `changes.json`. Quando já existe um PR de listas aberto, o relatório é salvo e a proposta existente é preservada.
 
-**Verify Ghost Cookie / Verify ZIP in Chrome and Edge** testa cada PR contra `main`. Após a integração no repositório privado, o código aprovado é replicado para o público. A versão publicada nas lojas entrega as listas novas. As Configurações mostram as datas das revisões instaladas.
+**Verify ZIP in Chrome and Edge** testa cada PR contra `main`. Após a integração no repositório privado, o código aprovado é replicado para o público. A versão publicada nas lojas entrega as listas novas. As Configurações mostram as datas das revisões instaladas.
 
 Para preparar as listas localmente, execute `node scripts/update-lists.mjs` em uma branch limpa e revise `dist/list-update`. Se o download, a compilação ou a comparação falhar, os arquivos instalados são preservados.
 

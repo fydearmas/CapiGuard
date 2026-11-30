@@ -1,8 +1,14 @@
-# Ghost Cookie
+# CapiGuard
+
+![CapiGuard](icons/icon128.png)
 
 [Español](README.md) · [English](README.en.md) · **Português (Brasil)**
 
-Extensão para **Chrome e Microsoft Edge** em computadores com Chromium 145 ou posterior. O Ghost Cookie bloqueia anúncios e rastreadores, mostra a atividade da página atual e alerta sobre destinos que constam na lista local de phishing.
+Extensão para **Chrome e Microsoft Edge** em computadores com Chromium 145 ou posterior. O CapiGuard bloqueia anúncios e rastreadores, mostra a atividade da página atual e alerta sobre destinos que constam na lista local de phishing.
+
+O CapiGuard 1.4.2 chega como atualização pelas fichas existentes. Suas preferências e seus sites em pausa são mantidos.
+
+A versão 1.4.2 inclui as revisões de 30 de novembro de 2026 de EasyList, EasyPrivacy, PhishDestroy e do filtro regional do AdGuard. Consulte as [fontes das listas](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
 
 ## Instalação
 
@@ -10,12 +16,12 @@ Extensão para **Chrome e Microsoft Edge** em computadores com Chromium 145 ou p
 
 Para testar uma compilação descompactada:
 
-1. Extraia o ZIP da versão, com nome `ghost-cookie-v<versão>.zip`, em uma pasta fixa.
+1. Extraia o ZIP da versão, com nome `capiguard-v<versão>.zip`, em uma pasta fixa.
 2. Abra `chrome://extensions/` no Chrome ou `edge://extensions/` no Edge.
 3. Ative o **Modo de desenvolvedor**, selecione **Carregar sem compactação** e escolha a pasta com o arquivo `manifest.json`.
-4. Abra ou recarregue um site para aplicar os filtros visuais. Fixe o Ghost Cookie para abrir o painel pela barra de ferramentas.
+4. Abra ou recarregue um site para aplicar os filtros visuais. Fixe o CapiGuard para abrir o painel pela barra de ferramentas.
 
-Para atualizar uma instalação descompactada, substitua o conteúdo da pasta original e selecione **Recarregar** no cartão do Ghost Cookie. Isso preserva o ID da extensão.
+Para atualizar uma instalação descompactada, substitua o conteúdo da pasta original e selecione **Recarregar** no cartão do CapiGuard. Isso preserva o ID da extensão.
 
 ## Proteção e privacidade
 
@@ -29,7 +35,7 @@ Escolha um nível em **Configurações → Proteção**. O painel mostra o níve
 
 Em **Configurações → Idioma da interface**, escolha espanhol, inglês, português do Brasil ou **Idioma do navegador**. A escolha fica salva no dispositivo e vale para as configurações, o painel e os alertas de phishing. No modo automático, o espanhol é o idioma de reserva.
 
-- **Anúncios e rastreadores.** O Ghost Cookie usa regras do Chromium, um subconjunto compilado de EasyList e EasyPrivacy e filtros visuais reversíveis. O painel mostra solicitações bloqueadas, rastreadores detectados e elementos filtrados. No YouTube, pode ocultar elementos compatíveis e tentar acionar o botão de pular anúncio quando o player o exibe.
+- **Anúncios e rastreadores.** O CapiGuard usa regras do Chromium, um subconjunto compilado de EasyList e EasyPrivacy e filtros visuais reversíveis. O painel mostra solicitações bloqueadas, rastreadores detectados e elementos filtrados. No YouTube, pode ocultar elementos compatíveis e tentar acionar o botão de pular anúncio quando o player o exibe.
 - **Filtro regional.** Opcionalmente, ative o AdGuard para sites em espanhol e português em **Configurações → Proteção**. A data da revisão aparece em **Listas instaladas**.
 - **Pausa.** A pausa por site abrange anúncios e rastreadores no domínio e nos subdomínios. É possível retomar e recarregar a aba atual em um só passo. **Este site não funciona** pausa a filtragem na aba e recarrega a página. Retome a filtragem ou saia do domínio para encerrar a pausa temporária. Os alertas de phishing ficam ativos nas duas pausas. O controle global gerencia todos os filtros e alertas.
 - **Cookies.** Exclua cookies do site atual, incluindo os disponíveis na partição da página. As categorias são estimadas pelo nome do cookie.

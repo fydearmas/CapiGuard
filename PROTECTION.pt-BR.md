@@ -1,10 +1,14 @@
-# Privacidade e permissões do Ghost Cookie 1.4.1
+# Privacidade e permissões do CapiGuard 1.4.2
 
 [Español](PROTECTION.md) · [English](PROTECTION.en.md) · **Português (Brasil)**
 
-Para versões anteriores, consulte as políticas do [Ghost Cookie 1.3.2](https://github.com/fydearmas/GhostCookie/blob/a4dc5d40a232ff7d6bb3c5fc98bd7066da43099c/PROTECTION.md), [Ghost Cookie 1.3.1](https://github.com/fydearmas/GhostCookie/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md) e [Ghost Cookie 1.3.0](https://github.com/fydearmas/GhostCookie/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
+Para versões anteriores, consulte as políticas do [1.4.1](https://github.com/fydearmas/GhostCookie/blob/7a4a59ebee4dc03ed5fbdc0977cdbfa741452528/PROTECTION.pt-BR.md), [1.3.2](https://github.com/fydearmas/GhostCookie/blob/a4dc5d40a232ff7d6bb3c5fc98bd7066da43099c/PROTECTION.md), [1.3.1](https://github.com/fydearmas/GhostCookie/blob/0fc7cd2c4fec3c91473e8ad298c451c49f02b699/PROTECTION.md) e [1.3.0](https://github.com/fydearmas/GhostCookie/blob/aa3e82405c314c5ed69fe0b2b1c9e04f053cda91/PROTECTION.md).
 
-O Ghost Cookie pode ler a atividade necessária para aplicar filtros e gerenciar cookies do site. O painel exibe metadados de cookies e a contagem de bloqueios da página atual. Se o navegador limitar as consultas, a extensão mantém a última contagem por lista daquele documento. A atividade temporária é descartada ao navegar para outro documento, fechar a aba ou encerrar a sessão do navegador.
+O CapiGuard pode ler a atividade necessária para aplicar filtros e gerenciar cookies do site. O painel exibe metadados de cookies e a contagem de bloqueios da página atual. Se o navegador limitar as consultas, a extensão mantém a última contagem por lista daquele documento. A atividade temporária é descartada ao navegar para outro documento, fechar a aba ou encerrar a sessão do navegador.
+
+## Cookies e dados de autenticação
+
+O CapiGuard funciona sem conta e não solicita senhas, PINs nem chaves de API. A versão atual não inclui serviços de IA. Ao abrir o painel ou gerenciar cookies, o navegador fornece os cookies aplicáveis ao site ativo. Eles podem incluir cookies de login, e a API do navegador inclui seus valores. O CapiGuard descarta os valores na consulta e não os armazena, exibe ou envia. O painel apresenta metadados como nome, domínio e caminho e permite excluir cookies quando você solicita. Excluir um cookie de sessão pode desconectar você do site.
 
 ## Permissões do navegador
 
@@ -16,7 +20,7 @@ O Ghost Cookie pode ler a atividade necessária para aplicar filtros e gerenciar
 
 ## Processamento local
 
-A Franky Solutions distribui o Ghost Cookie. A extensão aplica filtros de publicidade, rastreamento e reputação no dispositivo. Os eventos de atividade de cada aba ficam armazenados durante a sessão do navegador. O painel calcula suas explicações localmente. Os filtros são atualizados com a instalação de uma nova versão pela loja. A extensão processa o endereço do documento ativo e sinais do conteúdo para aplicar os filtros. Consulta os cookies do site para listar seus metadados e os exclui a seu pedido. Os valores dos cookies ficam no navegador. O link para relatar problemas abre um formulário vazio no GitHub. O filtro regional e as métricas funcionam sem transferir dados de navegação para serviços externos.
+Frank Yasel de Armas Mora distribui o CapiGuard. A extensão processa o endereço da página ativa, sinais do conteúdo e a atividade de filtragem no dispositivo para aplicar os filtros, verificar destinos de phishing e exibir métricas. As listas são atualizadas com uma nova versão pela loja. O CapiGuard não envia dados de navegação, conteúdo de sites nem cookies a serviços externos. O link para relatar problemas abre um formulário vazio no GitHub.
 
 O idioma da interface, o nível de proteção e os domínios em pausa ficam armazenados no dispositivo. No modo Rigoroso, os domínios de recursos externos que você libera são armazenados como regras de sessão da aba. Eles são removidos ao mudar de domínio, fechar a aba ou sair do navegador. Os níveis Média e Rigorosa aplicam regras locais para remover parâmetros de rastreamento em certas navegações. O link nas Configurações abre o site do desenvolvedor quando clicado.
 

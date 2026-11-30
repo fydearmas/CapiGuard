@@ -1,14 +1,14 @@
-# Ghost Cookie 1.4.1 store listing and submission
+# CapiGuard 1.4.2 store listing and submission
 
 [Español](LISTING.md) · **English** · [Português (Brasil)](LISTING.pt-BR.md)
 
-Update the existing listings using `dist/ghost-cookie-v1.4.1.zip`. Verify the archive against `dist/ghost-cookie-v1.4.1-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
+Update the existing listings using `dist/capiguard-v1.4.2.zip`. Verify the archive against `dist/capiguard-v1.4.2-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
 
 ## Identity and assets
 
 | Field | Value |
 | --- | --- |
-| Name | Ghost Cookie |
+| Name | CapiGuard |
 | Listing languages | Spanish (`es`, default), English (`en`), Brazilian Portuguese (`pt_BR`) |
 | Project | [GitHub repository](https://github.com/fydearmas/GhostCookie) |
 | Developer | [Frank Yasel de Armas Mora](https://frankdearmas.dev/) |
@@ -26,13 +26,17 @@ The short descriptions come from the manifest. Copy the matching long descriptio
 
 Suggested single purpose for the privacy form: protect browsing privacy through local ad and tracker blocking, cookie management for the active site, and warnings about reported phishing destinations.
 
-Version 1.4.1 corrects the developer website shown in Settings and in the extension metadata. It also updates EasyList, EasyPrivacy, PhishDestroy, and the AdGuard Spanish/Portuguese filter.
+CapiGuard introduces a new name, a warrior capybara icon, and a petrol-teal interface. Settings explains the new identity and confirms that preferences carry over. The privacy policy and listings describe local processing. The extension discards cookie values as soon as the browser returns them. This version bundles the November 30, 2026 revisions of EasyList, EasyPrivacy, PhishDestroy, and AdGuard Spanish/Portuguese.
+
+CapiGuard works without an account or AI services. Filtering and cookie management happen on your device. Cookie values are discarded when cookies are read and are never stored, displayed, or sent.
+
+Preview each language and replace any older icons, screenshots, and promotional images. The listing title and artwork should display CapiGuard.
 
 ## Chrome Web Store
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.1. |
+| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.2. |
 | **Store listing** | Select each supported language and paste its long description. Check **Privacy & Security**, links, and the screenshot for that language. Supply the icon and optional promo tile. |
 | **Privacy** | Provide the single purpose and permission justifications. Review data declarations against the policy and the extension's local access to cookies, activity, and content. Select **No** for remote code and verify the public policy link. |
 | **Test instructions** | Use the public-site reviewer instructions below. |
@@ -44,7 +48,7 @@ Version 1.4.1 corrects the developer website shown in Settings and in the extens
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.1. |
+| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.2. |
 | **Availability and Properties** | Check public visibility, markets, category, and links. Keep the existing distribution selection. |
 | **Privacy** | Update the single purpose and permission justifications. Select **No** for remote code. Review the data disclosures and certifications, and check the public policy link. |
 | **Store listings → Edit details** | Paste each long description. The short description comes from the manifest. Provide the icon, at least 128 × 128, and the matching Settings screenshot. The promo tile is optional. |
@@ -63,7 +67,9 @@ Version 1.4.1 corrects the developer website shown in Settings and in the extens
 | `storage` | Stores preferences such as interface language and protection level, paused domains, and temporary per-document activity during the session. |
 | `declarativeNetRequest` | Applies the bundled ad, tracker, and phishing rules and handles link cleanup and user-enabled exceptions locally. |
 
-The popup uses the active document URL, content signals, and filtering activity on the device. Cookie access includes session cookies. The popup shows names, domains, paths, and estimated categories. In the form, distinguish the local access described in the policy from any external collection or transfer the field asks about.
+The browser returns cookies for the active site, including sign-in cookies. CapiGuard discards values on receipt and uses only metadata to list and delete selected cookies. It does not ask for passwords, PINs, or API keys and uses no AI.
+
+Keep **Authentication information** selected in Chrome. Google's definition includes authentication cookies even when processed on the device. Keep the web history, activity, and website content disclosures for URL use, metrics, and cosmetic filtering. These data are processed locally. See the [Google data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq#4-what-are-examples-of-user-data) for the category definitions.
 
 The build downloads and compiles lists. The browser applies the packaged rules. The ZIP carries the regional filter source for reproducibility. Review both stores’ Limited Use certifications against the [privacy policy](../../PROTECTION.en.md).
 

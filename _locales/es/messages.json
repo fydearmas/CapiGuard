@@ -1,6 +1,6 @@
 {
   "extensionName": {
-    "message": "Ghost Cookie"
+    "message": "CapiGuard"
   },
   "extensionDescription": {
     "message": "Bloquea anuncios y rastreadores, gestiona cookies y recibe avisos locales de phishing."
@@ -9,7 +9,10 @@
     "message": "es"
   },
   "settingsTitle": {
-    "message": "Ajustes de Ghost Cookie"
+    "message": "Ajustes de CapiGuard"
+  },
+  "brandNote": {
+    "message": "CapiGuard estrena nombre e icono para que puedas distinguir la extensión en las tiendas. Tus preferencias y sitios en pausa se conservan."
   },
   "settings": {
     "message": "Ajustes"
@@ -222,6 +225,9 @@
   "noTrackers": {
     "message": "Sin rastreadores detectados."
   },
+  "cookiePrivacy": {
+    "message": "El panel muestra solo metadatos. Los valores de las cookies se descartan al consultarlas."
+  },
   "siteCookies": {
     "message": "Cookies de este sitio"
   },
@@ -390,7 +396,7 @@
     "message": "Recarga la página para aplicar el cambio desde el inicio."
   },
   "warningTitle": {
-    "message": "Ghost Cookie · Sitio bloqueado"
+    "message": "CapiGuard · Sitio bloqueado"
   },
   "warningHeading": {
     "message": "Bloqueamos un sitio reportado"
@@ -405,7 +411,7 @@
     "message": "Consultar al proveedor de la lista"
   },
   "errorNoResponse": {
-    "message": "Ghost Cookie no recibió una respuesta del navegador."
+    "message": "CapiGuard no recibió una respuesta del navegador."
   },
   "errorPageChangedRetry": {
     "message": "La página cambió. Actualiza el panel e inténtalo de nuevo."

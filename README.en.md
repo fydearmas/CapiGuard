@@ -1,8 +1,14 @@
-# Ghost Cookie
+# CapiGuard
+
+![CapiGuard](icons/icon128.png)
 
 [Español](README.md) · **English** · [Português (Brasil)](README.pt-BR.md)
 
-Desktop extension for **Chrome and Microsoft Edge** on Chromium 145 or later. Ghost Cookie blocks ads and trackers, shows activity on the current page, and warns you about destinations on its local phishing list.
+Desktop extension for **Chrome and Microsoft Edge** on Chromium 145 or later. CapiGuard blocks ads and trackers, shows activity on the current page, and warns you about destinations on its local phishing list.
+
+CapiGuard 1.4.2 is delivered as an update through the existing listings. It keeps your settings and paused sites.
+
+Version 1.4.2 bundles November 30, 2026 revisions of EasyList, EasyPrivacy, PhishDestroy, and the regional AdGuard filter. See the [list sources](DOCUMENTATION.en.md#rules-and-updates).
 
 ## Install
 
@@ -10,12 +16,12 @@ Desktop extension for **Chrome and Microsoft Edge** on Chromium 145 or later. Gh
 
 To test an unpacked build:
 
-1. Extract the release ZIP, named `ghost-cookie-v<version>.zip`, to a permanent folder.
+1. Extract the release ZIP, named `capiguard-v<version>.zip`, to a permanent folder.
 2. Open `chrome://extensions/` in Chrome or `edge://extensions/` in Edge.
 3. Turn on **Developer mode**, select **Load unpacked**, and choose the folder with `manifest.json`.
-4. Open or reload a site to apply visual filters. Pin Ghost Cookie to open its popup from the toolbar.
+4. Open or reload a site to apply visual filters. Pin CapiGuard to open its popup from the toolbar.
 
-To update an unpacked installation, replace the contents of the original folder and select **Reload** on the Ghost Cookie card. This keeps the extension ID.
+To update an unpacked installation, replace the contents of the original folder and select **Reload** on the CapiGuard card. This keeps the extension ID.
 
 ## Protection and privacy
 
@@ -29,7 +35,7 @@ Choose a level in **Settings → Protection**. The popup shows your active level
 
 In **Settings → Interface language**, choose Spanish, English, Brazilian Portuguese, or **Browser language**. Your selection is saved on the device and applies to Settings, the popup, and phishing warnings. Automatic selection uses Spanish as the fallback.
 
-- **Ads and trackers.** Ghost Cookie uses Chromium rules, a compiled subset of EasyList and EasyPrivacy, and reversible visual filters. The popup shows blocked requests, detected trackers, and filtered elements. On YouTube, it can hide supported elements and attempt to click the skip button when the player displays it.
+- **Ads and trackers.** CapiGuard uses Chromium rules, a compiled subset of EasyList and EasyPrivacy, and reversible visual filters. The popup shows blocked requests, detected trackers, and filtered elements. On YouTube, it can hide supported elements and attempt to click the skip button when the player displays it.
 - **Regional filter.** Optionally enable AdGuard for Spanish and Portuguese sites under **Settings → Protection**. Check its revision date under **Installed lists**.
 - **Pausing.** A site pause covers ads and trackers on that domain and its subdomains. You can resume and reload the current tab in one step. **This site isn’t working** pauses filtering in that tab and reloads it. Resume or leave the domain to end the temporary pause. Both pauses keep phishing warnings active. The global switch controls all filters and warnings.
 - **Cookies.** Delete cookies for the current site, including available cookies in the page’s partition. Categories are estimates based on cookie names.

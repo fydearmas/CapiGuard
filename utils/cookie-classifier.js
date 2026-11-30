@@ -1,16 +1,4 @@
-/**
- * Ghost Cookie v1.0.0
- * Copyright (c) 2025 Franky Solutions
- * Developed by: Franky Solutions
- * Build: mj9e32q8
- * Watermark: GC-mj9e32q8
- * 
- * This code is protected by copyright.
- * Unauthorized use is prohibited.
- */
-
-// Ghost Cookie - Cookie Classifier
-// Smart rules for cookie classification (no AI required)
+/* CapiGuard cookie classifier. Copyright (c) 2025 Franky Solutions. */
 
 // Cookie classification patterns
 const COOKIE_PATTERNS = {
