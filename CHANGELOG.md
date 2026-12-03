@@ -6,10 +6,19 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
 
+## [1.4.3] - 2026-12-03
+
+- Actualizados el icono, las descripciones y las imágenes de las fichas con la identidad de CapiGuard y capturas de la versión 1.4.3 en español, inglés y portugués de Brasil.
+- Listas de filtros actualizadas:
+  - EasyList y EasyPrivacy: revisión `05ad03387cb2` del 2026-12-03.
+  - PhishDestroy: revisión `1b294e7dd3ea` del 2026-12-03.
+  - AdGuard Español/Portugués: versión 2.0.36.60 del 2026-12-02.
+- Reglas: EasyList (red) +1100 / −2 · EasyPrivacy (red) +24 / −0 · Filtros visuales +8 / −0 · PhishDestroy +998 / −1553 · AdGuard Español/Portugués (red) +0 / −8 · AdGuard Español/Portugués (visual) +1 / −0.
+
 ## [1.4.2] - 2026-11-30
 
 - CapiGuard estrena nombre, icono de la capibara guerrera e interfaz en verde petróleo. Ajustes explica el cambio de identidad y la continuidad de las preferencias. La política y las fichas explican el procesamiento local. La extensión descarta el valor de las cookies al recibirlas del navegador.
-- Listas actualizadas al 30 de noviembre de 2026. EasyList y EasyPrivacy en `3d42a7443676`, PhishDestroy en `1592effe8d73` y el filtro AdGuard Español/Portugués en `2.0.36.58`. Consulta las [revisiones y la procedencia](DOCUMENTATION.md#reglas-y-actualizaciones).
+- Listas actualizadas al 30 de noviembre de 2026. EasyList y EasyPrivacy en `3d42a7443676`, PhishDestroy en `1592effe8d73` y el filtro AdGuard Español/Portugués en `2.0.36.58`. Consulta las [revisiones y la procedencia](https://github.com/fydearmas/CapiGuard/blob/09ffa8f32e775c267d4b3a224e73a9e64da8eaa5/DOCUMENTATION.md#reglas-y-actualizaciones).
 
 ## [1.4.1] - 2026-11-23
 

@@ -1,4 +1,4 @@
-# Privacidad y permisos de CapiGuard 1.4.2
+# Privacidad y permisos de CapiGuard 1.4.3
 
 **Español** · [English](PROTECTION.en.md) · [Português (Brasil)](PROTECTION.pt-BR.md)
 

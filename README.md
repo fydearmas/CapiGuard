@@ -1,4 +1,4 @@
-# CapiGuard 1.4.2
+# CapiGuard 1.4.3
 
 ![CapiGuard](icons/icon128.png)
 
@@ -6,9 +6,9 @@
 
 Extensión de escritorio para **Chrome y Microsoft Edge** con soporte para las reglas de Manifest V3 de Chromium 145 o posterior. Bloquea anuncios y rastreadores, muestra la actividad de la página y advierte sobre sitios que coinciden con la lista local de reputación.
 
-CapiGuard 1.4.2 llega como actualización en las fichas existentes. Conserva tus preferencias y sitios en pausa.
+CapiGuard 1.4.3 llega como actualización en las fichas existentes. Conserva tus preferencias y sitios en pausa.
 
-La versión 1.4.2 incluye revisiones del 30 de noviembre de 2026 de EasyList, EasyPrivacy, PhishDestroy y el filtro regional de AdGuard. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
+La versión 1.4.3 incluye revisiones verificadas el 3 de diciembre de 2026 de EasyList, EasyPrivacy, PhishDestroy y el filtro regional de AdGuard. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
 
 ## Instalar
 
@@ -16,7 +16,7 @@ La versión 1.4.2 incluye revisiones del 30 de noviembre de 2026 de EasyList, Ea
 
 Las versiones distribuidas en tiendas se instalan desde la ficha de cada navegador. Para una instalación descomprimida de desarrollo:
 
-1. Extrae **capiguard-v1.4.2.zip** en una carpeta fija.
+1. Extrae **capiguard-v1.4.3.zip** en una carpeta fija.
 2. Abre la página de extensiones de Chrome en **chrome://extensions/**.
 3. Activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta que contiene **manifest.json**.
 4. Abre una página nueva o recarga la pestaña donde quieras usar el filtro visual. Fija el icono de CapiGuard si quieres abrir el panel desde la barra.

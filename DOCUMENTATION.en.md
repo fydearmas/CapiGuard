@@ -16,13 +16,13 @@
 
 ## Rules and updates
 
-Revisions bundled with CapiGuard 1.4.2. The linked metadata records the full revision, the source, and its SHA-256.
+Revisions bundled with CapiGuard 1.4.3. The linked metadata records the full revision, the source, and its SHA-256.
 
 | Source | Revision | Source date (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`3d42a7443676`](rules/easylist.lock.json) | 2026-11-30 |
-| PhishDestroy | [`1592effe8d73`](reputation/source.json) | 2026-11-30 |
-| AdGuard Spanish/Portuguese | [`2.0.36.58`](rules/adguard-es-pt/source.json) | 2026-11-30 |
+| EasyList + EasyPrivacy | [`05ad03387cb2`](rules/easylist.lock.json) | 2026-12-03 |
+| PhishDestroy | [`1b294e7dd3ea`](reputation/source.json) | 2026-12-03 |
+| AdGuard Spanish/Portuguese | [`2.0.36.60`](rules/adguard-es-pt/source.json) | 2026-12-02 |
 
 The [regional filter](rules/adguard-es-pt/README.en.md) is compiled from the official AdGuard text pinned by version, date, and SHA-256. The ZIP includes the source, notices, and reproducible build scripts.
 

@@ -2,10 +2,15 @@
 
 [Español](CHANGELOG.md) · **English** · [Português (Brasil)](CHANGELOG.pt-BR.md)
 
+## 1.4.3 · December 3, 2026
+
+- Updated EasyList and EasyPrivacy to `05ad03387cb2`, PhishDestroy to `1b294e7dd3ea`, and the AdGuard Spanish/Portuguese filter to `2.0.36.60`. [Bundled revisions](DOCUMENTATION.en.md#rules-and-updates)
+- Updated the store icon, descriptions, and artwork with the CapiGuard identity and 1.4.3 screenshots in Spanish, English, and Brazilian Portuguese.
+
 ## 1.4.2 · November 30, 2026
 
 - CapiGuard introduces a new name, a warrior capybara icon, and a petrol-teal interface. Settings explains the new identity and confirms that preferences carry over. The privacy policy and listings describe local processing. The extension discards cookie values as soon as the browser returns them.
-- Updated the lists on November 30, 2026. EasyList and EasyPrivacy use `3d42a7443676`, PhishDestroy uses `1592effe8d73`, and the AdGuard Spanish/Portuguese filter uses `2.0.36.58`. See the [revisions and source metadata](DOCUMENTATION.en.md#rules-and-updates).
+- Updated the lists on November 30, 2026. EasyList and EasyPrivacy use `3d42a7443676`, PhishDestroy uses `1592effe8d73`, and the AdGuard Spanish/Portuguese filter uses `2.0.36.58`. See the [revisions and source metadata](https://github.com/fydearmas/CapiGuard/blob/09ffa8f32e775c267d4b3a224e73a9e64da8eaa5/DOCUMENTATION.en.md#rules-and-updates).
 
 ## 1.4.1 · November 23, 2026
 

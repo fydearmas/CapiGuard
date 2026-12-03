@@ -1,8 +1,8 @@
-# Ficha e envio do CapiGuard 1.4.2 às lojas
+# Ficha e envio do CapiGuard 1.4.3 às lojas
 
 [Español](LISTING.md) · [English](LISTING.en.md) · **Português (Brasil)**
 
-Atualize as fichas existentes com `dist/capiguard-v1.4.2.zip`. Confira o arquivo com a soma em `dist/capiguard-v1.4.2-SHA256SUMS.txt`. Antes de enviar, confirme que a branch pública `main` contém a política de privacidade atualizada e os avisos de licença.
+Atualize as fichas existentes com `dist/capiguard-v1.4.3.zip`. Confira o arquivo com a soma em `dist/capiguard-v1.4.3-SHA256SUMS.txt`. Antes de enviar, confirme que a branch pública `main` contém a política de privacidade atualizada e os avisos de licença.
 
 ## Identificação e imagens
 
@@ -26,7 +26,7 @@ As descrições curtas vêm do manifesto. Copie as descrições longas correspon
 
 Finalidade sugerida para o formulário de privacidade: proteger a privacidade na navegação por meio de bloqueio local de anúncios e rastreadores, gestão de cookies do site ativo e alertas de destinos denunciados por phishing.
 
-O CapiGuard estreia com novo nome, ícone da capivara guerreira e interface em verde-petróleo. As Configurações explicam a nova identidade e confirmam que as preferências são mantidas. A política e as fichas explicam o processamento local. A extensão descarta os valores dos cookies ao recebê-los do navegador. A versão inclui as revisões de 30 de novembro de 2026 de EasyList, EasyPrivacy, PhishDestroy e AdGuard Espanhol/Português.
+A versão 1.4.3 inclui EasyList, EasyPrivacy, PhishDestroy e o filtro AdGuard Espanhol/Português verificados em 3 de dezembro de 2026. As duas fichas usam o ícone da capivara guerreira, a imagem promocional do CapiGuard e as capturas do pacote novo.
 
 O CapiGuard funciona sem conta e sem serviços de IA. A filtragem e o gerenciamento de cookies acontecem no dispositivo. Os valores dos cookies são descartados na consulta e não são armazenados, exibidos nem enviados.
 
@@ -36,7 +36,7 @@ Confira a prévia de cada idioma e substitua os ícones, as capturas e as imagen
 
 | Tela | O que atualizar ou conferir |
 | --- | --- |
-| **Package** | Na ficha existente, selecione **Upload New Package** e confira a versão 1.4.2. |
+| **Package** | Na ficha existente, selecione **Upload New Package** e confira a versão 1.4.3. |
 | **Store listing** | Selecione cada idioma e cole sua descrição longa. Confira a categoria **Privacy & Security**, os links e a captura no idioma correspondente. Envie o ícone e, opcionalmente, a imagem promocional. |
 | **Privacy** | Preencha a finalidade única e as justificativas de permissões. Confira as declarações de dados com a política e o acesso local a cookies, atividade e conteúdo. Selecione **No** em código remoto e verifique o link público da política. |
 | **Test instructions** | Use as instruções de teste abaixo. |
@@ -48,7 +48,7 @@ Confira a prévia de cada idioma e substitua os ícones, as capturas e as imagen
 
 | Tela | O que atualizar ou conferir |
 | --- | --- |
-| **Extension overview / Packages** | Inicie uma atualização para a extensão existente, troque o ZIP e confira se o painel indica 1.4.2. |
+| **Extension overview / Packages** | Inicie uma atualização para a extensão existente, troque o ZIP e confira se o painel indica 1.4.3. |
 | **Availability e Properties** | Confira visibilidade pública, mercados, categoria e links. Mantenha a distribuição já escolhida na ficha. |
 | **Privacy** | Atualize a finalidade e as justificativas. Selecione **No** em código remoto. Revise as declarações de dados e as certificações e confira o link público da política. |
 | **Store listings → Edit details** | Cole cada descrição longa. A curta vem do manifesto. Use o ícone de pelo menos 128 × 128 e a captura no idioma certo. A imagem promocional é opcional. |

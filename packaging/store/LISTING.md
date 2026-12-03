@@ -1,8 +1,8 @@
-# Ficha y envío de CapiGuard 1.4.2
+# Ficha y envío de CapiGuard 1.4.3
 
 **Español** · [English](LISTING.en.md) · [Português (Brasil)](LISTING.pt-BR.md)
 
-La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.4.2.zip` en ambas tiendas y comprueba su suma con `dist/capiguard-v1.4.2-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
+La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.4.3.zip` en ambas tiendas y comprueba su suma con `dist/capiguard-v1.4.3-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
 
 ## Identidad y enlaces
 
@@ -10,7 +10,7 @@ La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.4.2.
 | --- | --- |
 | Nombre | CapiGuard |
 | Idiomas del paquete y de la ficha | Español (`es`, predeterminado), inglés (`en`) y portugués de Brasil (`pt_BR`) |
-| Versión del paquete | `1.4.2` |
+| Versión del paquete | `1.4.3` |
 | Página del proyecto | [Repositorio público](https://github.com/fydearmas/CapiGuard) |
 | Sitio del desarrollador | `https://frankdearmas.dev/` |
 | Soporte | [Incidencias](https://github.com/fydearmas/CapiGuard/issues) |
@@ -65,9 +65,9 @@ CapiGuard funciona sin cuenta y sin servicios de IA. Todo el filtrado y la gesti
 
 Proteger la privacidad al navegar mediante el bloqueo local de anuncios y rastreadores, la gestión de cookies del sitio activo y avisos de destinos reportados por phishing.
 
-### Novedades de la versión 1.4.2
+### Novedades de la versión 1.4.3
 
-CapiGuard estrena nombre, icono de la capibara guerrera e interfaz en verde petróleo. Ajustes explica el cambio de identidad y la continuidad de las preferencias. La política y las fichas explican el procesamiento local. La extensión descarta el valor de las cookies al recibirlas del navegador. La versión incluye las revisiones del 30 de noviembre de 2026 de EasyList, EasyPrivacy, PhishDestroy y AdGuard Español/Portugués.
+La 1.4.3 reúne las listas verificadas el 3 de diciembre de 2026 de EasyList, EasyPrivacy, PhishDestroy y AdGuard Español/Portugués. Las fichas usan el icono de la capibara guerrera, la imagen promocional de CapiGuard y capturas del paquete nuevo.
 
 Revisa cada idioma en la vista previa y sustituye los iconos, capturas e imágenes promocionales anteriores. El nombre de la ficha y las imágenes deben mostrar CapiGuard.
 
@@ -75,7 +75,7 @@ Revisa cada idioma en la vista previa y sustituye los iconos, capturas e imágen
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.4.2. |
+| **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.4.3. |
 | **Store listing** | Selecciona español, inglés y portugués de Brasil en el selector de idiomas. Pega la descripción larga correspondiente, revisa la categoría **Privacy & Security** y comprueba los enlaces. Usa la captura de Ajustes en el idioma correspondiente. El icono requerido está en `icons/icon128.png`. La imagen promocional está en `tile-440x280.png`. |
 | **Privacy** | Usa la finalidad única y las justificaciones de abajo. Revisa las declaraciones de datos frente a la política y al acceso local a cookies, actividad y contenido. Indica **No** a código remoto. Comprueba el enlace público de privacidad. |
 | **Test instructions** | Pega el texto breve de Chrome de esta guía. Las pruebas se pueden hacer en páginas públicas. |
@@ -87,7 +87,7 @@ Revisa cada idioma en la vista previa y sustituye los iconos, capturas e imágen
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.4.2. |
+| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.4.3. |
 | **Availability y Properties** | Revisa visibilidad pública, mercados, categoría y enlaces. Conserva la distribución elegida en la ficha. |
 | **Privacy** | Actualiza la finalidad y las justificaciones según el manifiesto nuevo. Indica **No** a código remoto. Revisa las casillas de datos y las certificaciones frente al apartado siguiente. Comprueba el enlace público de privacidad. |
 | **Store listings → Edit details** | Completa español, inglés y portugués de Brasil. Pega la descripción larga en cada idioma. La descripción corta sale del manifiesto. Usa el icono de **128 × 128** como mínimo y la captura de Ajustes en el idioma correspondiente. `tile-440x280.png` es opcional. |
@@ -120,7 +120,7 @@ No account is required. In Settings, choose English under Interface language. Op
 
 ## Pasos de certificación para Edge
 
-CapiGuard 1.4.2 se puede probar con sitios públicos y con cookies de un perfil de pruebas, sin credenciales.
+CapiGuard 1.4.3 se puede probar con sitios públicos y con cookies de un perfil de pruebas, sin credenciales.
 
 1. Entra en cualquier página HTTP o HTTPS y abre CapiGuard desde la barra de extensiones. Comprueba el dominio, el estado, la reputación y las métricas de la página.
 2. Abre **Ajustes → Protección**. Comprueba que **Filtro adicional para sitios en español y portugués** empieza desactivado en un perfil nuevo. Actívalo, verifica la fecha de AdGuard en **Listas instaladas** y vuelve a desactivarlo para comprobar el control. Recarga la página para volver a medir las peticiones de red.

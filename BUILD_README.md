@@ -10,7 +10,7 @@ npm run build
 
 El comando empaqueta una copia del código y las listas compiladas. Genera el ZIP de la extensión y un archivo de sumas SHA-256 en **dist/**. Se pueden comparar ejecuciones consecutivas del build sin modificar los archivos fuente.
 
-El ZIP se llama `capiguard-v<versión>.zip` y la suma `capiguard-v<versión>-SHA256SUMS.txt`. Para la 1.4.2, consulta las [revisiones incluidas](DOCUMENTATION.md#reglas-y-actualizaciones).
+El ZIP se llama `capiguard-v<versión>.zip` y la suma `capiguard-v<versión>-SHA256SUMS.txt`. Para la 1.4.3, consulta las [revisiones incluidas](DOCUMENTATION.md#reglas-y-actualizaciones).
 
 Para una instalación de desarrollo, extrae el ZIP y carga la carpeta en el navegador. Las tiendas reciben el ZIP completo. Conserva la suma SHA-256 junto con el ZIP. Las guías y el historial de cambios se consultan en el repositorio. El ZIP de la extensión incluye las licencias y los avisos de procedencia. El filtro regional incluye la copia de su fuente utilizada y los scripts para reproducirlo.
 

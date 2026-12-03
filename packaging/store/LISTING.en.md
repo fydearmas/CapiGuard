@@ -1,8 +1,8 @@
-# CapiGuard 1.4.2 store listing and submission
+# CapiGuard 1.4.3 store listing and submission
 
 [Español](LISTING.md) · **English** · [Português (Brasil)](LISTING.pt-BR.md)
 
-Update the existing listings using `dist/capiguard-v1.4.2.zip`. Verify the archive against `dist/capiguard-v1.4.2-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
+Update the existing listings using `dist/capiguard-v1.4.3.zip`. Verify the archive against `dist/capiguard-v1.4.3-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
 
 ## Identity and assets
 
@@ -26,7 +26,7 @@ The short descriptions come from the manifest. Copy the matching long descriptio
 
 Suggested single purpose for the privacy form: protect browsing privacy through local ad and tracker blocking, cookie management for the active site, and warnings about reported phishing destinations.
 
-CapiGuard introduces a new name, a warrior capybara icon, and a petrol-teal interface. Settings explains the new identity and confirms that preferences carry over. The privacy policy and listings describe local processing. The extension discards cookie values as soon as the browser returns them. This version bundles the November 30, 2026 revisions of EasyList, EasyPrivacy, PhishDestroy, and AdGuard Spanish/Portuguese.
+Version 1.4.3 bundles EasyList, EasyPrivacy, PhishDestroy, and the AdGuard Spanish/Portuguese filter as verified on December 3, 2026. Both listings use the warrior capybara icon, the CapiGuard promo tile, and screenshots from the new package.
 
 CapiGuard works without an account or AI services. Filtering and cookie management happen on your device. Cookie values are discarded when cookies are read and are never stored, displayed, or sent.
 
@@ -36,7 +36,7 @@ Preview each language and replace any older icons, screenshots, and promotional 
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.2. |
+| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.3. |
 | **Store listing** | Select each supported language and paste its long description. Check **Privacy & Security**, links, and the screenshot for that language. Supply the icon and optional promo tile. |
 | **Privacy** | Provide the single purpose and permission justifications. Review data declarations against the policy and the extension's local access to cookies, activity, and content. Select **No** for remote code and verify the public policy link. |
 | **Test instructions** | Use the public-site reviewer instructions below. |
@@ -48,7 +48,7 @@ Preview each language and replace any older icons, screenshots, and promotional 
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.2. |
+| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.3. |
 | **Availability and Properties** | Check public visibility, markets, category, and links. Keep the existing distribution selection. |
 | **Privacy** | Update the single purpose and permission justifications. Select **No** for remote code. Review the data disclosures and certifications, and check the public policy link. |
 | **Store listings → Edit details** | Paste each long description. The short description comes from the manifest. Provide the icon, at least 128 × 128, and the matching Settings screenshot. The promo tile is optional. |

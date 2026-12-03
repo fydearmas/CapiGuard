@@ -6,9 +6,9 @@
 
 Extensão para **Chrome e Microsoft Edge** em computadores com Chromium 145 ou posterior. O CapiGuard bloqueia anúncios e rastreadores, mostra a atividade da página atual e alerta sobre destinos que constam na lista local de phishing.
 
-O CapiGuard 1.4.2 chega como atualização pelas fichas existentes. Suas preferências e seus sites em pausa são mantidos.
+O CapiGuard 1.4.3 chega como atualização pelas fichas existentes. Suas preferências e seus sites em pausa são mantidos.
 
-A versão 1.4.2 inclui as revisões de 30 de novembro de 2026 de EasyList, EasyPrivacy, PhishDestroy e do filtro regional do AdGuard. Consulte as [fontes das listas](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
+A versão 1.4.3 inclui as revisões verificadas em 3 de dezembro de 2026 de EasyList, EasyPrivacy, PhishDestroy e do filtro regional do AdGuard. Consulte as [fontes das listas](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
 
 ## Instalação
 

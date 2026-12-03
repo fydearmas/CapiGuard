@@ -16,13 +16,13 @@
 
 ## Reglas y actualizaciones
 
-Revisiones incluidas en CapiGuard 1.4.2. Los metadatos enlazados indican la revisión completa, la fuente y su SHA-256.
+Revisiones incluidas en CapiGuard 1.4.3. Los metadatos enlazados indican la revisión completa, la fuente y su SHA-256.
 
 | Fuente | Revisión | Fecha de origen (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`3d42a7443676`](rules/easylist.lock.json) | 2026-11-30 |
-| PhishDestroy | [`1592effe8d73`](reputation/source.json) | 2026-11-30 |
-| AdGuard Español/Portugués | [`2.0.36.58`](rules/adguard-es-pt/source.json) | 2026-11-30 |
+| EasyList + EasyPrivacy | [`05ad03387cb2`](rules/easylist.lock.json) | 2026-12-03 |
+| PhishDestroy | [`1b294e7dd3ea`](reputation/source.json) | 2026-12-03 |
+| AdGuard Español/Portugués | [`2.0.36.60`](rules/adguard-es-pt/source.json) | 2026-12-02 |
 
 El [filtro regional](rules/adguard-es-pt/README.md) se compila desde el texto oficial de AdGuard fijado con versión, fecha y SHA-256. El ZIP contiene la fuente, sus avisos y los scripts que permiten reproducir esa adaptación.
 
