@@ -1,8 +1,8 @@
-# Ficha y envío de CapiGuard 1.4.3
+# Ficha y envío de CapiGuard 1.4.4
 
 **Español** · [English](LISTING.en.md) · [Português (Brasil)](LISTING.pt-BR.md)
 
-La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.4.3.zip` en ambas tiendas y comprueba su suma con `dist/capiguard-v1.4.3-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
+La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.4.4.zip` en ambas tiendas y comprueba su suma con `dist/capiguard-v1.4.4-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
 
 ## Identidad y enlaces
 
@@ -10,7 +10,7 @@ La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.4.3.
 | --- | --- |
 | Nombre | CapiGuard |
 | Idiomas del paquete y de la ficha | Español (`es`, predeterminado), inglés (`en`) y portugués de Brasil (`pt_BR`) |
-| Versión del paquete | `1.4.3` |
+| Versión del paquete | `1.4.4` |
 | Página del proyecto | [Repositorio público](https://github.com/fydearmas/CapiGuard) |
 | Sitio del desarrollador | `https://frankdearmas.dev/` |
 | Soporte | [Incidencias](https://github.com/fydearmas/CapiGuard/issues) |
@@ -35,7 +35,7 @@ CapiGuard bloquea anuncios y rastreadores en Chrome y Microsoft Edge y te avisa 
 - **Media** amplía el bloqueo de analítica, diagnósticos y grabaciones de sesión. Quita parámetros de rastreo de algunos enlaces.
 - **Severa** bloquea además recursos externos de terceros. Si un recurso es necesario, puedes permitir su dominio para la pestaña actual.
 
-El panel separa los bloqueos de red, las detecciones y los elementos ocultos. También te permite eliminar las cookies del sitio. Puedes pausar el filtrado por sitio o por pestaña sin perder los avisos de phishing. Ajustes incluye las fechas de las listas instaladas. El panel, los ajustes y los avisos están disponibles en español, inglés y portugués de Brasil. Puedes elegir el idioma en Ajustes o usar el del navegador. CapiGuard funciona sin cuenta y sin servicios de IA. Todo el filtrado y la gestión de cookies se realizan en tu dispositivo. Los valores de cookies se descartan tras consultarlas y no se guardan, muestran ni envían.
+El panel separa los bloqueos de red, las detecciones y los elementos ocultos. También te permite eliminar las cookies del sitio. Puedes pausar el filtrado por sitio o por pestaña sin perder los avisos de phishing. En «Este sitio no funciona» puedes cambiar el nivel para el dominio. También puedes copiar un enlace limpio o revisar un diagnóstico local antes de compartirlo. Ajustes incluye las fechas de las listas instaladas. El panel, los ajustes y los avisos están disponibles en español, inglés y portugués de Brasil. Puedes elegir el idioma en Ajustes o usar el del navegador. CapiGuard funciona sin cuenta y sin servicios de IA. Todo el filtrado y la gestión de cookies se realizan en tu dispositivo. Los valores de cookies se descartan tras consultarlas y no se guardan, muestran ni envían. El panel agrupa los rastreadores observados por categoría. Puedes ocultar un elemento visible hasta recargar o restaurarlo desde Actividad.
 
 ### Descripción larga en inglés
 
@@ -45,7 +45,7 @@ CapiGuard blocks ads and trackers in Chrome and Microsoft Edge and warns you whe
 - **Medium** expands blocking for analytics, diagnostics, and session replay. It removes tracking parameters from some links.
 - **Strict** also blocks third-party resources. You can allow a required resource's domain in the current tab.
 
-The popup separates network blocks, tracker detections, and hidden elements. You can also delete the site's cookies. You can pause filtering for a site or tab and still receive phishing warnings. Settings shows the dates of the installed lists. The popup, settings, and warnings are available in Spanish, English, and Brazilian Portuguese. Choose an interface language in Settings or follow your browser language. CapiGuard works without an account or AI services. Filtering and cookie management happen on your device. Cookie values are discarded when cookies are read and are never stored, displayed, or sent.
+The popup separates network blocks, tracker detections, and hidden elements. You can also delete the site's cookies. You can pause filtering for a site or tab and still receive phishing warnings. Use troubleshooting to choose a level for the domain. You can copy a clean link or preview a local diagnostic report before sharing it. Settings shows the dates of the installed lists. The popup, settings, and warnings are available in Spanish, English, and Brazilian Portuguese. Choose an interface language in Settings or follow your browser language. CapiGuard works without an account or AI services. Filtering and cookie management happen on your device. Cookie values are discarded when cookies are read and are never stored, displayed, or sent. The popup groups observed trackers by category. Hide a visible element until you reload or restore it from Activity.
 
 ### Descripción larga en portugués de Brasil
 
@@ -55,7 +55,7 @@ O CapiGuard bloqueia anúncios e rastreadores no Chrome e no Microsoft Edge e av
 - **Média** amplia o bloqueio de análise, diagnósticos e gravações de sessão. Remove parâmetros de rastreamento de alguns links.
 - **Rigorosa** também bloqueia recursos de terceiros. Você pode liberar o domínio de um recurso necessário na aba atual.
 
-O painel separa os bloqueios de rede, os rastreadores detectados e os elementos ocultos. Você também pode excluir os cookies do site. É possível pausar a filtragem por site ou aba e continuar recebendo alertas de phishing. As configurações exibem as datas das listas instaladas. O painel, as configurações e os alertas estão disponíveis em espanhol, inglês e português do Brasil. Você pode escolher o idioma nas Configurações ou usar o idioma do navegador. O CapiGuard funciona sem conta e sem serviços de IA. A filtragem e o gerenciamento de cookies acontecem no dispositivo. Os valores dos cookies são descartados na consulta e não são armazenados, exibidos nem enviados.
+O painel separa os bloqueios de rede, os rastreadores detectados e os elementos ocultos. Você também pode excluir os cookies do site. É possível pausar a filtragem por site ou aba e continuar recebendo alertas de phishing. Na solução de problemas, escolha o nível do domínio. Você pode copiar um link limpo ou revisar um diagnóstico local antes de compartilhar. As configurações exibem as datas das listas instaladas. O painel, as configurações e os alertas estão disponíveis em espanhol, inglês e português do Brasil. Você pode escolher o idioma nas Configurações ou usar o idioma do navegador. O CapiGuard funciona sem conta e sem serviços de IA. A filtragem e o gerenciamento de cookies acontecem no dispositivo. Os valores dos cookies são descartados na consulta e não são armazenados, exibidos nem enviados. O painel agrupa os rastreadores observados por categoria. Oculte um elemento até recarregar ou restaure-o em Atividade.
 
 ### Procesamiento de datos
 
@@ -65,9 +65,9 @@ CapiGuard funciona sin cuenta y sin servicios de IA. Todo el filtrado y la gesti
 
 Proteger la privacidad al navegar mediante el bloqueo local de anuncios y rastreadores, la gestión de cookies del sitio activo y avisos de destinos reportados por phishing.
 
-### Novedades de la versión 1.4.3
+### Novedades de la versión 1.4.4
 
-La 1.4.3 reúne las listas verificadas el 3 de diciembre de 2026 de EasyList, EasyPrivacy, PhishDestroy y AdGuard Español/Portugués. Las fichas usan el icono de la capibara guerrera, la imagen promocional de CapiGuard y capturas del paquete nuevo.
+La 1.4.4 añade niveles por sitio, limpieza de enlaces y un diagnóstico local que puedes revisar y copiar. Media y Severa incorporan una selección de AdGuard Tracking Protection.
 
 Revisa cada idioma en la vista previa y sustituye los iconos, capturas e imágenes promocionales anteriores. El nombre de la ficha y las imágenes deben mostrar CapiGuard.
 
@@ -75,7 +75,7 @@ Revisa cada idioma en la vista previa y sustituye los iconos, capturas e imágen
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.4.3. |
+| **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.4.4. |
 | **Store listing** | Selecciona español, inglés y portugués de Brasil en el selector de idiomas. Pega la descripción larga correspondiente, revisa la categoría **Privacy & Security** y comprueba los enlaces. Usa la captura de Ajustes en el idioma correspondiente. El icono requerido está en `icons/icon128.png`. La imagen promocional está en `tile-440x280.png`. |
 | **Privacy** | Usa la finalidad única y las justificaciones de abajo. Revisa las declaraciones de datos frente a la política y al acceso local a cookies, actividad y contenido. Indica **No** a código remoto. Comprueba el enlace público de privacidad. |
 | **Test instructions** | Pega el texto breve de Chrome de esta guía. Las pruebas se pueden hacer en páginas públicas. |
@@ -87,7 +87,7 @@ Revisa cada idioma en la vista previa y sustituye los iconos, capturas e imágen
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.4.3. |
+| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.4.4. |
 | **Availability y Properties** | Revisa visibilidad pública, mercados, categoría y enlaces. Conserva la distribución elegida en la ficha. |
 | **Privacy** | Actualiza la finalidad y las justificaciones según el manifiesto nuevo. Indica **No** a código remoto. Revisa las casillas de datos y las certificaciones frente al apartado siguiente. Comprueba el enlace público de privacidad. |
 | **Store listings → Edit details** | Completa español, inglés y portugués de Brasil. Pega la descripción larga en cada idioma. La descripción corta sale del manifiesto. Usa el icono de **128 × 128** como mínimo y la captura de Ajustes en el idioma correspondiente. `tile-440x280.png` es opcional. |
@@ -120,7 +120,7 @@ No account is required. In Settings, choose English under Interface language. Op
 
 ## Pasos de certificación para Edge
 
-CapiGuard 1.4.3 se puede probar con sitios públicos y con cookies de un perfil de pruebas, sin credenciales.
+CapiGuard 1.4.4 se puede probar con sitios públicos y con cookies de un perfil de pruebas, sin credenciales.
 
 1. Entra en cualquier página HTTP o HTTPS y abre CapiGuard desde la barra de extensiones. Comprueba el dominio, el estado, la reputación y las métricas de la página.
 2. Abre **Ajustes → Protección**. Comprueba que **Filtro adicional para sitios en español y portugués** empieza desactivado en un perfil nuevo. Actívalo, verifica la fecha de AdGuard en **Listas instaladas** y vuelve a desactivarlo para comprobar el control. Recarga la página para volver a medir las peticiones de red.

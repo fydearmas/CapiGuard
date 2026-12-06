@@ -2,6 +2,15 @@
 
 [Español](CHANGELOG.md) · **English** · [Português (Brasil)](CHANGELOG.pt-BR.md)
 
+## 1.4.4 · December 6, 2026
+
+- Adds a temporary element picker with cancel and restore controls, and groups observed trackers by category.
+- Set a protection level for a domain and its subdomains and restore it from Settings.
+- Copy clean links and keep functional parameters when compatible navigations are cleaned automatically.
+- Preview and copy a local diagnostic report. The site domain is optional.
+- Medium and Strict cover seven reviewed AdGuard Tracking Protection `2.1.17.16` endpoints for third-party XHR and ping requests.
+- Updates the base lists to EasyList and EasyPrivacy `90dc3cfa4a9f`, PhishDestroy `29434617d7bd`, and AdGuard Spanish/Portuguese `2.0.36.61`. [Bundled revisions](DOCUMENTATION.en.md#rules-and-updates)
+
 ## 1.4.3 · December 3, 2026
 
 - Updated EasyList and EasyPrivacy to `05ad03387cb2`, PhishDestroy to `1b294e7dd3ea`, and the AdGuard Spanish/Portuguese filter to `2.0.36.60`. [Bundled revisions](DOCUMENTATION.en.md#rules-and-updates)

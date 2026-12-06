@@ -75,3 +75,19 @@ The following results use the November 22, 2026 lists on Linux, with temporary p
 | Strict | 132/135 | 132/135 | 131/131 |
 
 In Strict, the remaining cases are two scripts hosted by the test page and one cosmetic check.
+
+## 1.4.4 comparison
+
+Use a fresh profile for each extension with identical browser settings. Compare CapiGuard 1.4.3 and 1.4.4, uBlock Origin Lite, and AdGuard MV3 with their defaults first. Repeat with CapiGuard Medium and Strict and record the level for each result.
+
+Use [AdBlock Tester](https://adblock-tester.com/) for ads and analytics, [ABP Test Pages](https://abptestpages.org/) for controlled network and element hiding cases, and [EFF Cover Your Tracks](https://coveryourtracks.eff.org/) for tracking and fingerprinting. Check playback and navigation on YouTube, Marca, CNN Brasil, and The Guardian.
+
+Run `bash scripts/verify-extension.sh` to verify that Moderate allows the new telemetry endpoint while Medium blocks it, a site override preserves base blocking, and sign-in, payment, and signed URLs remain intact. The diagnostic report omits the domain until you select it.
+
+Record the extension version, browser, enabled filters, blocked request, visible element, and whether the site function still works. Third-party results vary by region, consent, and site changes.
+
+In the December 5, 2026 local comparison (Chrome and Edge 158), CapiGuard 1.4.3 in Medium allowed the new telemetry endpoint and kept `utm_source` in the mixed URL. Version 1.4.4 in Medium blocked the request and preserved `variant=7`. CapiGuard 1.4.4 in Moderate and uBlock Origin Lite 2026.1204.2038 at its defaults blocked the ad fixture and allowed the legitimate CDN resource. These controlled cases measure specific differences and provide a baseline for the public-site matrix.
+
+The [EasyList Cookie List](https://easylist.to/) evaluation yielded 17,620 site-scoped cosmetic entries with the current compiler. Inclusion is deferred because hiding a banner can leave the consent manager without a recorded choice.
+
+The browser test checks Escape cancellation, selection without following the underlying link, and restoration without a reload.

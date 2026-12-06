@@ -77,3 +77,19 @@ Medición del ZIP 1.4.0 con las listas del 22 de noviembre de 2026, filtro regio
 | Severa | 132/135 | 132/135 | 131/131 |
 
 En Severa, los tres casos restantes corresponden a dos scripts alojados en el mismo sitio de la prueba y un caso de filtrado visual.
+
+## Comparación 1.4.4
+
+Usa un perfil nuevo por extensión, con las mismas opciones del navegador. Compara CapiGuard 1.4.3 y 1.4.4, uBlock Origin Lite y AdGuard MV3, primero con los valores predeterminados. Repite CapiGuard en Media y Severa y registra el nivel en cada resultado.
+
+Usa [AdBlock Tester](https://adblock-tester.com/) para publicidad y analítica, [ABP Test Pages](https://abptestpages.org/) para casos de red y ocultación controlados, y [EFF Cover Your Tracks](https://coveryourtracks.eff.org/) para rastreo y huella. Confirma reproducción y navegación en YouTube, Marca, CNN Brasil y The Guardian.
+
+En el ZIP, ejecuta `bash scripts/verify-extension.sh` para comprobar que el nuevo destino de telemetría pasa en Moderada y se bloquea en Media, que el nivel del sitio conserva el bloqueo base y que las URLs de autenticación, pago y firmas quedan intactas. El resultado del diagnóstico excluye el dominio hasta que lo marques.
+
+Registra versión, navegador, filtros activos, solicitud bloqueada, elemento visible y si la función del sitio sigue operativa. Los resultados de terceros dependen de la región, el consentimiento y los cambios del sitio.
+
+En la comparación local del 5 de diciembre de 2026 (Chrome y Edge 158), CapiGuard 1.4.3 en Media permitió el destino nuevo de telemetría y conservó `utm_source` en el enlace mixto. La 1.4.4 en Media bloqueó la solicitud y dejó `variant=7`. CapiGuard 1.4.4 en Moderada y uBlock Origin Lite 2026.1204.2038 con valores predeterminados bloquearon el anuncio de control y permitieron el recurso legítimo del CDN. Estos casos controlados miden diferencias concretas y sirven como referencia para la matriz de sitios públicos.
+
+La evaluación de [EasyList Cookie List](https://easylist.to/) produjo 17.620 entradas visuales acotadas por dominio con el compilador actual. Se aplaza su integración porque el filtrado visual puede ocultar un aviso sin registrar una elección en el gestor de consentimiento.
+
+La prueba de navegador comprueba la cancelación con Esc, la selección sin activar el enlace subyacente y la restauración sin recargar.

@@ -1,15 +1,17 @@
 import {
   changeResourceException, changeSitePause, changeVisitPause, clearSitePauses, endVisitPause, isPrivacyLevel,
   pagePolicy, protectionReady, readProtection, REGIONAL_FILTER, resumePausedSite, setGlobalProtection,
-  setPrivacyLevel, setRegionalProtection
+  setPrivacyLevel, setRegionalProtection, setSiteLevel
 } from "./protection.js";
+import { tierRuleMatch } from "./level-rules.js";
+import { cleanLink } from "../utils/clean-url.js";
 import { LocalizedError } from "../utils/i18n.js";
 import { getReputation } from "./reputation.js";
 import { expireCookies, getSiteCookies, summarizeCookies } from "./site-cookies.js";
 
 const POPUP = chrome.runtime.getURL("popup/popup.html");
 const OPTIONS = chrome.runtime.getURL("options/options.html");
-const NETWORK_FILTERS = ["tracker_rules", "easylist", "easyprivacy", REGIONAL_FILTER, "privacy_medium", "privacy_severe"];
+const NETWORK_FILTERS = ["tracker_rules", "easylist", "easyprivacy", REGIONAL_FILTER, "privacy_medium", "privacy_severe", "adguard_tracking"];
 const documentWrites = new Map();
 let policyChange = Promise.resolve();
 let regionalCosmetics;
@@ -112,7 +114,8 @@ async function reportContent(sender, message) {
       unique.set(name, { name, category, domains: [...new Set([...previous, ...domains])].slice(0, 8) });
     }
     const hidden = Number.isSafeInteger(message.hidden) ? Math.max(0, Math.min(message.hidden, 10000)) : current.hidden;
-    await chrome.storage.session.set({ [key]: { ...current, detections: [...unique.values()], hidden } });
+    const manualHidden = Number.isSafeInteger(message.manualHidden) ? Math.max(0, Math.min(message.manualHidden, 25)) : 0;
+    await chrome.storage.session.set({ [key]: { ...current, detections: [...unique.values()], hidden, manualHidden } });
     return { ok: true };
   });
 }
@@ -124,7 +127,9 @@ async function countBlocks(site) {
     const { rulesMatchedInfo } = await chrome.declarativeNetRequest.getMatchedRules({ tabId: site.tabId });
     sources = Object.fromEntries(NETWORK_FILTERS.map((id) => [id, 0]));
     for (const { rule } of rulesMatchedInfo) {
-      if (Object.hasOwn(sources, rule.rulesetId) && rule.ruleId < 1000000) sources[rule.rulesetId]++;
+      const source = rule.rulesetId === "_dynamic" ? tierRuleMatch(rule.ruleId)
+        : rule.ruleId < 1000000 ? rule.rulesetId : null;
+      if (source && Object.hasOwn(sources, source)) sources[source]++;
     }
   } catch {
     const last = (await readDocument(site))?.blockSources ?? null;
@@ -154,13 +159,15 @@ async function siteSummary(site, protection) {
   const current = await getDocument(site.tabId);
   if (current?.documentId !== site.documentId) throw new LocalizedError("errorPageChanged");
   return {
-    tabId: site.tabId, documentId: site.documentId, host: site.url.hostname,
+    tabId: site.tabId, documentId: site.documentId, host: site.url.hostname.replace(/\.$/, ""),
     pause: policy.pause, visitPaused: policy.visitPaused, filtering: policy.enabled, blockSources, blockCountStale,
+    level: policy.level, levelOverride: policy.override, cleanLinkAvailable: cleanLink(site.url) !== null,
     blocked: blockSources ? Object.values(blockSources).reduce((total, count) => total + count, 0) : null,
     resourceExceptions: protection.exceptions.filter(({ tabId, host }) =>
       tabId === site.tabId && host === site.url.hostname.replace(/\.$/, "")).map(({ domain }) => domain),
     detections: record?.detections ?? [],
     hidden: policy.enabled ? (record?.hidden ?? 0) : 0,
+    manualHidden: policy.enabled ? (record?.manualHidden ?? 0) : 0,
     reputation,
     cookies: cookies ? summarizeCookies(cookies, protection.classifyCookies) : null
   };
@@ -293,6 +300,10 @@ async function handle(message, sender) {
       if (sender.url !== OPTIONS || typeof message.domain !== "string") return { ok: false };
       await changePolicy(() => resumePausedSite(message.domain));
       return { ok: true, protection: await readProtection() };
+    case "settings:resetSiteLevel":
+      if (sender.url !== OPTIONS || typeof message.domain !== "string") return { ok: false };
+      await changePolicy(() => setSiteLevel(message.domain, null));
+      return { ok: true, protection: await readProtection() };
     case "settings:resetPauses":
       if (sender.url !== OPTIONS) return { ok: false };
       await changePolicy(clearSitePauses);
@@ -305,14 +316,42 @@ async function handle(message, sender) {
       const [site, protection] = await Promise.all([currentSite(), readProtection()]);
       return { ok: true, protection, site: site ? await siteSummary(site, protection) : null };
     }
+    case "popup:cleanLink": {
+      const site = await currentSite(assertDocument(message.expected));
+      return { ok: true, url: cleanLink(site.url) };
+    }
+    case "popup:pickerStart":
+    case "popup:pickerRestore": {
+      const site = await currentSite(assertDocument(message.expected));
+      const policy = pagePolicy(await readProtection(), site.url.hostname, site.tabId);
+      if (!policy.enabled) throw new LocalizedError("pickerUnavailable");
+      const start = message.action === "popup:pickerStart";
+      const labels = message.labels;
+      if (start && ![labels?.help, labels?.cancel].every(label =>
+        typeof label === "string" && label.length > 0 && label.length <= 200)) return { ok: false };
+      const result = await chrome.tabs.sendMessage(site.tabId, {
+        action: start ? "content:pickerStart" : "content:pickerRestore", labels
+      }, { documentId: site.documentId }).catch(() => null);
+      if (!result) throw new LocalizedError("pickerUnavailable");
+      return result;
+    }
+    case "popup:siteLevel": {
+      const expected = assertDocument(message.expected);
+      if (message.level !== null && !isPrivacyLevel(message.level)) return { ok: false };
+      await changePolicy(async () => {
+        const site = await currentSite(expected);
+        await setSiteLevel(site.url.hostname, message.level);
+      });
+      return { ok: true };
+    }
     case "popup:resourceException": {
       const expected = assertDocument(message.expected);
       if (typeof message.domain !== "string" || typeof message.allow !== "boolean") return { ok: false };
       return queuePolicyChange(async () => {
         const site = await currentSite(expected);
         const protection = await readProtection();
-        if (message.allow && (protection.privacyLevel !== "severe" ||
-          !pagePolicy(protection, site.url.hostname, site.tabId).enabled)) {
+        const policy = pagePolicy(protection, site.url.hostname, site.tabId);
+        if (message.allow && (policy.level !== "severe" || !policy.enabled)) {
           throw new LocalizedError("resourceRequiresSevere");
         }
         await changeResourceException(site.tabId, site.url.hostname, message.domain, message.allow);

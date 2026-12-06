@@ -448,5 +448,121 @@
   },
   "easyListName": {
     "message": "EasyList e EasyPrivacy"
+  },
+  "siteLevelLabel": {
+    "message": "Nível de proteção neste site"
+  },
+  "useDefaultLevel": {
+    "message": "Usar nível herdado"
+  },
+  "siteLevelHelp": {
+    "message": "Reduzir o nível mantém o bloqueio básico neste domínio e nos subdomínios. Recarregue para testar a alteração."
+  },
+  "siteLevelInherited": {
+    "message": "Este site herda o nível de $DOMAIN$. Você pode escolher outro para este domínio.",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorSiteLevelDomain": {
+    "message": "Este domínio não aceita um nível personalizado."
+  },
+  "errorSiteLevelLimit": {
+    "message": "Você pode salvar níveis para até 100 domínios."
+  },
+  "siteLevels": {
+    "message": "Níveis por site"
+  },
+  "siteLevelsEmpty": {
+    "message": "Você ainda não personalizou nenhum site."
+  },
+  "resetSiteLevel": {
+    "message": "Restaurar nível"
+  },
+  "resetDomainLevel": {
+    "message": "Restaurar o nível de $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteLevelReset": {
+    "message": "Nível herdado restaurado."
+  },
+  "copyCleanLink": {
+    "message": "Copiar link limpo"
+  },
+  "cleanLinkCopied": {
+    "message": "Link limpo copiado."
+  },
+  "noCleanLink": {
+    "message": "Esta página já não tem um link que possa ser limpo."
+  },
+  "reportHelp": {
+    "message": "Revise o diagnóstico e copie o texto se quiser compartilhá-lo. Abra o GitHub para enviá-lo."
+  },
+  "reportIncludeDomain": {
+    "message": "Incluir o domínio do site"
+  },
+  "reportPreview": {
+    "message": "Diagnóstico"
+  },
+  "copyReport": {
+    "message": "Copiar diagnóstico"
+  },
+  "openIssues": {
+    "message": "Abrir GitHub"
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "reportDomain": {
+    "message": "Domínio · $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportCopied": {
+    "message": "Diagnóstico copiado."
+  },
+  "reportCopyFallback": {
+    "message": "O texto está selecionado para você copiá-lo."
+  },
+  "cleanLinkPreview": {
+    "message": "Link limpo"
+  },
+  "pickerStart": {
+    "message": "Ocultar um elemento"
+  },
+  "pickerHelp": {
+    "message": "Escolha um elemento para ocultar até recarregar a página. Use Tab e Enter ou pressione Esc para cancelar."
+  },
+  "pickerRestore": {
+    "message": "Restaurar elementos ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pickerRestored": {
+    "message": "Elementos restaurados."
+  },
+  "pickerUnavailable": {
+    "message": "O seletor não está disponível nesta página."
+  },
+  "pickerLimit": {
+    "message": "Você ocultou 25 elementos. É possível restaurá-los pelo painel."
+  },
+  "trackerMarketing": {
+    "message": "Marketing"
+  },
+  "trackerOther": {
+    "message": "Outros"
   }
 }

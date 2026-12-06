@@ -42,3 +42,13 @@ dialog form { display: grid; gap: .75rem; }
 .resource-input { display: flex; gap: .4rem; margin-block: .35rem; }
 .resource-input input { min-width: 0; flex: 1; }
 #allowedResources:empty { display: none; }
+.site-level { display: grid; gap: .3rem; margin-block: .4rem; }
+.site-level select { width: 100%; }
+#reportPreview { width: 100%; resize: vertical; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border); border-radius: 6px; padding: .5rem; }
+#reportIncludeDomain { accent-color: var(--accent); }
+#reportStatus:empty { display: none; }
+#cleanLinkFallback { width: 100%; }
+#trackerList { display: grid; gap: .5rem; max-height: 220px; overflow: auto; }
+#trackerList:empty { display: none; }
+.tracker-groups h3 { margin: .15rem 0 .2rem; color: var(--accent); font-size: .78rem; }
+.tracker-groups .data-list { max-height: none; overflow: visible; }

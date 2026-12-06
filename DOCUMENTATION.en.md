@@ -16,13 +16,14 @@
 
 ## Rules and updates
 
-Revisions bundled with CapiGuard 1.4.3. The linked metadata records the full revision, the source, and its SHA-256.
+Revisions bundled with CapiGuard 1.4.4. The linked metadata records the full revision, the source, and its SHA-256.
 
 | Source | Revision | Source date (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`05ad03387cb2`](rules/easylist.lock.json) | 2026-12-03 |
-| PhishDestroy | [`1b294e7dd3ea`](reputation/source.json) | 2026-12-03 |
-| AdGuard Spanish/Portuguese | [`2.0.36.60`](rules/adguard-es-pt/source.json) | 2026-12-02 |
+| EasyList + EasyPrivacy | [`90dc3cfa4a9f`](rules/easylist.lock.json) | 2026-12-06 |
+| PhishDestroy | [`29434617d7bd`](reputation/source.json) | 2026-12-06 |
+| AdGuard Tracking Protection | [`2.1.17.16`](rules/adguard-tracking/source.json) | 2026-12-06 |
+| AdGuard Spanish/Portuguese | [`2.0.36.61`](rules/adguard-es-pt/source.json) | 2026-12-04 |
 
 The [regional filter](rules/adguard-es-pt/README.en.md) is compiled from the official AdGuard text pinned by version, date, and SHA-256. The ZIP includes the source, notices, and reproducible build scripts.
 
@@ -30,7 +31,7 @@ The [regional filter](rules/adguard-es-pt/README.en.md) is compiled from the off
 
 The EasyPrivacy converter supports reviewed Shopify, Vercel, and Cloudflare telemetry paths. It generates those rules when they appear in the pinned source. The rules match specific request types and paths. A page that merely includes the text of a path in its query can still load.
 
-Medium includes dedicated analytics, diagnostic, and session capture domains maintained in [privacy-medium.json](rules/privacy-medium.json). URL cleanup applies to GET navigations whose queries consist entirely of recognized tracking parameters. Common authentication, callback, and payment paths are excluded. [Datadog RUM domains](https://docs.datadoghq.com/real_user_monitoring/guide/browser-sdk-upgrade/) · [Fullstory domains](https://help.fullstory.com/hc/en-us/articles/360020622854-Can-I-use-Content-Security-Policy-CSP-with-Fullstory) · [Yandex Metrica tags](https://www.yandex.com/support/metrica/en/code/install-counter-csp)
+Medium adds selected AdGuard Tracking Protection endpoints for third-party XHR or ping requests. The selection is pinned and reviewed separately. Automatic URL cleaning keeps common parameters such as `lang`, `page`, and `variant`. Sensitive paths, unknown query keys, and non-GET methods are excluded. **Copy clean link** can retain unknown keys in the copied URL and skips sensitive or signed URLs.
 
 The private list update workflow (`refresh-filter-lists.yml`) checks revisions daily and performs a full update every five days or on manual request. It pins the source revisions and hashes, uses the same compilers, and tests the ZIP in both browsers. A successful run with effective rule changes opens a pull request for review. The PR gives counts, and the Actions report contains individual changes in `changes.json`. If a list PR is already open, the workflow saves the report without replacing that proposal.
 

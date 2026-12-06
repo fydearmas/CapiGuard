@@ -1,0 +1,11 @@
+! Title: AdGuard Tracking Protection filter
+! Version: 2.1.17.16
+! TimeUpdated: 2026-12-06T21:07:34+00:00
+! License: https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE
+||api.rudderstack.com^
+||collector.snowplow.supercell.com^
+||data.eu.pendo.io^
+||data.pendo.io^
+||dataplane.rudderstack.com^
+||pendo-data-prod.box.com^
+||snowplow-pixel.tradingview.com^

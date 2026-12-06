@@ -1,4 +1,4 @@
-# CapiGuard 1.4.3 privacy and permissions
+# CapiGuard 1.4.4 privacy and permissions
 
 [Español](PROTECTION.md) · **English** · [Português (Brasil)](PROTECTION.pt-BR.md)
 
@@ -20,10 +20,14 @@ CapiGuard works without an account and does not ask for passwords, PINs, or API 
 
 ## Local processing
 
-Frank Yasel de Armas Mora distributes CapiGuard. The extension processes the active page URL, content signals, and filtering activity on the device to apply filters, check phishing destinations, and display metrics. Lists update when you install a new store version. CapiGuard does not send browsing data, page content, or cookies to external services. The report link opens an empty GitHub form.
+Frank Yasel de Armas Mora distributes CapiGuard. The extension processes the active page URL, content signals, and filtering activity on the device to apply filters, check phishing destinations, and display metrics. Lists update when you install a new store version. CapiGuard does not send browsing data, page content, or cookies to external services.
 
 The interface language, protection level, and paused domains are stored on the device. In Strict mode, external resource domains you allow are stored as session rules for that tab. They are removed when you change domains, close the tab, or exit the browser. Medium and Strict apply local rules to remove tracking parameters on certain navigations. The developer link in Settings opens the developer’s website when you click it.
 
 Use of information received through browser APIs adheres to the applicable Chrome Web Store Limited Use requirements. [Limited Use policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
 
 For privacy questions, contact the developer through his [website](https://frankdearmas.dev/).
+
+The report button previews the version, protection level and status, and filter dates locally. The domain is included only when you check the box. The report contains no cookies, browsing history, or full URLs. GitHub opens a blank form. **Copy clean link** writes the cleaned link to your clipboard only when you ask it to.
+
+The element picker works in the main document. The selection stays in that tab until you reload, pause filtering, or restore the elements. The extension does not transmit your selection.

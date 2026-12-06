@@ -44,6 +44,7 @@
   const MAX_FILTERED_ELEMENTS = 5000;
   const SCAN_DELAY_MS = 120;
 
+  const picker = globalThis.capiguardElementPicker;
   const youtube = globalThis.capiguardYouTube;
   const pendingRoots = new Set();
   const filteredElements = new Set();
@@ -130,6 +131,7 @@
     regionalSelectors = nextSelectors;
     enabled = nextEnabled;
     if (enabled) start();
+    else picker.restore();
   }
 
   function queueRoot(root) {
@@ -226,14 +228,22 @@
       if (cosmeticSelector) eachMatch(root, cosmeticSelector, inspectCosmetic);
     }
     youtube?.skipAdIfAvailable();
+    reportActivity();
+  }
+
+  function reportActivity() {
+    if (!enabled) return;
     const hidden = filteredElements.size;
-    if (lastReport?.hidden === hidden && lastReport.detectionRevision === detectionRevision) return;
+    const manualHidden = picker.count();
+    if (lastReport?.hidden === hidden && lastReport.manualHidden === manualHidden &&
+        lastReport.detectionRevision === detectionRevision) return;
     const report = {
       action: "content:report",
       detections: [...detections.values()],
       hidden,
+      manualHidden,
     };
-    lastReport = { hidden, detectionRevision };
+    lastReport = { hidden, manualHidden, detectionRevision };
     chrome.runtime.sendMessage(report).catch(() => {});
   }
 
@@ -250,9 +260,20 @@
     }).catch(() => {});
   }
 
-  chrome.runtime.onMessage.addListener((message, sender) => {
-    if (sender.id !== chrome.runtime.id || message?.action !== "content:policy" ||
-        typeof message.enabled !== "boolean") return;
+  chrome.runtime.onMessage.addListener((message, sender, reply) => {
+    if (sender.id !== chrome.runtime.id) return;
+    if (message?.action === "content:pickerStart") {
+      const errorKey = enabled ? picker.start(message.labels, reportActivity) : "pickerUnavailable";
+      reply(errorKey ? { errorKey } : { ok: true });
+      return;
+    }
+    if (message?.action === "content:pickerRestore") {
+      picker.restore();
+      reportActivity();
+      reply({ ok: true });
+      return;
+    }
+    if (message?.action !== "content:policy" || typeof message.enabled !== "boolean") return;
     policyRevision += 1;
     setPolicy(message.enabled, message.regionalSelectors);
   });

@@ -6,13 +6,13 @@
 
 Extensão para **Chrome e Microsoft Edge** em computadores com Chromium 145 ou posterior. O CapiGuard bloqueia anúncios e rastreadores, mostra a atividade da página atual e alerta sobre destinos que constam na lista local de phishing.
 
-O CapiGuard 1.4.3 chega como atualização pelas fichas existentes. Suas preferências e seus sites em pausa são mantidos.
+O CapiGuard 1.4.4 mantém suas preferências e adiciona níveis por site, limpeza de links e um diagnóstico que você pode revisar antes de compartilhar. Em Atividade, oculte um elemento até recarregar a página. Pressione Esc para cancelar ou restaure os elementos pelo painel.
 
-A versão 1.4.3 inclui as revisões verificadas em 3 de dezembro de 2026 de EasyList, EasyPrivacy, PhishDestroy e do filtro regional do AdGuard. Consulte as [fontes das listas](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
+A versão 1.4.4 inclui listas verificadas em 6 de dezembro de 2026. EasyList, EasyPrivacy, PhishDestroy e a seleção do AdGuard Tracking Protection usam revisões de 6 de dezembro. A revisão mais recente do filtro regional do AdGuard é de 4 de dezembro. Consulte as [fontes dos filtros](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
 
 ## Instalação
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/ghost-cookie/ndpnnfnhkddkjjjoekljpjiomlppbcmh) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ghost-cookie/jhlglppkjbmbibmigilmkgkbnhpijinp)
+[Chrome Web Store](https://chromewebstore.google.com/detail/capiguard/ndpnnfnhkddkjjjoekljpjiomlppbcmh) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/capiguard/jhlglppkjbmbibmigilmkgkbnhpijinp)
 
 Para testar uma compilação descompactada:
 
@@ -30,7 +30,7 @@ Escolha um nível em **Configurações → Proteção**. O painel mostra o níve
 | Nível | O que se aplica |
 | --- | --- |
 | **Moderada** (padrão) | Bloqueia anúncios e rastreadores conhecidos e exibe alertas de phishing. As atualizações mantêm as preferências e pausas existentes. |
-| **Média** | Inclui regras de análise, diagnóstico e gravação de sessões. Limpa navegações GET cuja consulta contém apenas parâmetros de rastreamento reconhecidos. Preserva links com outros parâmetros e caminhos comuns de autenticação ou pagamento. |
+| **Média** | Adiciona regras para análise, diagnósticos e gravação de sessões. Remove rastreadores de navegações GET compatíveis e preserva rotas de login, pagamentos e consultas com chaves desconhecidas. |
 | **Rigorosa** | Também bloqueia recursos de terceiros, inclusive fontes e vídeos incorporados de que o site pode precisar. No painel, você pode liberar o domínio exato do recurso na aba atual e revogar a permissão a qualquer momento. A exceção termina ao mudar de domínio ou fechar a aba. As regras de anúncios, rastreadores e phishing mantêm sua prioridade. |
 
 Em **Configurações → Idioma da interface**, escolha espanhol, inglês, português do Brasil ou **Idioma do navegador**. A escolha fica salva no dispositivo e vale para as configurações, o painel e os alertas de phishing. No modo automático, o espanhol é o idioma de reserva.

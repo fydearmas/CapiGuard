@@ -1,4 +1,4 @@
-# Privacidad y permisos de CapiGuard 1.4.3
+# Privacidad y permisos de CapiGuard 1.4.4
 
 **Español** · [English](PROTECTION.en.md) · [Português (Brasil)](PROTECTION.pt-BR.md)
 
@@ -20,10 +20,14 @@ CapiGuard funciona sin cuenta y no solicita contraseñas, PIN ni claves de API. 
 
 ## Procesamiento local
 
-Frank Yasel de Armas Mora distribuye CapiGuard. La extensión procesa la URL de la página activa, señales del contenido y actividad de filtrado en el dispositivo para aplicar los filtros, comprobar destinos de phishing y mostrar métricas. Las listas se actualizan al instalar una nueva versión desde la tienda. CapiGuard no envía datos de navegación, contenido ni cookies a servicios externos. El enlace para reportar problemas abre un formulario de GitHub en blanco.
+Frank Yasel de Armas Mora distribuye CapiGuard. La extensión procesa la URL de la página activa, señales del contenido y actividad de filtrado en el dispositivo para aplicar los filtros, comprobar destinos de phishing y mostrar métricas. Las listas se actualizan al instalar una nueva versión desde la tienda. CapiGuard no envía datos de navegación, contenido ni cookies a servicios externos.
 
-El idioma, el nivel de protección y las pausas por dominio se guardan en el dispositivo. En Severa, los dominios de recursos externos que permitas se guardan como reglas de sesión de la pestaña. Se retiran al cambiar de dominio, cerrar la pestaña o salir del navegador. Los niveles Media y Severa aplican reglas locales que eliminan parámetros de seguimiento en ciertas navegaciones. El enlace de autoría en Ajustes abre el sitio web del desarrollador cuando lo pulsas.
+El idioma, los niveles de protección y las pausas por dominio se guardan en el dispositivo. En Severa, los dominios de recursos externos que permitas se guardan como reglas de sesión de la pestaña. Se retiran al cambiar de dominio, cerrar la pestaña o salir del navegador. Los niveles Media y Severa aplican reglas locales que eliminan parámetros de seguimiento en ciertas navegaciones. El enlace de autoría en Ajustes abre el sitio web del desarrollador cuando lo pulsas.
 
 El uso de información obtenido mediante las APIs del navegador sigue los requisitos de Uso Limitado aplicables de Chrome Web Store. [Política de Uso Limitado](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
 
 Para consultas sobre privacidad, contacta con el desarrollador a través de su [sitio web](https://frankdearmas.dev/).
+
+El botón de diagnóstico genera una vista previa local con la versión, el nivel, el estado de protección y las fechas de las listas. El dominio se añade solo al marcar la casilla. El informe no contiene cookies, historial ni URLs completas. Abrir GitHub muestra un formulario vacío. **Copiar enlace limpio** escribe el enlace en el portapapeles solo cuando lo solicitas.
+
+El selector de elementos funciona en la página principal y guarda la ocultación en esa pestaña hasta que recargas, pausas el filtrado o restauras los elementos. La extensión no transmite tu selección.

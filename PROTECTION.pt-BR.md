@@ -1,4 +1,4 @@
-# Privacidade e permissões do CapiGuard 1.4.3
+# Privacidade e permissões do CapiGuard 1.4.4
 
 [Español](PROTECTION.md) · [English](PROTECTION.en.md) · **Português (Brasil)**
 
@@ -20,10 +20,14 @@ O CapiGuard funciona sem conta e não solicita senhas, PINs nem chaves de API. A
 
 ## Processamento local
 
-Frank Yasel de Armas Mora distribui o CapiGuard. A extensão processa o endereço da página ativa, sinais do conteúdo e a atividade de filtragem no dispositivo para aplicar os filtros, verificar destinos de phishing e exibir métricas. As listas são atualizadas com uma nova versão pela loja. O CapiGuard não envia dados de navegação, conteúdo de sites nem cookies a serviços externos. O link para relatar problemas abre um formulário vazio no GitHub.
+Frank Yasel de Armas Mora distribui o CapiGuard. A extensão processa o endereço da página ativa, sinais do conteúdo e a atividade de filtragem no dispositivo para aplicar os filtros, verificar destinos de phishing e exibir métricas. As listas são atualizadas com uma nova versão pela loja. O CapiGuard não envia dados de navegação, conteúdo de sites nem cookies a serviços externos.
 
-O idioma da interface, o nível de proteção e os domínios em pausa ficam armazenados no dispositivo. No modo Rigoroso, os domínios de recursos externos que você libera são armazenados como regras de sessão da aba. Eles são removidos ao mudar de domínio, fechar a aba ou sair do navegador. Os níveis Média e Rigorosa aplicam regras locais para remover parâmetros de rastreamento em certas navegações. O link nas Configurações abre o site do desenvolvedor quando clicado.
+O idioma da interface, os níveis de proteção e os domínios em pausa ficam armazenados no dispositivo. No modo Rigoroso, os domínios de recursos externos que você libera são armazenados como regras de sessão da aba. Eles são removidos ao mudar de domínio, fechar a aba ou sair do navegador. Os níveis Média e Rigorosa aplicam regras locais para remover parâmetros de rastreamento em certas navegações. O link nas Configurações abre o site do desenvolvedor quando clicado.
 
 O uso de informações obtidas pelas APIs do navegador segue os requisitos de Uso Limitado aplicáveis da Chrome Web Store. [Política de Uso Limitado](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
 
 Para dúvidas sobre privacidade, entre em contato com o desenvolvedor pelo [site](https://frankdearmas.dev/).
+
+O botão de diagnóstico exibe localmente a versão, o nível, o estado da proteção e as datas dos filtros. O domínio só é incluído ao marcar a caixa. O relatório não contém cookies, histórico nem URLs completas. O GitHub abre um formulário vazio. **Copiar link limpo** grava o link na área de transferência somente quando você solicita.
+
+O seletor funciona no documento principal. A seleção fica na aba até recarregar, pausar a filtragem ou restaurar os elementos. A extensão não transmite sua seleção.

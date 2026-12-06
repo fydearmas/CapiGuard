@@ -26,13 +26,26 @@
         <button id="siteResumeReload" data-i18n="resumeReload" class="button quiet" hidden>Reanudar y recargar</button>
         <button id="visitResume" data-i18n="resumeReload" class="button primary" hidden>Reanudar y recargar</button>
         <button id="refresh" data-i18n="refresh" class="button quiet">Actualizar</button>
+        <button id="copyCleanLink" data-i18n="copyCleanLink" class="button quiet" hidden>Copiar enlace limpio</button>
       </div>
+      <input id="cleanLinkFallback" type="text" readonly hidden
+        aria-label="Enlace limpio" data-i18n-aria-label="cleanLinkPreview">
       <details id="troubleshooting" class="troubleshooting" hidden>
         <summary data-i18n="troubleshoot">Este sitio no funciona</summary>
-        <p class="muted" data-i18n="troubleshootHelp">Prueba a recargar esta pestaña con el filtrado en pausa. Puedes reanudarlo aquí. La pausa termina al salir del dominio o cerrar la pestaña.</p>
+        <div class="site-level">
+          <label for="siteLevel" data-i18n="siteLevelLabel">Nivel para este sitio</label>
+          <select id="siteLevel" aria-describedby="siteLevelHelp" disabled>
+            <option value="" data-i18n="useDefaultLevel">Usar nivel heredado</option>
+            <option value="moderate" data-i18n="level_moderate">Moderada</option>
+            <option value="medium" data-i18n="level_medium">Media</option>
+            <option value="severe" data-i18n="level_severe">Severa</option>
+          </select>
+          <p id="siteLevelHelp" class="muted"></p>
+        </div>
+        <p id="visitHelp" class="muted" data-i18n="troubleshootHelp">Prueba a recargar esta pestaña con el filtrado en pausa. Puedes reanudarlo aquí. La pausa termina al salir del dominio o cerrar la pestaña.</p>
         <div class="site-actions">
           <button id="visitPause" data-i18n="pauseReload" class="button quiet">Pausar y recargar</button>
-          <a class="button quiet" href="https://github.com/fydearmas/GhostCookie/issues/new" target="_blank" rel="noopener noreferrer" data-i18n="reportProblem">Reportar problema</a>
+          <button id="openReport" class="button quiet" data-i18n="reportProblem">Reportar problema</button>
         </div>
       </details>
       <details id="resourceExceptions" class="troubleshooting" hidden>
@@ -79,7 +92,11 @@
         <p id="blockSources" class="muted" hidden></p>
         <h2 class="activity-heading" data-i18n="detectedTrackers">Rastreadores detectados</h2>
         <p id="trackerEmpty" data-i18n="noTrackers" class="muted">Sin rastreadores detectados.</p>
-        <ul id="trackerList" class="data-list"></ul>
+        <div id="trackerList" class="tracker-groups"></div>
+        <div id="elementActions" class="site-actions" hidden>
+          <button id="startPicker" type="button" data-i18n="pickerStart" class="button quiet">Ocultar un elemento</button>
+          <button id="restorePicker" type="button" class="button quiet" hidden></button>
+        </div>
       </section>
       <section id="cookiesPanel" role="tabpanel" tabindex="0" aria-labelledby="tabCookies" hidden>
         <div class="panel-heading">
@@ -100,6 +117,20 @@
       <div class="form-actions">
         <button value="cancel" data-i18n="cancel" class="button" autofocus>Cancelar</button>
         <button value="delete" data-i18n="deleteCookies" class="button danger">Eliminar cookies</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="reportDialog" aria-labelledby="reportTitle">
+    <form method="dialog">
+      <h2 id="reportTitle" data-i18n="reportProblem">Reportar problema</h2>
+      <p class="muted" data-i18n="reportHelp">Revisa el diagnóstico y cópialo si quieres compartirlo. Puedes abrir GitHub para enviarlo tú.</p>
+      <label><input type="checkbox" id="reportIncludeDomain"> <span data-i18n="reportIncludeDomain">Incluir el dominio del sitio</span></label>
+      <textarea id="reportPreview" readonly rows="8" aria-label="Diagnóstico" data-i18n-aria-label="reportPreview"></textarea>
+      <p id="reportStatus" class="status" role="status"></p>
+      <div class="site-actions">
+        <button type="button" id="copyReport" class="button primary" data-i18n="copyReport">Copiar diagnóstico</button>
+        <a class="button quiet" href="https://github.com/fydearmas/CapiGuard/issues/new" target="_blank" rel="noopener noreferrer" data-i18n="openIssues">Abrir GitHub</a>
+        <button class="button quiet" data-i18n="close">Cerrar</button>
       </div>
     </form>
   </dialog>

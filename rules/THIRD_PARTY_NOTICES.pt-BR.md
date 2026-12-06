@@ -26,3 +26,7 @@ Para atualizar, revise o commit de origem, calcule o SHA-256 do arquivo, atualiz
 ## AdGuard Espanhol/Português
 
 Consulte a [fonte, licença e instruções de compilação do filtro regional](adguard-es-pt/README.pt-BR.md).
+
+## Seleção do AdGuard Tracking Protection
+
+O [AdGuard](https://github.com/AdguardTeam/AdguardFilters) publica as regras originais sob a GPL-3.0. A seleção da versão 2.1.17.16 e os domínios gerados usam a mesma licença. O CapiGuard aplica os sete destinos somente a XHR e ping de terceiros nos níveis Média e Rigorosa. [Seleção](adguard-tracking/source.txt) · [Metadados](adguard-tracking/source.json) · [Licença](adguard-es-pt/LICENSE.txt) · [Compilador](../scripts/compile-tracking.mjs)

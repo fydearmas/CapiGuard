@@ -6,13 +6,13 @@
 
 Desktop extension for **Chrome and Microsoft Edge** on Chromium 145 or later. CapiGuard blocks ads and trackers, shows activity on the current page, and warns you about destinations on its local phishing list.
 
-CapiGuard 1.4.3 is delivered as an update through the existing listings. It keeps your settings and paused sites.
+CapiGuard 1.4.4 keeps your preferences and adds per-site levels, link cleaning, and a diagnostic report you can review before sharing. Under Activity, hide a page element until you reload. Press Esc to cancel or restore hidden elements from the popup.
 
-Version 1.4.3 bundles revisions verified on December 3, 2026 for EasyList, EasyPrivacy, PhishDestroy, and the regional AdGuard filter. See the [list sources](DOCUMENTATION.en.md#rules-and-updates).
+Version 1.4.4 bundles lists verified on December 6, 2026. EasyList, EasyPrivacy, PhishDestroy, and the AdGuard Tracking Protection selection use December 6 revisions. The latest regional AdGuard revision is dated December 4. See the [filter sources](DOCUMENTATION.en.md#rules-and-updates).
 
 ## Install
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/ghost-cookie/ndpnnfnhkddkjjjoekljpjiomlppbcmh) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ghost-cookie/jhlglppkjbmbibmigilmkgkbnhpijinp)
+[Chrome Web Store](https://chromewebstore.google.com/detail/capiguard/ndpnnfnhkddkjjjoekljpjiomlppbcmh) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/capiguard/jhlglppkjbmbibmigilmkgkbnhpijinp)
 
 To test an unpacked build:
 
@@ -30,7 +30,7 @@ Choose a level in **Settings → Protection**. The popup shows your active level
 | Level | What it applies |
 | --- | --- |
 | **Moderate** (default) | Blocks ads and known trackers and shows phishing warnings. Updates keep existing preferences and pauses. |
-| **Medium** | Adds rules for analytics, diagnostics, and session replay. Cleans GET navigations whose queries contain only recognized tracking parameters. Preserves links with other parameters and common authentication or payment paths. |
+| **Medium** | Adds rules for analytics, diagnostics, and session replay. Removes trackers from supported GET navigations while preserving sign-in and payment paths and queries with unknown keys. |
 | **Strict** | Also blocks third-party resources, including fonts and embedded videos a site may require. The popup can allow an exact destination domain for the current tab. Revoke the permission at any time. The exception expires when you change domains or close the tab. Ad, tracker, and phishing rules keep their priority. |
 
 In **Settings → Interface language**, choose Spanish, English, Brazilian Portuguese, or **Browser language**. Your selection is saved on the device and applies to Settings, the popup, and phishing warnings. Automatic selection uses Spanish as the fallback.

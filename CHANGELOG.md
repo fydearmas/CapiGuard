@@ -6,6 +6,15 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
 
+## [1.4.4] - 2026-12-06
+
+- Añade un selector de elementos temporal con cancelación y restauración, y agrupa los rastreadores observados por categoría.
+- Elige un nivel de protección para un dominio y sus subdominios con opción de restaurarlo desde Ajustes.
+- Copia enlaces limpios y conserva parámetros útiles en la limpieza automática de navegaciones compatibles.
+- Revisa y copia un diagnóstico local. El dominio es opcional.
+- Media y Severa añaden siete destinos revisados de AdGuard Tracking Protection `2.1.17.16` a las solicitudes XHR y ping de terceros.
+- Actualiza las listas base a EasyList y EasyPrivacy `90dc3cfa4a9f`, PhishDestroy `29434617d7bd` y AdGuard Español/Portugués `2.0.36.61`. [Revisiones instaladas](DOCUMENTATION.md#reglas-y-actualizaciones)
+
 ## [1.4.3] - 2026-12-03
 
 - Actualizados el icono, las descripciones y las imágenes de las fichas con la identidad de CapiGuard y capturas de la versión 1.4.3 en español, inglés y portugués de Brasil.

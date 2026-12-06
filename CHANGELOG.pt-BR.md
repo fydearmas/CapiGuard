@@ -2,6 +2,15 @@
 
 [Español](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Português (Brasil)**
 
+## 1.4.4 · 6 de dezembro de 2026
+
+- Adiciona um seletor temporário com controles para cancelar e restaurar e agrupa os rastreadores observados por categoria.
+- Escolha um nível de proteção por domínio e seus subdomínios e restaure-o pelas Configurações.
+- Copie links limpos e preserve parâmetros úteis durante a limpeza automática de navegações compatíveis.
+- Revise e copie um diagnóstico local. O domínio do site é opcional.
+- Média e Rigorosa cobrem sete destinos revisados do AdGuard Tracking Protection `2.1.17.16` em solicitações XHR e ping de terceiros.
+- Atualiza as listas base para EasyList e EasyPrivacy `90dc3cfa4a9f`, PhishDestroy `29434617d7bd` e AdGuard Espanhol/Português `2.0.36.61`. [Revisões incluídas](DOCUMENTATION.pt-BR.md#regras-e-atualizações)
+
 ## 1.4.3 · 3 de dezembro de 2026
 
 - Atualizadas EasyList e EasyPrivacy para `05ad03387cb2`, PhishDestroy para `1b294e7dd3ea` e o filtro AdGuard Espanhol/Português para `2.0.36.60`. [Revisões incluídas](DOCUMENTATION.pt-BR.md#regras-e-atualizações)

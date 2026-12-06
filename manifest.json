@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "__MSG_extensionDescription__",
   "author": "Frank Yasel de Armas Mora",
   "homepage_url": "https://frankdearmas.dev/",
@@ -50,6 +50,7 @@
       "js": [
         "rules/cosmetic-selectors.js",
         "content/youtube-adblocker.js",
+        "content/element-picker.js",
         "content/content.js"
       ],
       "run_at": "document_start"
@@ -88,16 +89,6 @@
         "id": "adguard_es_pt",
         "enabled": false,
         "path": "rules/adguard-es-pt/network.json"
-      },
-      {
-        "id": "privacy_medium",
-        "enabled": false,
-        "path": "rules/privacy-medium.json"
-      },
-      {
-        "id": "privacy_severe",
-        "enabled": false,
-        "path": "rules/privacy-severe.json"
       }
     ]
   },

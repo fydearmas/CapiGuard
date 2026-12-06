@@ -13,6 +13,8 @@ const regional = byId("regionalProtection");
 const resetPauses = byId("resetPauses");
 const pausedSites = byId("pausedSites");
 const pausedSummary = byId("pausedSummary");
+const siteLevelsList = byId("siteLevels");
+let savingProtection = false;
 const listDateFormat = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: "medium", timeZone: "UTC" });
 function status(element, text, tone = "") {
   element.textContent = text;
@@ -44,6 +46,25 @@ function renderProtection(protection) {
   resetPauses.disabled = protection.pausedSites.length === 0;
   pausedSummary.textContent = message("pausedSitesCount", String(protection.pausedSites.length));
   byId("pausedEmpty").hidden = protection.pausedSites.length !== 0;
+  const levels = Object.entries(protection.siteLevels).sort(([a], [b]) => a.localeCompare(b));
+  byId("siteLevelsEmpty").hidden = levels.length !== 0;
+  siteLevelsList.replaceChildren(...levels.map(([domain, chosen], index) => {
+    const item = document.createElement("li");
+    const label = document.createElement("span");
+    label.textContent = domain + " · " + message("level_" + chosen);
+    const reset = document.createElement("button");
+    reset.type = "button";
+    reset.className = "button quiet";
+    reset.textContent = message("resetSiteLevel");
+    reset.setAttribute("aria-label", message("resetDomainLevel", domain));
+    reset.addEventListener("click", async () => {
+      await changeProtection("settings:resetSiteLevel", { domain }, message("siteLevelReset"));
+      const remaining = siteLevelsList.querySelectorAll("button");
+      (remaining[index] ?? remaining[index - 1] ?? byId("siteLevelsSummary")).focus();
+    });
+    item.append(label, reset);
+    return item;
+  }));
   pausedSites.replaceChildren(...protection.pausedSites.map((site, index) => {
     const item = document.createElement("li");
     const name = document.createElement("span");
@@ -64,12 +85,14 @@ function renderProtection(protection) {
 }
 
 async function changeProtection(action, fields, confirmation) {
+  if (savingProtection) return;
+  savingProtection = true;
   globalProtection.disabled = true;
   classification.disabled = true;
   regional.disabled = true;
   level.disabled = true;
   resetPauses.disabled = true;
-  for (const button of pausedSites.querySelectorAll("button")) button.disabled = true;
+  for (const button of document.querySelectorAll("#pausedSites button, #siteLevels button")) button.disabled = true;
   const target = byId("protectionStatus");
   try {
     const { protection } = await request(action, fields);
@@ -79,8 +102,16 @@ async function changeProtection(action, fields, confirmation) {
   } catch (error) {
     await loadProtection().catch(() => {});
     status(target, error.message, "warn");
+  } finally {
+    savingProtection = false;
   }
 }
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.siteLevels && !savingProtection) {
+    void loadProtection().catch(error => status(byId("protectionStatus"), error.message, "warn"));
+  }
+});
 
 async function showListDate(id, path, key) {
   const element = byId(id);
@@ -127,5 +158,6 @@ classification.addEventListener("change", () => void changeProtection("settings:
 resetPauses.addEventListener("click", () => void changeProtection("settings:resetPauses", {}, message("allSitesResumed")));
 void showListDate("easyListDate", "rules/easylist.lock.json", "revisionUtc");
 void showListDate("regionalListDate", "rules/adguard-es-pt/source.json", "revisionUtc");
+void showListDate("trackingListDate", "rules/adguard-tracking/source.json", "revisionUtc");
 void showListDate("phishListDate", "reputation/source.json", "snapshotDate");
 void loadProtection().catch((error) => status(byId("protectionStatus"), error.message, "warn"));

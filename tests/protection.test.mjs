@@ -3,6 +3,7 @@ import test from 'node:test';
 
 const filters = ['tracker_rules', 'easylist', 'easyprivacy', 'reputation'];
 let visitRules = [];
+let dynamicRules = [];
 let preferences = {};
 let enabledRulesets = [...filters];
 let rejectPreference = false;
@@ -24,7 +25,10 @@ globalThis.chrome = {
     updateEnabledRulesets: async ({ enableRulesetIds, disableRulesetIds }) => {
       enabledRulesets = [...enabledRulesets.filter((id) => !disableRulesetIds.includes(id)), ...enableRulesetIds];
     },
-    getDynamicRules: async () => [],
+    getDynamicRules: async ({ ruleIds } = {}) => dynamicRules.filter(({ id }) => !ruleIds || ruleIds.includes(id)),
+    updateDynamicRules: async ({ addRules = [], removeRuleIds = [] }) => {
+      dynamicRules = [...dynamicRules.filter(({ id }) => !removeRuleIds.includes(id)), ...addRules];
+    },
     getSessionRules: async ({ ruleIds } = {}) => visitRules.filter(({ id }) => !ruleIds || ruleIds.includes(id)),
     updateSessionRules: async ({ addRules = [], removeRuleIds = [] }) => {
       visitRules = [...visitRules.filter(({ id }) => !removeRuleIds.includes(id)), ...addRules];
@@ -33,13 +37,13 @@ globalThis.chrome = {
 };
 const {
   changeResourceException, changeVisitPause, endVisitPause, isPrivacyLevel, pagePolicy, readProtection,
-  setGlobalProtection, setPrivacyLevel, setRegionalProtection
+  setGlobalProtection, setPrivacyLevel, setRegionalProtection, setSiteLevel
 } = await import('../background/protection.js');
 
 test('la pausa temporal pertenece a una pestaña y termina al cambiar de dominio', async () => {
   await changeVisitPause(17, 'example.test.', true);
   const protection = await readProtection();
-  assert.deepEqual(pagePolicy(protection, 'example.test', 17), { enabled: false, pause: null, visitPaused: true });
+  assert.deepEqual(pagePolicy(protection, 'example.test', 17), { enabled: false, pause: null, visitPaused: true, level: "moderate", override: null });
   assert.equal(pagePolicy(protection, 'example.test', 18).enabled, true);
   assert.equal(pagePolicy(protection, 'other.test', 17).enabled, true);
   assert.deepEqual(visitRules[0].condition.excludedResourceTypes, ['main_frame']);
@@ -74,14 +78,16 @@ test('actualiza desde el nivel moderado, activa los niveles acumulativos y conse
   assert.equal(isPrivacyLevel('constructor'), false);
   assert.equal(isPrivacyLevel(['medium']), false);
   await setPrivacyLevel('medium');
-  assert.ok(enabledRulesets.includes('privacy_medium'));
-  assert.ok(!enabledRulesets.includes('privacy_severe'));
+  assert.ok(dynamicRules.some(rule => rule.priority === 3));
+  assert.ok(!dynamicRules.some(rule => rule.priority === 1));
   await setPrivacyLevel('severe');
-  assert.ok([...filters, 'privacy_medium', 'privacy_severe'].every((id) => enabledRulesets.includes(id)));
+  assert.ok(filters.every(id => enabledRulesets.includes(id)));
+  assert.ok(dynamicRules.some(rule => rule.priority === 1));
 
   await setGlobalProtection(false);
   assert.equal((await readProtection()).privacyLevelPreferred, 'severe');
   assert.deepEqual(enabledRulesets, []);
+  assert.deepEqual(dynamicRules, []);
   await setPrivacyLevel('medium');
   assert.deepEqual(enabledRulesets, []);
   await setGlobalProtection(true);
@@ -105,4 +111,30 @@ test('una excepción de Severa es exacta, temporal y compatible con la pausa por
   assert.equal((await readProtection()).exceptions.length, 1);
   await endVisitPause(1, 'other.test');
   assert.deepEqual((await readProtection()).exceptions, []);
+});
+
+test('el dominio más específico gana y el nivel heredado vuelve al borrar la preferencia', async () => {
+  await setPrivacyLevel('severe');
+  await setSiteLevel('example.test', 'moderate');
+  await setSiteLevel('sub.example.test', 'medium');
+  const policy = await readProtection();
+  assert.equal(pagePolicy(policy, 'nested.sub.example.test', 1).level, 'medium');
+  assert.equal(pagePolicy(policy, 'www.example.test', 1).level, 'moderate');
+  assert.equal(pagePolicy(policy, 'elsewhere.test', 1).level, 'severe');
+  assert.ok(dynamicRules.some(rule => rule.priority === 1 && rule.condition.excludedTopDomains.includes('example.test')));
+  assert.ok(dynamicRules.some(rule => rule.action.type === 'redirect' &&
+    rule.condition.requestDomains?.[0] === 'sub.example.test'));
+  rejectPreference = true;
+  try {
+    await assert.rejects(setSiteLevel('example.test', 'severe'), /fallo de escritura/);
+    assert.equal(pagePolicy(await readProtection(), 'www.example.test', 1).level, 'moderate');
+    assert.equal((await readProtection()).partial, false);
+  } finally {
+    rejectPreference = false;
+  }
+  await setSiteLevel('sub.example.test', null);
+  assert.equal(pagePolicy(await readProtection(), 'sub.example.test', 1).level, 'moderate');
+  await setSiteLevel('example.test', null);
+  assert.equal(pagePolicy(await readProtection(), 'sub.example.test', 1).level, 'severe');
+  assert.ok(dynamicRules.every(rule => !rule.condition.excludedTopDomains && !rule.condition.excludedRequestDomains));
 });

@@ -448,5 +448,121 @@
   },
   "easyListName": {
     "message": "EasyList and EasyPrivacy"
+  },
+  "siteLevelLabel": {
+    "message": "Protection level for this site"
+  },
+  "useDefaultLevel": {
+    "message": "Use inherited level"
+  },
+  "siteLevelHelp": {
+    "message": "Lowering the level keeps basic blocking on this domain and its subdomains. Reload to test the change."
+  },
+  "siteLevelInherited": {
+    "message": "This site inherits its level from $DOMAIN$. You can choose a different level for this domain.",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorSiteLevelDomain": {
+    "message": "This domain does not support a custom level."
+  },
+  "errorSiteLevelLimit": {
+    "message": "You can save levels for up to 100 domains."
+  },
+  "siteLevels": {
+    "message": "Per-site protection levels"
+  },
+  "siteLevelsEmpty": {
+    "message": "You have not customized any sites yet."
+  },
+  "resetSiteLevel": {
+    "message": "Restore level"
+  },
+  "resetDomainLevel": {
+    "message": "Restore the level for $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteLevelReset": {
+    "message": "Inherited level restored."
+  },
+  "copyCleanLink": {
+    "message": "Copy clean link"
+  },
+  "cleanLinkCopied": {
+    "message": "Clean link copied."
+  },
+  "noCleanLink": {
+    "message": "This page no longer has a link that can be cleaned."
+  },
+  "reportHelp": {
+    "message": "Review the report and copy it if you want to share it. Open GitHub to submit it yourself."
+  },
+  "reportIncludeDomain": {
+    "message": "Include the site domain"
+  },
+  "reportPreview": {
+    "message": "Diagnostic report"
+  },
+  "copyReport": {
+    "message": "Copy report"
+  },
+  "openIssues": {
+    "message": "Open GitHub"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "reportDomain": {
+    "message": "Domain · $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportCopied": {
+    "message": "Report copied."
+  },
+  "reportCopyFallback": {
+    "message": "The text is selected so you can copy it."
+  },
+  "cleanLinkPreview": {
+    "message": "Clean link"
+  },
+  "pickerStart": {
+    "message": "Hide an element"
+  },
+  "pickerHelp": {
+    "message": "Choose an element to hide until you reload the page. Use Tab and Enter, or press Esc to cancel."
+  },
+  "pickerRestore": {
+    "message": "Restore elements ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pickerRestored": {
+    "message": "Elements restored."
+  },
+  "pickerUnavailable": {
+    "message": "The picker is unavailable on this page."
+  },
+  "pickerLimit": {
+    "message": "You have hidden 25 elements. You can restore them from the popup."
+  },
+  "trackerMarketing": {
+    "message": "Marketing"
+  },
+  "trackerOther": {
+    "message": "Other"
   }
 }

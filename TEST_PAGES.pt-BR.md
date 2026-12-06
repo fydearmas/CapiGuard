@@ -75,3 +75,19 @@ Medição com as listas de 22 de novembro de 2026 no Linux, em perfis temporári
 | Rigorosa | 132/135 | 132/135 | 131/131 |
 
 No nível Rigorosa, os três casos restantes são dois scripts hospedados pelo site de teste e uma verificação visual.
+
+## Comparação 1.4.4
+
+Use um perfil novo por extensão com as mesmas opções do navegador. Compare CapiGuard 1.4.3 e 1.4.4, uBlock Origin Lite e AdGuard MV3 com os padrões primeiro. Repita com CapiGuard Média e Rigorosa e anote o nível de cada resultado.
+
+Use [AdBlock Tester](https://adblock-tester.com/) para anúncios e análise, [ABP Test Pages](https://abptestpages.org/) para casos controlados de rede e ocultação, e [EFF Cover Your Tracks](https://coveryourtracks.eff.org/) para rastreamento e impressão digital. Confira reprodução e navegação no YouTube, Marca, CNN Brasil e The Guardian.
+
+Execute `bash scripts/verify-extension.sh` para verificar que Moderada permite o novo destino de telemetria e Média o bloqueia, que o nível por site preserva o bloqueio básico e que as URLs de login, pagamento e URLs assinadas permanecem intactas. O diagnóstico omite o domínio até você selecioná-lo.
+
+Registre versão, navegador, filtros ativos, solicitação bloqueada, elemento visível e se a função do site continua operando. Resultados externos variam por região, consentimento e mudanças na página.
+
+Na comparação local de 5 de dezembro de 2026 (Chrome e Edge 158), o CapiGuard 1.4.3 em Média permitiu o novo destino de telemetria e manteve `utm_source` no link misto. O 1.4.4 em Média bloqueou a solicitação e preservou `variant=7`. O CapiGuard 1.4.4 em Moderada e o uBlock Origin Lite 2026.1204.2038 com configuração padrão bloquearam o anúncio de teste e permitiram o recurso legítimo da CDN. Esses testes medem diferenças específicas e servem de referência para a matriz de sites públicos.
+
+A avaliação da [EasyList Cookie List](https://easylist.to/) gerou 17.620 entradas cosméticas por domínio com o compilador atual. A integração fica para depois porque ocultar o aviso pode deixar a escolha sem registro no gerenciador de consentimento.
+
+O teste de navegador verifica o cancelamento com Esc, a seleção sem seguir o link e a restauração sem recarregar.

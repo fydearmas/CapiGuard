@@ -1,4 +1,4 @@
-# CapiGuard 1.4.3
+# CapiGuard 1.4.4
 
 ![CapiGuard](icons/icon128.png)
 
@@ -6,17 +6,17 @@
 
 Extensión de escritorio para **Chrome y Microsoft Edge** con soporte para las reglas de Manifest V3 de Chromium 145 o posterior. Bloquea anuncios y rastreadores, muestra la actividad de la página y advierte sobre sitios que coinciden con la lista local de reputación.
 
-CapiGuard 1.4.3 llega como actualización en las fichas existentes. Conserva tus preferencias y sitios en pausa.
+CapiGuard 1.4.4 mantiene tus preferencias y añade niveles por sitio, limpieza de enlaces y un informe de diagnóstico que puedes revisar antes de compartir. Desde Actividad, oculta un elemento de la página hasta recargarla. Puedes cancelar con Esc y restaurar lo que ocultaste desde el panel.
 
-La versión 1.4.3 incluye revisiones verificadas el 3 de diciembre de 2026 de EasyList, EasyPrivacy, PhishDestroy y el filtro regional de AdGuard. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
+La 1.4.4 incluye listas verificadas el 6 de diciembre de 2026. EasyList, EasyPrivacy, PhishDestroy y la selección de AdGuard Tracking Protection usan revisiones del día. La revisión más reciente del filtro regional de AdGuard es del 4 de diciembre. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
 
 ## Instalar
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/ghost-cookie/ndpnnfnhkddkjjjoekljpjiomlppbcmh) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ghost-cookie/jhlglppkjbmbibmigilmkgkbnhpijinp)
+[Chrome Web Store](https://chromewebstore.google.com/detail/capiguard/ndpnnfnhkddkjjjoekljpjiomlppbcmh) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/capiguard/jhlglppkjbmbibmigilmkgkbnhpijinp)
 
 Las versiones distribuidas en tiendas se instalan desde la ficha de cada navegador. Para una instalación descomprimida de desarrollo:
 
-1. Extrae **capiguard-v1.4.3.zip** en una carpeta fija.
+1. Extrae **capiguard-v1.4.4.zip** en una carpeta fija.
 2. Abre la página de extensiones de Chrome en **chrome://extensions/**.
 3. Activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta que contiene **manifest.json**.
 4. Abre una página nueva o recarga la pestaña donde quieras usar el filtro visual. Fija el icono de CapiGuard si quieres abrir el panel desde la barra.
@@ -30,7 +30,7 @@ En **Ajustes → Protección** puedes elegir un nivel. El panel muestra el nivel
 | Nivel | Qué aplica |
 | --- | --- |
 | **Moderada** (predeterminado) | Filtros de anuncios y rastreadores conocidos y avisos de phishing. Las actualizaciones conservan las preferencias y pausas existentes. |
-| **Media** | Añade reglas para analítica, diagnósticos y grabaciones de sesión. Quita parámetros de seguimiento de navegaciones GET cuando la consulta contiene solo parámetros reconocidos. Conserva los enlaces con otros parámetros y las rutas habituales de autenticación o pago. |
+| **Media** | Añade reglas de analítica, diagnósticos y grabaciones de sesión. Quita rastreo de algunas navegaciones GET y conserva rutas de autenticación, pagos y consultas con parámetros desconocidos. |
 | **Severa** | Añade el bloqueo de recursos de terceros solicitado por las páginas, incluidas fuentes, videos incrustados y otros recursos que el sitio puede necesitar. Desde el panel puedes permitir un dominio de destino exacto para la pestaña y revocar el permiso. Ese permiso termina al cambiar de dominio o cerrar la pestaña. Los filtros de anuncios, rastreo y phishing conservan su prioridad. |
 
 En **Ajustes → Idioma de la interfaz**, elige español, inglés, portugués de Brasil o **Idioma del navegador**. La elección se guarda en el dispositivo y se aplica al panel, Ajustes y el aviso de phishing. En el modo automático, el español actúa como respaldo.

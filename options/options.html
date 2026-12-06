@@ -36,6 +36,7 @@
         <dl>
           <div><dt data-i18n="easyListName">EasyList y EasyPrivacy</dt><dd id="easyListDate" data-i18n="checking">Consultando…</dd></div>
           <div><dt data-i18n="regionalName">AdGuard Español/Portugués</dt><dd id="regionalListDate" data-i18n="checking">Consultando…</dd></div>
+          <div><dt>AdGuard Tracking Protection</dt><dd id="trackingListDate" data-i18n="checking">Consultando…</dd></div>
           <div><dt>PhishDestroy</dt><dd id="phishListDate" data-i18n="checking">Consultando…</dd></div>
         </dl>
       </section>
@@ -44,6 +45,11 @@
         <ul id="pausedSites" class="paused-list"></ul>
         <p id="pausedEmpty" data-i18n="pausedSitesEmpty" class="muted" hidden>No hay sitios en pausa.</p>
         <button id="resetPauses" data-i18n="resumeAllSites" class="button quiet" disabled>Reanudar todos los sitios</button>
+      </details>
+      <details id="siteLevelDetails">
+        <summary id="siteLevelsSummary" data-i18n="siteLevels">Niveles por sitio</summary>
+        <ul id="siteLevels" class="paused-list"></ul>
+        <p id="siteLevelsEmpty" data-i18n="siteLevelsEmpty" class="muted">Todavía no has personalizado ningún sitio.</p>
       </details>
       <p id="protectionStatus" class="status" role="status"></p>
     </section>

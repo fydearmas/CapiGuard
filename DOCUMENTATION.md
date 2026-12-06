@@ -7,7 +7,7 @@
 - **Manifest V3.** Chrome aplica los filtros de red estáticos. Los dominios en pausa se guardan como reglas dinámicas de excepción. La pausa de diagnóstico usa reglas de sesión limitadas a la pestaña y al dominio, y termina al navegar a otro dominio o cerrar la pestaña. Chrome 145 incorpora la condición por dominio de la página superior que permite que la pausa cubra también las solicitudes de sus iframes.
 - **Service worker.** Valida los mensajes por remitente y documento. Al abrir o actualizar el popup, consulta las coincidencias de las reglas de bloqueo de anuncios y rastreo y guarda los totales por lista en el almacenamiento de sesión del documento. Si una consulta falla, el panel muestra el valor guardado con la etiqueta **Último recuento**. **Sin datos** indica que el documento aún carece de un recuento válido. **0** indica una consulta que confirmó cero bloqueos.
 - **Scripts de página.** Reciben la política actual, aplican filtros CSS reversibles al documento principal y observan elementos dinámicos. Las detecciones de patrones se muestran por categoría y dominio observado. Al recuperar una pestaña congelada, consultan la política de nuevo. El popup confirma la pausa o reanudación sin esperar a las pestañas en segundo plano. **Reanudar y recargar** restaura el filtrado por sitio y recarga la pestaña actual.
-- **Niveles.** `privacyLevel` se guarda en el dispositivo y toma el valor `moderate` si falta. Media activa `privacy_medium`. Severa mantiene ese conjunto y activa `privacy_severe`. La pausa global deshabilita los conjuntos y conserva la preferencia.
+- **Niveles.** El nivel global se guarda en `privacyLevel` y los niveles por dominio en `siteLevels`. Se aplica el dominio más específico. Las reglas de Media y Severa se instalan como reglas dinámicas. Los subrecursos se acotan al dominio superior y la limpieza de URL al destino de la navegación. La pausa global retira las reglas y conserva las preferencias.
 - **Excepciones Severa.** La regla general de terceros tiene prioridad 1. Una excepción limitada a pestaña, dominio del sitio y dominio exacto del recurso tiene prioridad 2. Los bloqueos de anuncios y rastreadores conocidos tienen prioridad 3 o 4, por encima de esta excepción. Las excepciones de compatibilidad de las listas y el aviso de reputación conservan su prioridad. Chromium calcula si un recurso es de terceros respecto del dominio que inició la solicitud. Las navegaciones de nivel superior se evalúan con sus propias reglas. [API de reglas declarativas](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest)
 - **Idiomas.** Con **Idioma del navegador**, Chromium elige el catálogo `es`, `en` o `pt_BR`. Ajustes puede guardar una selección explícita en `interfaceLanguage`. El panel, Ajustes y el aviso cargan el catálogo correspondiente desde `_locales`. Las pruebas cubren la selección del navegador y el cambio manual.
 - **Filtro regional.** El conjunto `adguard_es_pt` viene empaquetado y desactivado. Ajustes conserva la preferencia con la protección en pausa y la reaplica al reanudar. El navegador evalúa las reglas de red y el worker entrega al script de página solo los selectores locales del dominio.
@@ -16,13 +16,14 @@
 
 ## Reglas y actualizaciones
 
-Revisiones incluidas en CapiGuard 1.4.3. Los metadatos enlazados indican la revisión completa, la fuente y su SHA-256.
+Revisiones incluidas en CapiGuard 1.4.4. Los metadatos enlazados indican la revisión completa, la fuente y su SHA-256.
 
 | Fuente | Revisión | Fecha de origen (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`05ad03387cb2`](rules/easylist.lock.json) | 2026-12-03 |
-| PhishDestroy | [`1b294e7dd3ea`](reputation/source.json) | 2026-12-03 |
-| AdGuard Español/Portugués | [`2.0.36.60`](rules/adguard-es-pt/source.json) | 2026-12-02 |
+| EasyList + EasyPrivacy | [`90dc3cfa4a9f`](rules/easylist.lock.json) | 2026-12-06 |
+| PhishDestroy | [`29434617d7bd`](reputation/source.json) | 2026-12-06 |
+| AdGuard Tracking Protection | [`2.1.17.16`](rules/adguard-tracking/source.json) | 2026-12-06 |
+| AdGuard Español/Portugués | [`2.0.36.61`](rules/adguard-es-pt/source.json) | 2026-12-04 |
 
 El [filtro regional](rules/adguard-es-pt/README.md) se compila desde el texto oficial de AdGuard fijado con versión, fecha y SHA-256. El ZIP contiene la fuente, sus avisos y los scripts que permiten reproducir esa adaptación.
 
@@ -30,7 +31,7 @@ El [filtro regional](rules/adguard-es-pt/README.md) se compila desde el texto of
 
 El conversor de EasyPrivacy admite un conjunto revisado de rutas de medición de Shopify, Vercel y Cloudflare. Las reglas se generan si aparecen en la fuente fijada, se aplican a tipos de solicitud específicos y comprueban la ruta. Esto permite que se carguen páginas cuyas cadenas de consulta solo contienen el texto de una de esas rutas.
 
-El nivel Media añade una selección mantenida en [privacy-medium.json](rules/privacy-medium.json). Las reglas apuntan a dominios dedicados de analítica, diagnóstico y captura de sesiones. La limpieza de URL se limita a navegaciones GET cuyo query consta íntegramente de parámetros de seguimiento reconocidos. Las rutas habituales de autenticación, retorno y pago quedan excluidas de la limpieza. [Dominios de Datadog RUM](https://docs.datadoghq.com/real_user_monitoring/guide/browser-sdk-upgrade/) · [Dominios de Fullstory](https://help.fullstory.com/hc/en-us/articles/360020622854-Can-I-use-Content-Security-Policy-CSP-with-Fullstory) · [Etiqueta de Yandex Metrica](https://www.yandex.com/support/metrica/es/code/install-counter-csp)
+Media añade una selección de AdGuard Tracking Protection para solicitudes de telemetría de terceros tipo XHR o ping. La selección se fija y revisa por separado. La limpieza automática de enlaces conserva parámetros habituales como `lang`, `page` y `variant`. Se omiten rutas sensibles, consultas con claves desconocidas y métodos distintos de GET. **Copiar enlace limpio** también puede conservar parámetros desconocidos como parte del enlace, excepto si identifica una URL sensible o firmada.
 
 El flujo de actualización (`refresh-filter-lists.yml`) del repositorio de desarrollo privado consulta las revisiones a diario y prepara una actualización completa cada cinco días o cuando se ejecuta manualmente en modo completo. Fija la revisión o versión y el SHA-256 de EasyList, EasyPrivacy, PhishDestroy y el filtro regional de AdGuard, reutiliza los compiladores y prueba el ZIP en Chrome y Edge. Si las pruebas pasan y hay una revisión nueva, propone los cambios en un PR para revisión humana. Los recuentos están en el PR y las reglas añadidas y retiradas en el archivo `changes.json` de la ejecución de Actions. Si ya hay un PR de listas abierto, publica el informe en Actions y conserva esa propuesta para revisión.
 

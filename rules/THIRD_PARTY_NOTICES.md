@@ -47,3 +47,7 @@ lanzamiento.
 ## AdGuard Español/Portugués
 
 Consulta [la procedencia, licencia y compilación del filtro regional](adguard-es-pt/README.md).
+
+## Selección de AdGuard Tracking Protection
+
+[AdGuard](https://github.com/AdguardTeam/AdguardFilters) publica las reglas originales bajo GPL-3.0. La selección de la versión 2.1.17.16 y los dominios generados usan esa licencia. CapiGuard aplica los siete destinos solo a XHR y ping de terceros en Media y Severa. [Selección](adguard-tracking/source.txt) · [Metadatos](adguard-tracking/source.json) · [Texto de licencia](adguard-es-pt/LICENSE.txt) · [Compilador](../scripts/compile-tracking.mjs)

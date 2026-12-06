@@ -1,14 +1,12 @@
 import { LocalizedError } from "../utils/i18n.js";
+import { isTierRule, overriddenLevel, scopedTierRules } from "./level-rules.js";
 
 const FILTERS = ["tracker_rules", "easylist", "easyprivacy", "reputation"];
 export const REGIONAL_FILTER = "adguard_es_pt";
-const LEVEL_FILTERS = {
-  moderate: [],
-  medium: ["privacy_medium"],
-  severe: ["privacy_medium", "privacy_severe"]
-};
-const STATIC_FILTERS = [...FILTERS, REGIONAL_FILTER, ...LEVEL_FILTERS.severe];
-const PROTECTION_KEYS = ["protectionEnabled", "regionalEnabled", "privacyLevel"];
+const LEVELS = new Set(["moderate", "medium", "severe"]);
+const STATIC_FILTERS = [...FILTERS, REGIONAL_FILTER];
+const PROTECTION_KEYS = ["protectionEnabled", "regionalEnabled", "privacyLevel", "siteLevels"];
+const MAX_SITE_LEVELS = 100;
 const VISIT_PAUSE_PRIORITY = 1000;
 const RESOURCE_EXCEPTION_PRIORITY = 2;
 const MAX_RESOURCE_EXCEPTIONS = 12;
@@ -28,12 +26,12 @@ async function initialize() {
   await chrome.storage.local.remove([
     "geminiApiKey", "enableAI", "blockedTrackers", "detectedTrackers", "networkBlocks", "showPrivacyScore"
   ]);
-  await setRulesEnabled(previous).catch(() => {});
+  await applySettings(previous).catch(() => {});
   return previous.classifyCookies !== false;
 }
 
 export function isPrivacyLevel(level) {
-  return typeof level === "string" && Object.hasOwn(LEVEL_FILTERS, level);
+  return LEVELS.has(level);
 }
 
 function preferredLevel(settings) {
@@ -42,7 +40,7 @@ function preferredLevel(settings) {
 
 function requiredRulesets(settings) {
   if (settings.protectionEnabled === false) return [];
-  const desired = [...FILTERS, ...LEVEL_FILTERS[preferredLevel(settings)]];
+  const desired = [...FILTERS];
   if (settings.regionalEnabled === true) desired.push(REGIONAL_FILTER);
   return desired;
 }
@@ -57,25 +55,71 @@ async function setRulesEnabled(settings) {
   }
 }
 
+function storedSiteLevels(settings) {
+  return Object.fromEntries(Object.entries(settings.siteLevels ?? {}).filter(([domain, level]) =>
+    isPrivacyLevel(level) && siteDomain(domain) === domain).slice(0, MAX_SITE_LEVELS));
+}
+
+function desiredTiers(settings) {
+  return settings.protectionEnabled === false ? []
+    : scopedTierRules(preferredLevel(settings), storedSiteLevels(settings));
+}
+
+function sameTiers(existingTiers, desired) {
+  if (existingTiers.length !== desired.length) return false;
+  const existing = new Map(existingTiers.map(rule => [rule.id, rule]));
+  return desired.every(rule => {
+    const current = existing.get(rule.id);
+    return current?.priority === rule.priority && sameRuleFields(current.action, rule.action) &&
+      sameRuleFields(current.condition, rule.condition) &&
+      ["topDomains", "excludedTopDomains", "requestDomains", "excludedRequestDomains"].every(key =>
+        sameRuleFields(current.condition[key], rule.condition[key]));
+  });
+}
+
+function sameRuleFields(actual, expected) {
+  if (Array.isArray(expected)) {
+    return Array.isArray(actual) && actual.length === expected.length && expected.every((value, i) => value === actual[i]);
+  }
+  if (expected !== null && typeof expected === "object") {
+    return actual != null && Object.entries(expected).every(([key, value]) => sameRuleFields(actual[key], value));
+  }
+  return actual === expected;
+}
+
+async function applySettings(settings) {
+  const current = (await dnr.getDynamicRules()).filter(({ id }) => isTierRule(id));
+  const desired = desiredTiers(settings);
+  const changed = !sameTiers(current, desired);
+  if (changed) await dnr.updateDynamicRules({ removeRuleIds: current.map(({ id }) => id), addRules: desired });
+  try {
+    await setRulesEnabled(settings);
+  } catch (error) {
+    if (changed) await dnr.updateDynamicRules({ removeRuleIds: desired.map(({ id }) => id), addRules: current });
+    throw error;
+  }
+}
+
 export async function readProtection() {
   const classifyCookies = await protectionReady;
   const [rulesets, rules, visitRules, settings] = await Promise.all([
     dnr.getEnabledRulesets(),
-    dnr.getDynamicRules({ ruleIds: [SITE_ALLOW_ID] }),
+    dnr.getDynamicRules(),
     dnr.getSessionRules(),
     chrome.storage.local.get([...PROTECTION_KEYS, "classifyCookies"])
   ]);
   const expected = requiredRulesets(settings);
-  const privacyLevel = rulesets.includes("privacy_severe") ? "severe"
-    : rulesets.includes("privacy_medium") ? "medium" : "moderate";
+  const privacyLevel = preferredLevel(settings);
+  const tiersPresent = sameTiers(rules.filter(({ id }) => isTierRule(id)), desiredTiers(settings));
   return {
     enabled: FILTERS.every((id) => rulesets.includes(id)),
     privacyLevel,
-    privacyLevelPreferred: preferredLevel(settings),
+    privacyLevelPreferred: privacyLevel,
+    siteLevels: storedSiteLevels(settings),
     regionalEnabled: rulesets.includes(REGIONAL_FILTER),
     regionalPreferred: settings.regionalEnabled === true,
-    partial: STATIC_FILTERS.some((id) => rulesets.includes(id) !== expected.includes(id)),
-    pausedSites: rules[0]?.condition.topDomains ?? [],
+    partial: !tiersPresent || STATIC_FILTERS.some((id) => rulesets.includes(id) !== expected.includes(id)),
+    pausedSites: rules.find(({ id }) => id === SITE_ALLOW_ID)?.condition.topDomains ?? [],
     visits: visitRules.filter(({ priority }) => priority === VISIT_PAUSE_PRIORITY)
       .map(({ condition }) => ({ tabId: condition.tabIds[0], host: condition.topDomains[0] })),
     exceptions: visitRules.filter(({ priority }) => priority === RESOURCE_EXCEPTION_PRIORITY)
@@ -89,11 +133,11 @@ export async function readProtection() {
 async function saveRuleSettings(change) {
   await protectionReady;
   const previous = await chrome.storage.local.get(PROTECTION_KEYS);
-  await setRulesEnabled({ ...previous, ...change });
+  await applySettings({ ...previous, ...change });
   try {
     await chrome.storage.local.set(change);
   } catch (error) {
-    await setRulesEnabled(previous);
+    await applySettings(previous);
     throw error;
   }
 }
@@ -110,6 +154,23 @@ export function setPrivacyLevel(privacyLevel) {
   return saveRuleSettings({ privacyLevel });
 }
 
+export async function setSiteLevel(host, level) {
+  const domain = siteDomain(host);
+  if (!domain) throw new LocalizedError("errorSiteLevelDomain");
+  const sites = storedSiteLevels(await chrome.storage.local.get("siteLevels"));
+  if (level === null) delete sites[domain];
+  else Object.defineProperty(sites, domain, { value: level, enumerable: true, configurable: true });
+  if (Object.keys(sites).length > MAX_SITE_LEVELS) throw new LocalizedError("errorSiteLevelLimit");
+  await saveRuleSettings({ siteLevels: sites });
+}
+
+function siteDomain(value) {
+  const domain = normalizeHost(value);
+  return domain.length <= 253 && /^[a-z0-9.-]+$/.test(domain) &&
+    domain.split(".").every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))
+    ? domain : null;
+}
+
 function domainMatches(host, domain) {
   const normalizedHost = host.replace(/\.$/, "");
   return normalizedHost === domain || normalizedHost.endsWith("." + domain);
@@ -118,7 +179,11 @@ function domainMatches(host, domain) {
 export function pagePolicy(protection, host, tabId) {
   const pause = protection.pausedSites.find((domain) => domainMatches(host, domain));
   const visitPaused = protection.visits.some((visit) => visit.tabId === tabId && visit.host === normalizeHost(host));
-  return { enabled: protection.enabled && !pause && !visitPaused, pause: pause ?? null, visitPaused };
+  const override = overriddenLevel(protection.siteLevels, normalizeHost(host));
+  return {
+    enabled: protection.enabled && !pause && !visitPaused, pause: pause ?? null, visitPaused,
+    level: override?.level ?? protection.privacyLevel, override
+  };
 }
 
 function normalizeHost(host) {
