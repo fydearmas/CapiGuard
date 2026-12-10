@@ -93,3 +93,11 @@ En la comparación local del 5 de diciembre de 2026 (Chrome y Edge 158), CapiGua
 La evaluación de [EasyList Cookie List](https://easylist.to/) produjo 17.620 entradas visuales acotadas por dominio con el compilador actual. Se aplaza su integración porque el filtrado visual puede ocultar un aviso sin registrar una elección en el gestor de consentimiento.
 
 La prueba de navegador comprueba la cancelación con Esc, la selección sin activar el enlace subyacente y la restauración sin recargar.
+
+## Regresiones de la 1.4.5
+
+1. En **Actividad**, guarda un elemento que tenga un ID o clase únicos. Comprueba que sigue visible en la vista previa, confirma, recarga y verifica que se oculta. En otro dominio o subdominio debe seguir visible. Pausa y reanuda para verificar que la regla se suspende y vuelve a aplicarse. Restaura solo esa selección.
+
+2. Abre **Recargar página** desde el panel. La ventana de actividad debe seguir abierta, mostrar cero en los recuentos de la página y actualizarse al llegar las solicitudes y elementos del nuevo documento. Comprueba que las cookies previas siguen disponibles cuando termina.
+
+3. Reproduce el vídeo local de la prueba automatizada y salta al segundo 3 con Moderada, Media y Severa. Verifica que la reproducción continúa. Abre el diagnóstico en los tres idiomas y comprueba recuentos, señales y dominio opcional.

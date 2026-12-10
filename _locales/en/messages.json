@@ -564,5 +564,78 @@
   },
   "trackerOther": {
     "message": "Other"
+  },
+  "reloadPage": {
+    "message": "Reload page"
+  },
+  "reloadCollecting": {
+    "message": "Reloading the page and collecting new activity…"
+  },
+  "reloadTimedOut": {
+    "message": "The page took too long to reload. You can refresh the panel."
+  },
+  "pickerRemember": {
+    "message": "Save a hidden element"
+  },
+  "pickerRememberHelp": {
+    "message": "Select an element and confirm to hide it on future visits."
+  },
+  "pickerSavePreview": {
+    "message": "Preview · $VALUE$. It will be hidden only on this domain.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pickerSaveConfirm": {
+    "message": "Save and hide"
+  },
+  "pickerSaveUnavailable": {
+    "message": "This element has no unique identifier that can be saved."
+  },
+  "pickerSaveLimit": {
+    "message": "You reached the saved-element limit. Restore one from Activity."
+  },
+  "pickerSaved": {
+    "message": "Saved elements"
+  },
+  "pickerForget": {
+    "message": "Restore"
+  },
+  "pickerForgetRule": {
+    "message": "Restore $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportBlocked": {
+    "message": "Blocked requests · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportManualHidden": {
+    "message": "Manually hidden elements · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportSignals": {
+    "message": "Detected signals · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportNoSignals": {
+    "message": "None"
   }
 }

@@ -564,5 +564,78 @@
   },
   "trackerOther": {
     "message": "Otros"
+  },
+  "reloadPage": {
+    "message": "Recargar página"
+  },
+  "reloadCollecting": {
+    "message": "Recargando la página y recopilando actividad nueva…"
+  },
+  "reloadTimedOut": {
+    "message": "La página no terminó de recargarse a tiempo. Puedes actualizar el panel."
+  },
+  "pickerRemember": {
+    "message": "Guardar elemento oculto"
+  },
+  "pickerRememberHelp": {
+    "message": "Selecciona un elemento y confirma para ocultarlo en futuras visitas."
+  },
+  "pickerSavePreview": {
+    "message": "Vista previa · $VALUE$. Se ocultará solo en este dominio.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pickerSaveConfirm": {
+    "message": "Guardar y ocultar"
+  },
+  "pickerSaveUnavailable": {
+    "message": "Este elemento no tiene un identificador único que se pueda guardar."
+  },
+  "pickerSaveLimit": {
+    "message": "Alcanzaste el límite de elementos guardados. Puedes restaurar uno desde Actividad."
+  },
+  "pickerSaved": {
+    "message": "Elementos guardados"
+  },
+  "pickerForget": {
+    "message": "Restaurar"
+  },
+  "pickerForgetRule": {
+    "message": "Restaurar $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportBlocked": {
+    "message": "Solicitudes bloqueadas · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportManualHidden": {
+    "message": "Elementos ocultos manualmente · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportSignals": {
+    "message": "Señales detectadas · $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportNoSignals": {
+    "message": "Ninguna"
   }
 }

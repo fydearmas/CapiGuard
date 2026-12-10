@@ -1,8 +1,8 @@
-# CapiGuard 1.4.4 store listing and submission
+# CapiGuard 1.4.5 store listing and submission
 
 [Español](LISTING.md) · **English** · [Português (Brasil)](LISTING.pt-BR.md)
 
-Update the existing listings using `dist/capiguard-v1.4.4.zip`. Verify the archive against `dist/capiguard-v1.4.4-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
+Update the existing listings using `dist/capiguard-v1.4.5.zip`. Verify the archive against `dist/capiguard-v1.4.5-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
 
 ## Identity and assets
 
@@ -26,7 +26,7 @@ The short descriptions come from the manifest. Copy the matching long descriptio
 
 Suggested single purpose for the privacy form: protect browsing privacy through local ad and tracker blocking, cookie management for the active site, and warnings about reported phishing destinations.
 
-Version 1.4.4 adds per-site protection levels, link cleaning, and a local diagnostic report that you can preview and copy. Medium and Strict add a selection from AdGuard Tracking Protection. The popup groups observed trackers by category. Hide a visible element until you reload or restore it from Activity.
+Version 1.4.5 adds page reload with a persistent activity window, saved elements by domain, and per-list counts in the local report. It updates EasyList, EasyPrivacy, and AdGuard Spanish/Portuguese. Reload the page and follow the new page’s counts in a window that stays open. Under Activity, hide an element temporarily or save it for that domain with preview, confirmation, and individual restore.
 
 CapiGuard works without an account or AI services. Filtering and cookie management happen on your device. Cookie values are discarded when cookies are read and are never stored, displayed, or sent.
 
@@ -36,7 +36,7 @@ Preview each language and replace any older icons, screenshots, and promotional 
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.4. |
+| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.5. |
 | **Store listing** | Select each supported language and paste its long description. Check **Privacy & Security**, links, and the screenshot for that language. Supply the icon and optional promo tile. |
 | **Privacy** | Provide the single purpose and permission justifications. Review data declarations against the policy and the extension's local access to cookies, activity, and content. Select **No** for remote code and verify the public policy link. |
 | **Test instructions** | Use the public-site reviewer instructions below. |
@@ -48,7 +48,7 @@ Preview each language and replace any older icons, screenshots, and promotional 
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.4. |
+| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.5. |
 | **Availability and Properties** | Check public visibility, markets, category, and links. Keep the existing distribution selection. |
 | **Privacy** | Update the single purpose and permission justifications. Select **No** for remote code. Review the data disclosures and certifications, and check the public policy link. |
 | **Store listings → Edit details** | Paste each long description. The short description comes from the manifest. Provide the icon, at least 128 × 128, and the matching Settings screenshot. The promo tile is optional. |
@@ -83,3 +83,5 @@ The same public-page tests work in both browsers and require no credentials.
 4. Select Moderate, Medium, and Strict in Settings, then reload the test page before measuring each level. In Medium, open [a URL with a test tracking parameter](https://example.com/?utm_source=test) and check that the parameter is removed. In Strict, check the control for allowing an external resource in the current tab.
 5. Under **Interface language**, select Spanish, English, and Brazilian Portuguese. Reopen the popup after each change and return to **Browser language**.
 6. See the [test matrix](../../TEST_PAGES.en.md) for reproducible blocking, partitioned cookies, and simulated phishing on loopback.
+
+Use **Reload page** in the popup. The activity window stays open, shows zero for the page counters, and updates as the new document receives requests and elements. Check that existing cookies remain available afterwards.

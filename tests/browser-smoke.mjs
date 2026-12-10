@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-const [browser, unpacked, locale = 'es'] = process.argv.slice(2);
+const [browser, unpacked, locale = 'es', mode = 'full', previous] = process.argv.slice(2);
 if (!browser || !unpacked) {
-  console.error('Uso: node tests/browser-smoke.mjs NAVEGADOR CARPETA_DESCOMPRIMIDA [es|en|pt_BR]');
+  console.error('Uso: node tests/browser-smoke.mjs NAVEGADOR CARPETA_DESCOMPRIMIDA [es|en|pt_BR] [full|reload|capture|upgrade] [BASE_ANTERIOR]');
   process.exit(1);
 }
 const {version} = JSON.parse(await readFile(resolve(unpacked, 'manifest.json')));
@@ -20,6 +20,7 @@ const expectedLocales = {
 const language = expectedLocales[locale];
 assert.ok(language, 'Idioma de prueba válido');
 const fixtureHost = 'capiguard-smoke.test';
+const fixtureSubdomain = 'sub.' + fixtureHost;
 const telemetryHost = 'browser-intake-ap1-datadoghq.com';
 const additionalTracker = 'collector.snowplow.supercell.com';
 const cdnHost = 'assets.capiguard-cdn.test';
@@ -57,8 +58,11 @@ const phishingHost = rules.flatMap(rule => rule.condition.requestDomains)
   .find(host => /^[a-z]+[a-z0-9-]+\.(?:net|com)$/.test(host));
 assert.ok(phishingHost, 'El paquete debe incluir un dominio de reputación para este caso');
 const profile = await mkdtemp(join(tmpdir(), 'capiguard-smoke-'));
+const media = locale === 'es' && mode === 'full'
+  ? await readFile(new URL('./fixtures/seek.webm', import.meta.url)) : null;
 const cosmeticSelector = '.AdContainer';
 const hits = new Map();
+let liveVisits = 0;
 const privacyFixturePaths = [
   '/.well-known/shopify/monorail/unstable/produce_batch',
   '/cdn-cgi/rum',
@@ -76,6 +80,59 @@ const fixture = createServer((request, response) => {
   const hostname = request.headers.host.split(':')[0];
   hits.set(hostname, (hits.get(hostname) ?? 0) + 1);
   response.setHeader('Cache-Control', 'no-store');
+  if (hostname === fixtureHost && request.url === '/video.webm' && media) {
+    const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? '');
+    response.setHeader('Content-Type', 'video/webm');
+    response.setHeader('Accept-Ranges', 'bytes');
+    if (range) {
+      const start = Number(range[1]);
+      const end = Math.min(range[2] ? Number(range[2]) : media.length - 1, media.length - 1);
+      if (start > end) {
+        response.writeHead(416, { 'Content-Range': 'bytes */' + media.length }).end();
+        return;
+      }
+      response.writeHead(206, { 'Content-Range': `bytes ${start}-${end}/${media.length}`, 'Content-Length': end - start + 1 });
+      response.end(media.subarray(start, end + 1));
+    } else {
+      response.setHeader('Content-Length', media.length);
+      response.end(media);
+    }
+    return;
+  }
+  if (hostname === fixtureHost && request.url === '/video') {
+    response.setHeader('Content-Type', 'text/html');
+    response.end('<!doctype html><video controls muted preload="metadata" src="/video.webm"></video>');
+    return;
+  }
+  if (hostname === fixtureSubdomain) {
+    response.setHeader('Content-Type', 'text/html');
+    response.end('<!doctype html><a id="manual-banner" href="#test">Elemento de otro dominio</a>');
+    return;
+  }
+  if (hostname === fixtureHost && request.url === '/live') {
+    const port = fixture.address().port;
+    response.setHeader('Content-Type', 'text/html');
+    const html = `<!doctype html><main>Contadores de recarga</main>
+      <script>
+        function requestScript(url) {
+          const script = document.createElement('script');
+          script.src = url;
+          document.head.append(script);
+        }
+        setTimeout(requestScript, 150, 'http://doubleclick.net:${port}/ad.js');
+        setTimeout(() => {
+          for (let request = 0; request < 4; request++) requestScript('http://google-analytics.com:${port}/late.js?' + request);
+        }, 6200);
+        setTimeout(() => {
+          const ad = document.createElement('aside');
+          ad.className = 'AdContainer';
+          document.body.append(ad);
+        }, 1850);
+      </script>`;
+    if (++liveVisits > 1) setTimeout(() => response.end(html), 700);
+    else response.end(html);
+    return;
+  }
   if (hostname === 'localhost') {
     if (request.url === '/cookies') {
       response.setHeader('Set-Cookie', [
@@ -188,8 +245,19 @@ const fixture = createServer((request, response) => {
   response.end('<!doctype html><title>CapiGuard fixture</title><main id="content">Contenido</main>'
     + '<a id="manual-banner" href="#fixture-link" style="display: block !important">Elemento de prueba manual</a>'
     + '<aside id="test-ad" class="' + cosmeticSelector.slice(1) + '">Anuncio</aside>'
-    + '<script src="http://doubleclick.net:' + port + '/advert.js"></script>'
-    + '<script src="http://google-analytics.com:' + port + '/tracker.js"></script>');
+    + `<script>
+        // Issue the measured requests after the main-frame commit, outside parser preloads.
+        window.fixtureRequests = new Promise(done => setTimeout(() => {
+          const urls = ['http://doubleclick.net:${port}/advert.js', 'http://google-analytics.com:${port}/tracker.js'];
+          done(Promise.all(urls.map(url => new Promise(resolve => {
+            const script = document.createElement('script');
+            script.src = url;
+            script.onload = () => resolve(true);
+            script.onerror = () => resolve(false);
+            document.head.append(script);
+          }))));
+        }, 150));
+      </script>`);
 });
 await new Promise((resolve, reject) => {
   fixture.once('error', reject);
@@ -197,10 +265,11 @@ await new Promise((resolve, reject) => {
 });
 const port = fixture.address().port;
 // DNS de las pruebas apunta a loopback, incluido el destino del caso de phishing.
-const localHosts = [...levelResources, additionalTracker, 'localhost', scopedCase.host, regionalCase.host, regionalAsset, phishingHost, 'google-analytics.com'];
+const localHosts = [...levelResources, additionalTracker, fixtureSubdomain, 'localhost', scopedCase.host, regionalCase.host, regionalAsset, phishingHost, 'google-analytics.com'];
 const resolver = [...new Set(localHosts)].map(host => 'MAP ' + host + ' 127.0.0.1').join(', ') + ', MAP * ~NOTFOUND';
 const child = spawn(browser, [
-  '--headless=new', '--disable-dev-shm-usage', '--no-first-run',
+  ...(process.env.CAPIGUARD_QA_HEADFUL === '1' ? ['--window-size=1300,900'] : ['--headless=new']),
+  '--disable-dev-shm-usage', '--no-first-run', '--password-store=basic',
   '--no-default-browser-check', '--disable-background-networking', '--disable-component-update',
   '--no-proxy-server', '--host-resolver-rules=' + resolver,
   '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', '--lang=' + language.tag,
@@ -251,8 +320,8 @@ function send(method, params = {}, sessionId) {
   });
 }
 
-async function until(check, label) {
-  const deadline = Date.now() + 8000;
+async function until(check, label, timeout = 8000) {
+  const deadline = Date.now() + timeout;
   let last = '';
   do {
     try {
@@ -280,9 +349,22 @@ async function evaluate(session, expression) {
 }
 
 async function openPopup(id, siteUrl) {
+  const prior = await send('Target.getTargets');
+  const popupUrl = 'chrome-extension://' + id + '/popup/popup.html';
+  const existing = ({url}) => url === popupUrl || url.startsWith(popupUrl + '?tab=');
+  for (const target of prior.targetInfos.filter(existing)) {
+    await send('Target.closeTarget', { targetId: target.targetId }).catch(error => {
+      // The native toolbar popup can disappear by itself between enumeration and close.
+      if (!error.message.includes("No target with given id found")) throw error;
+    });
+  }
+  if (prior.targetInfos.some(existing)) {
+    await until(async () => !(await send('Target.getTargets')).targetInfos.some(existing), 'cierra el popup anterior de la prueba');
+  }
   const {targetInfos} = await send('Target.getTargets', {filter: [{type: 'tab'}, {exclude: true}]});
   const browserTab = targetInfos.find(target => target.url === siteUrl);
   assert.ok(browserTab, 'Pestaña del sitio de prueba');
+  await send('Target.activateTarget', { targetId: browserTab.targetId });
   await send('Extensions.triggerAction', { id, targetId: browserTab.targetId });
   const target = await until(async () => {
     const {targetInfos} = await send('Target.getTargets');
@@ -293,8 +375,49 @@ async function openPopup(id, siteUrl) {
   return session;
 }
 
+async function verifyUpgrade(product) {
+  const path = join(profile, 'capiguard-upgrade');
+  await cp(resolve(previous), path, { recursive: true });
+  const oldVersion = JSON.parse(await readFile(join(path, 'manifest.json'))).version;
+  assert.notEqual(oldVersion, version, 'la prueba debe actualizar una versión anterior');
+  const {id} = await send('Extensions.loadUnpacked', {path});
+  const optionsUrl = 'chrome-extension://' + id + '/options/options.html';
+  const {targetId} = await send('Target.createTarget', {url: optionsUrl});
+  const old = await attach(targetId);
+  await until(() => evaluate(old, 'document.querySelector("#version")?.textContent === ' + JSON.stringify(oldVersion)), 'abre la versión anterior');
+  const preferences = {
+    privacyLevel: 'medium', siteLevels: { [fixtureHost]: 'severe' },
+    interfaceLanguage: 'pt-BR', regionalEnabled: true, classifyCookies: false,
+  };
+  await evaluate(old, 'chrome.storage.local.set(' + JSON.stringify(preferences) + ')');
+  await cp(resolve(unpacked), path, { recursive: true });
+  const replacement = await send('Extensions.loadUnpacked', {path});
+  assert.equal(replacement.id, id, 'recargar el mismo directorio conserva el identificador');
+  await until(async () => {
+    const {extensions} = await send('Extensions.getExtensions');
+    if (extensions.some(ext => ext.id === id && ext.enabled && ext.version === version)) return true;
+    throw new Error(JSON.stringify(extensions.map(ext => ({ id: ext.id, version: ext.version, enabled: ext.enabled }))));
+  }, 'actualiza el paquete conservando el ID');
+  const {targetId: nextTarget} = await send('Target.createTarget', {url: optionsUrl});
+  const next = await attach(nextTarget);
+  await until(() => evaluate(next, 'document.querySelector("#version")?.textContent === ' + JSON.stringify(version) +
+    ' && document.documentElement.lang === "pt-BR"'), 'abre la nueva versión con el mismo idioma');
+  assert.deepEqual(await evaluate(next, 'chrome.storage.local.get(' + JSON.stringify(Object.keys(preferences)) + ')'), preferences);
+  await until(() => evaluate(next, 'document.querySelector("#privacyLevel").value === "medium" && !document.querySelector("#privacyLevel").disabled'), 'Ajustes aplica el nivel guardado tras actualizar');
+  const url = 'http://' + fixtureHost + ':' + port + '/';
+  const {targetId: pageTarget} = await send('Target.createTarget', {url});
+  const page = await attach(pageTarget);
+  await until(() => evaluate(page, 'document.querySelector("#test-ad") && getComputedStyle(document.querySelector("#test-ad")).display === "none"'), 'el filtrado sigue activo tras actualizar');
+  const refreshed = await openPopup(id, url);
+  assert.equal(await evaluate(refreshed, 'document.querySelector("#reloadPage").textContent'), expectedUpgradeReload);
+  console.log(product, oldVersion + ' → ' + version, 'conserva preferencias y permisos al actualizar el paquete');
+}
+
+const expectedUpgradeReload = 'Recarregar página';
+
 async function verify() {
   const {product} = await send('Browser.getVersion');
+  if (mode === 'upgrade') return verifyUpgrade(product);
   const {id} = await send('Extensions.loadUnpacked', {path: resolve(unpacked)});
   const {extensions} = await send('Extensions.getExtensions');
   assert.ok(extensions.some(ext => ext.id === id && ext.enabled && ext.version === version));
@@ -313,6 +436,13 @@ async function verify() {
     localeMessages.brandNote.message);
   assert.equal(await evaluate(settings, 'document.querySelector(".brand-note").hidden'), version !== '1.4.2');
   await until(() => evaluate(settings, 'document.images[0].naturalWidth === 48'), 'icono de Ajustes cargado');
+  if (mode === 'capture') {
+    await send('Emulation.setDeviceMetricsOverride', {width: 1280, height: 800, deviceScaleFactor: 1, mobile: false}, settings);
+    await evaluate(settings, 'document.fonts.ready.then(() => true)');
+    const {data} = await send('Page.captureScreenshot', {format: 'png', fromSurface: true}, settings);
+    await writeFile(resolve(previous, 'settings-' + language.tag + '.png'), Buffer.from(data, 'base64'));
+    return;
+  }
   await send('Target.activateTarget', {targetId: page.targetId});
   const siteUrl = 'http://' + fixtureHost + ':' + port + '/';
   await send('Page.navigate', {url: siteUrl}, tab);
@@ -320,9 +450,64 @@ async function verify() {
   const adDisplay = 'getComputedStyle(document.querySelector("#test-ad")).display';
   await until(() => evaluate(tab, adDisplay + ' === "none"'), 'cosmetic filtering');
   assert.notEqual(await evaluate(tab, 'getComputedStyle(document.querySelector("#content")).display'), 'none');
+  assert.deepEqual(await evaluate(tab, 'window.fixtureRequests'), [false, false], 'las dos solicitudes se bloquearon');
   for (const host of ['doubleclick.net', 'google-analytics.com']) assert.equal(hits.get(host), undefined, 'request blocked for ' + host);
   assert.match(await evaluate(tab, 'document.cookie'), /sample_session=/);
   console.log(product, version, 'bloquea anuncios y rastreo de red y oculta un anuncio visual');
+
+  if (mode === 'reload') {
+    const liveUrl = siteUrl + 'live';
+    await send('Page.navigate', {url: liveUrl}, tab);
+    await until(() => evaluate(tab, 'location.pathname === "/live" && document.readyState === "complete"'), 'página de recuentos escalonados');
+    const toolbarPopup = await openPopup(id, liveUrl);
+    const previousTime = await evaluate(tab, 'performance.timeOrigin');
+    await evaluate(toolbarPopup, 'document.querySelector("#reloadPage").click(); true');
+    const panel = await until(async () => {
+      const { targetInfos } = await send('Target.getTargets');
+      return targetInfos.find(target => target.type === 'page' &&
+        target.url.startsWith('chrome-extension://' + id + '/popup/popup.html?tab='));
+    }, 'ventana de actividad independiente abierta');
+    const livePopup = await attach(panel.targetId);
+    const metrics = '["trackersBlocked","trackersDetected","elementsHidden"].map(id => document.getElementById(id).textContent)';
+    await until(() => evaluate(livePopup, '!document.querySelector("#reloadStatus").hidden && ' +
+      metrics + '.join(",") === "0,0,0"'), 'la ventana muestra cero antes del nuevo documento');
+    const popupWindowId = await evaluate(livePopup, 'chrome.windows.getCurrent().then(window => window.id)');
+    const pageWindowId = await evaluate(settings, 'chrome.tabs.query({url:' + JSON.stringify(liveUrl) + '}).then(([tab]) => tab.windowId)');
+    assert.notEqual(popupWindowId, pageWindowId, 'la actividad está en una ventana independiente');
+    await evaluate(livePopup, `(() => {
+      const count = document.querySelector("#trackersBlocked");
+      window.reloadCounts = [];
+      new MutationObserver(() => window.reloadCounts.push(count.textContent))
+        .observe(count, { childList: true, characterData: true, subtree: true });
+      return true;
+    })()`);
+    await until(() => evaluate(tab, 'performance.timeOrigin !== ' + previousTime), 'recarga real de la misma pestaña');
+    await send('Target.activateTarget', {targetId: page.targetId});
+    assert.equal(await evaluate(livePopup, 'document.querySelector("#currentSite").isConnected'), true);
+    await send('Target.activateTarget', {targetId: panel.targetId});
+    await until(() => evaluate(livePopup, 'document.querySelector("#reloadStatus").hidden && !document.querySelector("#reloadPage").disabled && ' +
+      metrics + '.join(",") === "5,2,1"'),
+      'la misma ventana sigue abierta incluso al enfocar la página', 15000);
+    assert.deepEqual(await evaluate(livePopup, metrics), ['5','2','1']);
+    const sequence = await evaluate(livePopup, 'window.reloadCounts');
+    assert.deepEqual([...new Set(sequence)], ['1', '2', '3', '4', '5'],
+      'muestra los pasos intermedios aunque cuatro bloqueos lleguen en la misma medición');
+    const otherTab = await evaluate(settings, `chrome.tabs.create({
+      windowId: ${pageWindowId}, url: ${JSON.stringify(siteUrl + 'control')}, active: true
+    }).then(tab => tab.id)`);
+    await send('Target.activateTarget', {targetId: panel.targetId});
+    assert.equal(await evaluate(settings, `chrome.tabs.get(${otherTab}).then(tab => tab.active)`), true);
+    const beforeSecond = await evaluate(tab, 'performance.timeOrigin');
+    assert.deepEqual(await evaluate(livePopup, 'document.querySelector("#reloadPage").click(); ' + metrics), ['0','0','0']);
+    await until(() => evaluate(tab, 'performance.timeOrigin !== ' + beforeSecond), 'segunda recarga desde la misma ventana');
+    await until(() => evaluate(livePopup, 'document.querySelector("#reloadStatus").hidden && !document.querySelector("#reloadPage").disabled && ' +
+      metrics + '.join(",") === "5,2,1"'),
+      'segunda recarga termina en la misma ventana', 15000);
+    assert.deepEqual(await evaluate(livePopup, metrics), ['5','2','1']);
+    console.log(product, 'la ventana permanece abierta tras recargar, cambiar el foco y volver a recargar con datos reales');
+
+    return;
+  }
 
   const popup = await openPopup(id, siteUrl);
   const signature = await evaluate(settings, `({
@@ -339,12 +524,23 @@ async function verify() {
   assert.equal(await evaluate(popup, 'document.querySelector("#protectionStatus").textContent'), language.active);
   assert.equal(await evaluate(popup, 'document.documentElement.lang'), language.tag);
   assert.equal(await evaluate(popup, 'document.querySelector("#startPicker").textContent'), localeMessages.pickerStart.message);
+  assert.equal(await evaluate(popup, 'document.querySelector("#reloadPage").textContent'), localeMessages.reloadPage.message);
+  assert.equal(await evaluate(popup, 'document.querySelector("#rememberPicker").textContent'), localeMessages.pickerRemember.message);
   if (locale !== 'es') {
     await send('Page.navigate', {url: 'http://' + phishingHost + ':' + port + '/'}, tab);
     const headline = 'document.querySelector("h1")?.textContent === ' + JSON.stringify(language.warning);
     await until(() => evaluate(tab, headline + ' && document.documentElement.lang === ' + JSON.stringify(language.tag)),
       'localización de la advertencia');
-    console.log(product, 'localiza Ajustes, popup y aviso de phishing en', language.tag);
+    await send('Page.navigate', {url: siteUrl}, tab);
+    await until(() => evaluate(tab, 'Boolean(document.querySelector("#manual-banner"))'), 'localización de diagnóstico');
+    const localized = await openPopup(id, siteUrl);
+    await evaluate(localized, 'document.querySelector("#troubleshooting").open = true; document.querySelector("#openReport").click(); true');
+    await until(() => evaluate(localized, 'document.querySelector("#reportDialog").open'), 'diagnóstico localizado visible');
+    const report = await evaluate(localized, 'document.querySelector("#reportPreview").value');
+    assert.ok(report.includes(localeMessages.reportBlocked.message.split(" · ")[0]));
+    assert.ok(report.includes(localeMessages.reportManualHidden.message.split(" · ")[0]));
+    assert.ok(!report.includes(fixtureHost));
+    console.log(product, 'localiza Ajustes, popup, diagnóstico y aviso de phishing en', language.tag);
     return;
   }
   assert.equal(await evaluate(popup, 'document.querySelector("#protectionStatus").textContent'), 'Activa');
@@ -371,7 +567,10 @@ async function verify() {
   await evaluate(popup, 'document.querySelector("#refresh").click()');
   await until(() => evaluate(popup, '!document.querySelector("#blockCountStale").hidden && !document.querySelector("#refresh").disabled'), 'último recuento cuando falla Chromium');
   assert.equal(await evaluate(popup, 'document.querySelector("#trackersBlocked").textContent'), '2');
-  await evaluate(workerSession, 'chrome.declarativeNetRequest.getMatchedRules = globalThis.originalGetMatchedRules; true');
+  await evaluate(workerSession, `chrome.declarativeNetRequest.getMatchedRules = async (...args) => {
+    try { return await globalThis.originalGetMatchedRules(...args); }
+    catch (error) { globalThis.lastMatchedRulesError = error.message; throw error; }
+  }; true`);
   const activeSite = await evaluate(settings, `(async () => {
     const tab = (await chrome.tabs.query({})).find(tab => tab.url === ${JSON.stringify(siteUrl)});
     const {documentId} = await chrome.webNavigation.getFrame({tabId: tab.id, frameId: 0});
@@ -475,7 +674,10 @@ async function verify() {
   await send('Page.navigate', {url: cleanUrl}, tab);
   await until(() => evaluate(tab, 'location.href === ' + JSON.stringify(cleanUrl)), 'documento de control');
   const cleanPopup = await openPopup(id, cleanUrl);
-  assert.equal(await evaluate(cleanPopup, 'document.querySelector("#trackersBlocked").textContent'), '0');
+  await until(() => evaluate(cleanPopup, 'document.querySelector("#currentSite").textContent === ' +
+    JSON.stringify(fixtureHost) + ' && !document.querySelector("#refresh").disabled'), 'snapshot del documento limpio');
+  assert.equal(await evaluate(cleanPopup, 'document.querySelector("#trackersBlocked").textContent'), '0',
+    await evaluate(workerSession, 'globalThis.lastMatchedRulesError'));
   await evaluate(cleanPopup, 'document.querySelector("#sitePause").click()');
   await until(() => evaluate(cleanPopup, 'document.querySelector("#protectionStatus").textContent === "En pausa en este sitio" && !document.querySelector("#phishingActive").hidden'), 'pausa por sitio visible');
 
@@ -591,10 +793,16 @@ async function verify() {
   await until(() => evaluate(cookiePopup, 'document.querySelectorAll("#cookiesList li").length === 2'), 'borrado de una sola ruta');
   assert.doesNotMatch(await evaluate(cookiePopup, 'document.querySelector("#cookiesList").textContent'), /localhost\/cookies/);
   assert.match(await evaluate(cookiePopup, 'document.querySelector("#cookiesList").textContent'), /qa_same/);
-  await evaluate(cookiePopup, 'document.querySelector("#clearAllCookies").click(); document.querySelector(\'button[value="delete"]\').click(); true');
-  await until(() => evaluate(cookiePopup, 'document.querySelector("#notice").textContent.includes("Cookies eliminadas") || document.querySelector("#notice").textContent.includes("Se eliminó")'), 'respuesta de borrado total');
-  const cookieReport = await evaluate(cookiePopup, '({remaining: document.querySelector("#cookiesList").textContent, notice: document.querySelector("#notice").textContent})');
-  assert.deepEqual(cookieReport, {remaining: '', notice: 'Cookies eliminadas: 2.'}, 'borrado total con cookie particionada');
+  await until(() => evaluate(cookiePopup, '!document.querySelector("#clearAllCookies").disabled && document.querySelector("#notice").textContent === "Se eliminó 1 cookie."'), 'borrado individual finalizado');
+  await evaluate(cookiePopup, 'document.querySelector("#clearAllCookies").click(); true');
+  await until(() => evaluate(cookiePopup, 'document.querySelector("#confirmCookies").open'), 'diálogo de borrado total');
+  await evaluate(cookiePopup, `document.querySelector('#confirmCookies button[value="delete"]').click(); true`);
+  const cookieReportState = '({remaining: document.querySelector("#cookiesList").textContent, notice: document.querySelector("#notice").textContent})';
+  await until(() => evaluate(cookiePopup, 'document.querySelectorAll("#cookiesList li").length === 0 && !document.querySelector("#refresh").disabled'), 'respuesta de borrado total').catch(async error => {
+    throw new Error(error.message + ' · ' + JSON.stringify(await evaluate(cookiePopup, cookieReportState)));
+  });
+  assert.deepEqual(await evaluate(cookiePopup, cookieReportState),
+    {remaining: '', notice: 'Cookies eliminadas: 2.'}, 'borrado total con cookie particionada');
   const remainingCookie = await evaluate(settings, 'chrome.cookies.get(' + JSON.stringify({
     url: otherCookie.url, name: otherCookie.name, partitionKey: otherPartition,
   }) + ')');
@@ -632,10 +840,22 @@ async function verify() {
       'página de prueba de niveles');
     return evaluate(session, 'window.levelResources');
   };
+  const videoCheck = async level => {
+    await send('Page.navigate', { url: siteUrl + 'video' }, tab);
+    const video = 'document.querySelector("video")';
+    await until(() => evaluate(tab, video + '?.readyState >= 2'), 'vídeo local cargado en ' + level);
+    await evaluate(tab, video + '.play().then(() => true)');
+    await until(() => evaluate(tab, video + '.currentTime >= 0.2'), 'vídeo local reproduce en ' + level);
+    await evaluate(tab, video + '.currentTime = 3; true');
+    await until(() => evaluate(tab, '!' + video + '.seeking && ' + video + '.currentTime >= 3.1'), 'vídeo local salta y continúa en ' + level);
+    assert.equal(await evaluate(tab, video + '.error === null'), true);
+  };
   assert.equal(await evaluate(settings, 'document.querySelector("#privacyLevel").value'), 'moderate');
+  await videoCheck("moderate");
   assert.deepEqual(await levels(), [true, true, true, true, false, false]);
   assert.equal(await evaluate(tab, 'window.extraTracking'), true);
   await changeLevel('medium');
+  await videoCheck('medium');
   assert.deepEqual(await levels(), [true, true, true, false, false, false]);
   assert.equal(await evaluate(tab, 'window.extraTracking'), false);
   for (const [path, result] of [
@@ -663,6 +883,7 @@ async function verify() {
   console.log(product, 'Moderada conserva la base. Media añade telemetría y limpia enlaces sin tocar controles sensibles');
 
   await changeLevel('severe');
+  await videoCheck('severe');
   assert.deepEqual(await levels(), [true, false, false, false, false, false]);
   const strictPopup = await openPopup(id, profilesUrl);
   assert.equal(await evaluate(strictPopup, 'document.querySelector("#currentLevel").textContent'), 'Nivel · Severa');
@@ -716,7 +937,7 @@ async function verify() {
     'document.querySelector("#openReport").click(); true');
   await until(() => evaluate(diagnostics, 'document.querySelector("#reportDialog").open'), 'diálogo de diagnóstico');
   const report = () => evaluate(diagnostics, 'document.querySelector("#reportPreview").value');
-  assert.match(await report(), /CapiGuard 1\.4\.4/);
+  assert.ok((await report()).includes("CapiGuard " + version));
   assert.match(await report(), /AdGuard Tracking Protection · 20/);
   assert.ok(!(await report()).includes(fixtureHost) && !(await report()).includes('product=one'));
   await evaluate(diagnostics, 'document.querySelector("#reportIncludeDomain").click(); true');
@@ -743,9 +964,9 @@ async function verify() {
 
   await send('Page.navigate', {url: siteUrl}, tab);
   await until(() => evaluate(tab, 'Boolean(document.querySelector("#manual-banner"))'), 'elemento para selección manual');
-  const startPicker = async () => {
+  const startPicker = async (button = 'startPicker') => {
     const pickerPopup = await openPopup(id, siteUrl);
-    await evaluate(pickerPopup, 'document.querySelector("#startPicker").click(); true');
+    await evaluate(pickerPopup, 'document.getElementById(' + JSON.stringify(button) + ').click(); true');
     await until(() => evaluate(tab, 'Boolean(document.querySelector("html > div"))'), 'selector visual activado');
   };
   await startPicker();
@@ -773,6 +994,58 @@ async function verify() {
   await send('Page.reload', {}, tab);
   await until(() => evaluate(tab, 'document.querySelector("#manual-banner") && getComputedStyle(document.querySelector("#manual-banner")).display === "block"'), 'la recarga descarta la selección temporal');
   console.log(product, 'agrupa rastreadores, oculta con ratón y teclado y restaura sin seguir enlaces');
+
+  const bannerDisplay = 'getComputedStyle(document.querySelector("#manual-banner")).display';
+  const enter = () => send('Input.dispatchKeyEvent',
+    { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 }, tab);
+  await startPicker('rememberPicker');
+  await evaluate(tab, 'document.querySelector("#manual-banner").focus(); true');
+  await enter();
+  assert.equal(await evaluate(tab, bannerDisplay), 'block', 'la vista previa conserva el elemento');
+  const confirmation = await until(async () => {
+    const { root } = await send('DOM.getDocument', { depth: -1, pierce: true }, tab);
+    function search(node) {
+      const children = [...(node.children ?? []), ...(node.shadowRoots ?? [])];
+      if (node.localName === 'button' && children.some(child => child.nodeValue === localeMessages.pickerSaveConfirm.message)) return node;
+      for (const child of children) {
+        const match = search(child);
+        if (match) return match;
+      }
+      return null;
+    }
+    return search(root);
+  }, 'botón Guardar y ocultar en la vista previa');
+  const { model } = await send('DOM.getBoxModel', { nodeId: confirmation.nodeId }, tab);
+  const [left, top, right, , , bottom] = model.content;
+  const confirmPoint = {x: (left + right) / 2, y: (top + bottom) / 2};
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...confirmPoint }, tab);
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...confirmPoint }, tab);
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...confirmPoint }, tab);
+  await until(() => evaluate(tab, bannerDisplay + ' === "none"'), 'la confirmación guarda y oculta');
+  await send('Page.reload', {}, tab);
+  await until(() => evaluate(tab, 'document.querySelector("#manual-banner") && ' + bannerDisplay + ' === "none"'), 'el guardado persiste al recargar');
+  await evaluate(tab, 'const duplicate = document.querySelector("#manual-banner").cloneNode(); document.body.append(duplicate); true');
+  await until(() => evaluate(tab, bannerDisplay + ' !== "none"'), 'una coincidencia ambigua restaura el elemento');
+  await evaluate(tab, 'document.querySelectorAll("#manual-banner")[1].remove(); true');
+  await until(() => evaluate(tab, bannerDisplay + ' === "none"'), 'la coincidencia única se aplica de nuevo');
+  const savedPopup = await openPopup(id, siteUrl);
+  assert.match(await evaluate(savedPopup, 'document.querySelector("#savedElementList").textContent'), /a#manual-banner/);
+  await evaluate(savedPopup, 'document.querySelector("#sitePause").click(); true');
+  await until(() => evaluate(tab, bannerDisplay + ' !== "none"'), 'la pausa muestra el elemento guardado');
+  await evaluate(savedPopup, 'document.querySelector("#sitePause").click(); true');
+  await until(() => evaluate(tab, bannerDisplay + ' === "none"'), 'reanudar vuelve a aplicar el guardado');
+  await send('Page.navigate', {url: `http://${fixtureSubdomain}:${port}/`}, tab);
+  await until(() => evaluate(tab, 'location.hostname === ' + JSON.stringify(fixtureSubdomain) +
+    ' && !!document.querySelector("#manual-banner")'), 'página en subdominio');
+  assert.notEqual(await evaluate(tab, bannerDisplay), 'none', 'el selector guardado se limita al host exacto');
+  await send('Page.navigate', {url: siteUrl}, tab);
+  await until(() => evaluate(tab, 'location.hostname === ' + JSON.stringify(fixtureHost) +
+    ' && !!document.querySelector("#manual-banner") && ' + bannerDisplay + ' === "none"'), 'guardado al volver al dominio');
+  const forgetPopup = await openPopup(id, siteUrl);
+  await evaluate(forgetPopup, 'document.querySelector("#savedElementList button").click(); true');
+  await until(() => evaluate(tab, bannerDisplay + ' !== "none"'), 'restauración individual');
+  assert.deepEqual(await evaluate(settings, 'chrome.storage.local.get("savedElements").then(x => x.savedElements)'), {});
+  console.log(product, 'guarda un elemento con vista previa, protege coincidencias ambiguas y permite restaurarlo');
 
   const languageSelect = 'document.querySelector("#interfaceLanguage")';
   assert.equal(await evaluate(settings, languageSelect + '.value'), 'auto');

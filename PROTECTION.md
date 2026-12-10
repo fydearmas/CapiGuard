@@ -1,4 +1,4 @@
-# Privacidad y permisos de CapiGuard 1.4.4
+# Privacidad y permisos de CapiGuard 1.4.5
 
 **Español** · [English](PROTECTION.en.md) · [Português (Brasil)](PROTECTION.pt-BR.md)
 
@@ -28,6 +28,6 @@ El uso de información obtenido mediante las APIs del navegador sigue los requis
 
 Para consultas sobre privacidad, contacta con el desarrollador a través de su [sitio web](https://frankdearmas.dev/).
 
-El botón de diagnóstico genera una vista previa local con la versión, el nivel, el estado de protección y las fechas de las listas. El dominio se añade solo al marcar la casilla. El informe no contiene cookies, historial ni URLs completas. Abrir GitHub muestra un formulario vacío. **Copiar enlace limpio** escribe el enlace en el portapapeles solo cuando lo solicitas.
+El diagnóstico genera una vista previa local con la versión, el nivel, el estado de protección, recuentos por lista, elementos ocultados manualmente, señales detectadas y fechas de los filtros. El dominio se añade solo al marcar la casilla. El informe no contiene cookies, historial ni URLs completas. Abrir GitHub muestra un formulario vacío. **Copiar enlace limpio** escribe el enlace en el portapapeles solo cuando lo solicitas.
 
-El selector de elementos funciona en la página principal y guarda la ocultación en esa pestaña hasta que recargas, pausas el filtrado o restauras los elementos. La extensión no transmite tu selección.
+El selector funciona en el documento principal. La ocultación temporal se pierde al recargar. Si confirmas que quieres guardar una selección, CapiGuard conserva en el dispositivo el dominio exacto y un selector de etiqueta e ID o clase. Puedes quitar cada selección desde Actividad.

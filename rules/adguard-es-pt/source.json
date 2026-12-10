@@ -1,7 +1,7 @@
 {
   "url": "https://filters.adtidy.org/extension/chromium/filters/9.txt",
-  "version": "2.0.36.61",
-  "revisionUtc": "2026-12-04T13:09:04.000Z",
-  "sha256": "b3400c220ca4a4c170f2cabf202b46192039241ed0229da44adc725a10076967",
+  "version": "2.0.36.66",
+  "revisionUtc": "2026-12-08T06:12:22.000Z",
+  "sha256": "8c35465fc62cafdf537f338518e599bd6e93599dd78adaef3f7473e35621d1cf",
   "license": "https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE"
 }

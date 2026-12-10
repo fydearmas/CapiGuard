@@ -91,3 +91,11 @@ Na comparação local de 5 de dezembro de 2026 (Chrome e Edge 158), o CapiGuard 
 A avaliação da [EasyList Cookie List](https://easylist.to/) gerou 17.620 entradas cosméticas por domínio com o compilador atual. A integração fica para depois porque ocultar o aviso pode deixar a escolha sem registro no gerenciador de consentimento.
 
 O teste de navegador verifica o cancelamento com Esc, a seleção sem seguir o link e a restauração sem recarregar.
+
+## Verificações de regressão da versão 1.4.5
+
+1. Em **Atividade**, selecione um elemento com ID ou classe únicos para salvá-lo. Confira que ele permanece visível na prévia, confirme, recarregue e confira que foi ocultado. Em outro domínio ou subdomínio ele deve permanecer visível. Pause e retome para suspender e reaplicar a regra. Restaure apenas esse elemento.
+
+2. Clique em **Recarregar página** no painel. A janela de atividade deve permanecer aberta, apresentar zero nos contadores da página e atualizar a contagem conforme chegam solicitações e elementos do novo documento. Os cookies anteriores devem continuar disponíveis.
+
+3. Reproduza o vídeo local de teste e avance para o terceiro segundo nos níveis Moderada, Média e Rigorosa. A reprodução deve continuar. Abra o diagnóstico nos três idiomas e verifique as contagens, os sinais e o domínio opcional.

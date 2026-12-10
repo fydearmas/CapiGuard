@@ -32,6 +32,8 @@ const visitPause = byId("visitPause");
 const visitResume = byId("visitResume");
 const bulk = byId("clearAllCookies");
 const refresh = byId("refresh");
+const reloadPage = byId("reloadPage");
+const reloadStatus = byId("reloadStatus");
 const confirmCookies = byId("confirmCookies");
 const siteLevel = byId("siteLevel");
 const copyCleanLink = byId("copyCleanLink");
@@ -44,6 +46,9 @@ const listMetadata = [
   ["PhishDestroy", "reputation/source.json", "snapshotDate"],
   ["AdGuard Tracking Protection", "rules/adguard-tracking/source.json", "revisionUtc"]
 ];
+const launch = new URLSearchParams(location.search);
+const liveWindow = launch.has("tab");
+if (liveWindow) document.body.dataset.live = "";
 let snapshot;
 let busy = false;
 
@@ -62,10 +67,12 @@ async function request(action, fields = {}) {
 
 function updateButtons() {
   refresh.disabled = busy;
+  reloadPage.disabled = busy || !snapshot?.site;
   siteLevel.disabled = busy || !snapshot?.site;
   copyCleanLink.disabled = busy;
   byId("openReport").disabled = busy;
   byId("startPicker").disabled = busy;
+  byId("rememberPicker").disabled = busy;
   byId("restorePicker").disabled = busy;
   sitePause.disabled = busy;
   siteResumeReload.disabled = busy;
@@ -74,7 +81,7 @@ function updateButtons() {
   bulk.disabled = busy || !snapshot?.site?.cookies?.length;
   resourceDomain.disabled = busy;
   byId("allowResource").disabled = busy;
-  for (const button of document.querySelectorAll("#cookiesList button, #allowedResources button")) button.disabled = busy;
+  for (const button of document.querySelectorAll("#cookiesList button, #allowedResources button, #savedElementList button")) button.disabled = busy;
 }
 
 function createRow(title, subtitle) {
@@ -90,11 +97,41 @@ function createRow(title, subtitle) {
   return item;
 }
 
-function render(response) {
+const countAnimations = new Map();
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function showCount(element, value, animate = false) {
+  const running = countAnimations.get(element);
+  if (animate && running?.target === value) return;
+  if (running) {
+    cancelAnimationFrame(running.frame);
+    countAnimations.delete(element);
+  }
+  const start = /^\d+$/.test(element.textContent) ? Number(element.textContent) : null;
+  if (!animate || reducedMotion.matches || start === null || !Number.isInteger(value) || value <= start) {
+    if (element.textContent !== String(value)) element.textContent = value;
+    return;
+  }
+  const animation = { target: value, frame: 0 };
+  const started = performance.now();
+  const duration = Math.min(550, 180 + (value - start) * 18);
+  const step = (now) => {
+    const progress = Math.max(0, Math.min(1, (now - started) / duration));
+    const displayed = String(start + Math.floor((value - start) * progress));
+    if (element.textContent !== displayed) element.textContent = displayed;
+    if (progress < 1) animation.frame = requestAnimationFrame(step);
+    else countAnimations.delete(element);
+  };
+  countAnimations.set(element, animation);
+  animation.frame = requestAnimationFrame(step);
+}
+
+function render(response, animateCounts = false) {
   snapshot = response;
   const { site, protection } = response;
   byId("currentSite").textContent = site?.host || message("noActivePage");
   byId("siteDetails").hidden = !site;
+  reloadPage.hidden = !site;
   sitePause.hidden = !site || !protection.enabled || site.visitPaused;
   siteResumeReload.hidden = sitePause.hidden || !site?.pause;
   visitResume.hidden = !protection.enabled || !site?.visitPaused || Boolean(site.pause);
@@ -127,14 +164,14 @@ function render(response) {
   sitePause.textContent = site.pause && site.pause !== site.host ? message("resumeDomain", site.pause)
     : site.pause ? message("resumeSite") : message("sitePause");
   const blocked = byId("trackersBlocked");
-  blocked.textContent = site.blocked ?? message("noData");
+  showCount(blocked, site.blocked ?? message("noData"), animateCounts);
   blocked.parentElement.toggleAttribute("data-unavailable", site.blocked === null);
   byId("blockCountStale").hidden = !site.blockCountStale;
   blocked.title = site.blocked === null ? message("noDataHelp")
     : site.blockCountStale ? message("staleDataHelp") : "";
-  byId("trackersDetected").textContent = site.detections.length;
-  byId("elementsHidden").textContent = site.hidden;
-  byId("cookiesCount").textContent = site.cookies?.length ?? "—";
+  showCount(byId("trackersDetected"), site.detections.length, animateCounts);
+  showCount(byId("elementsHidden"), site.hidden, animateCounts);
+  showCount(byId("cookiesCount"), site.cookies?.length ?? "—", animateCounts);
 
   byId("activityExplanation").textContent = site.filtering
     ? message("activityHelp")
@@ -179,8 +216,24 @@ function render(response) {
     section.append(heading, rows);
     return section;
   }));
-  byId("restorePicker").hidden = !site.manualHidden;
-  byId("restorePicker").textContent = message("pickerRestore", String(site.manualHidden));
+  byId("restorePicker").hidden = !site.temporaryHidden;
+  byId("restorePicker").textContent = message("pickerRestore", String(site.temporaryHidden));
+  byId("savedElementSection").hidden = !site.savedElements.length;
+  byId("savedElementList").replaceChildren(...site.savedElements.map(id => {
+    const row = createRow(id, "");
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "button quiet";
+    remove.textContent = message("pickerForget");
+    remove.setAttribute("aria-label", message("pickerForgetRule", id));
+    remove.addEventListener("click", () => void operate(async () => {
+      await request("popup:forgetElement", { expected: currentDocument(), id });
+      await load();
+      byId("tabActivity").focus();
+    }));
+    row.append(remove);
+    return row;
+  }));
 
   byId("cookieEmpty").hidden = Boolean(site.cookies?.length);
   byId("cookieEmpty").textContent = site.cookies ? message("noCookies") : message("cookiesUnavailable");
@@ -221,8 +274,79 @@ async function updateResourceException(domain, allow) {
   status(byId("notice"), message("reloadToApply"));
 }
 
-async function load() {
-  render(await request("popup:get"));
+async function load(cached = false) {
+  render(await request("popup:get", { cached }));
+}
+
+function resetPageActivity() {
+  for (const id of ["trackersBlocked", "trackersDetected", "elementsHidden"]) showCount(byId(id), 0);
+  byId("trackersBlocked").parentElement.removeAttribute("data-unavailable");
+  byId("trackersBlocked").title = "";
+  byId("blockCountStale").hidden = true;
+  byId("blockSources").hidden = true;
+  showCount(byId("cookiesCount"), "—");
+  byId("cookiesList").replaceChildren();
+  byId("cookieEmpty").hidden = true;
+  byId("trackerList").replaceChildren();
+  byId("trackerEmpty").hidden = true;
+}
+
+async function reloadCurrentPage(mode = "page") {
+  const expected = currentDocument();
+  if (!liveWindow) return request("popup:openReloadWindow", { expected, mode });
+  await showReloadProgress(expected, mode);
+}
+
+async function showReloadProgress(expected, mode) {
+  const before = snapshot;
+  const resetAt = performance.now();
+  resetPageActivity();
+  byId("siteDetails").hidden = false;
+  reloadStatus.hidden = false;
+  reloadStatus.textContent = message("reloadCollecting");
+  try {
+    if (mode !== "observe") {
+      const { reloaded } = await request("popup:reload", { expected, mode });
+      if (!reloaded) {
+        await load();
+        status(byId("notice"), message("reloadToApply"));
+        return;
+      }
+    }
+    const deadline = performance.now() + 30_000;
+    let completeAt;
+    let sampled = false;
+    let nextSample = 0;
+    while (performance.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 350));
+      const now = performance.now();
+      if (now - resetAt < 600) continue;
+      const sample = now >= nextSample;
+      const progress = await request("popup:reloadProgress", { expected, sample });
+      if (progress.pending) continue;
+      if (sample) {
+        // Leave room in Chromium's matched-rules quota for subsequent reloads.
+        nextSample = now + (sampled ? 4000 : 1100);
+        sampled = true;
+      }
+      render(progress, true);
+      updateButtons();
+      if (!progress.site) return;
+      if (!progress.loading && completeAt === undefined) {
+        completeAt = now;
+      }
+      if (completeAt !== undefined && now - completeAt >= 8500 && sample) return;
+    }
+    if (snapshot === before || snapshot.site?.documentId === expected.documentId) throw new Error(message("reloadTimedOut"));
+  } catch (error) {
+    if (snapshot === before) {
+      if (before) render(before);
+      else await load(true).catch(() => { byId("siteDetails").hidden = true; });
+    }
+    throw error;
+  } finally {
+    reloadStatus.hidden = true;
+  }
 }
 
 async function operate(work) {
@@ -279,13 +403,19 @@ for (const tab of [activityTab, cookiesTab]) {
   });
 }
 
-byId("startPicker").addEventListener("click", () => void operate(async () => {
-  await request("popup:pickerStart", {
-    expected: currentDocument(),
-    labels: { help: message("pickerHelp"), cancel: message("cancel") }
-  });
-  window.close();
-}));
+for (const id of ["startPicker", "rememberPicker"]) {
+  byId(id).addEventListener("click", () => void operate(async () => {
+    const remember = id === "rememberPicker";
+    const labels = { help: message(remember ? "pickerRememberHelp" : "pickerHelp"), cancel: message("cancel") };
+    if (remember) Object.assign(labels, {
+      preview: message("pickerSavePreview", "$1"), confirm: message("pickerSaveConfirm"),
+      unavailable: message("pickerSaveUnavailable"), limit: message("pickerSaveLimit")
+    });
+    await request("popup:pickerStart", { expected: currentDocument(), labels, remember });
+    window.close();
+  }));
+}
+
 byId("restorePicker").addEventListener("click", () => void operate(async () => {
   await request("popup:pickerRestore", { expected: currentDocument() });
   byId("restorePicker").hidden = true;
@@ -329,6 +459,14 @@ function renderReport(response, dates) {
     "CapiGuard " + chrome.runtime.getManifest().version,
     message("currentLevel", message("level_" + site.level)),
     message("protection") + " · " + message(protectionStatus),
+    message("reportBlocked", String(site.blocked ?? message("noData"))) +
+      (site.blockCountStale ? " · " + message("lastCount") : ""),
+    ...Object.entries(listNames)
+      .filter(([id]) => site.blockSources && Object.hasOwn(site.blockSources, id))
+      .map(([id, name]) => "  " + name + " · " + site.blockSources[id]),
+    message("reportManualHidden", String(site.manualHidden)),
+    message("reportSignals", [...site.reputation.indicators.map(key => labels[key]),
+      ...site.detections.map(item => item.name)].filter(Boolean).join(" · ") || message("reportNoSignals")),
     ...dates.map(([name, date]) => name + " · " + date)
   ];
   if (reportDomain.checked) rows.push(message("reportDomain", site.host));
@@ -368,24 +506,15 @@ byId("copyReport").addEventListener("click", async () => {
 
 byId("openSettings").addEventListener("click", () => void chrome.runtime.openOptionsPage());
 refresh.addEventListener("click", () => void operate(load));
-for (const button of [sitePause, siteResumeReload]) {
-  button.addEventListener("click", () => void operate(async () => {
-    const { reloaded } = await request("popup:sitePause", {
-      paused: !snapshot.site.pause, reload: button === siteResumeReload, expected: currentDocument()
-    });
-    if (reloaded) {
-      window.close();
-      return;
-    }
-    await load();
-    status(byId("notice"), message("reloadToApply"));
-  }));
-}
+reloadPage.addEventListener("click", () => void operate(() => reloadCurrentPage()));
+sitePause.addEventListener("click", () => void operate(async () => {
+  await request("popup:sitePause", { paused: !snapshot.site.pause, expected: currentDocument() });
+  await load();
+  status(byId("notice"), message("reloadToApply"));
+}));
+siteResumeReload.addEventListener("click", () => void operate(() => reloadCurrentPage("site")));
 for (const button of [visitPause, visitResume]) {
-  button.addEventListener("click", () => void operate(async () => {
-    await request("popup:troubleshoot", { expected: currentDocument() });
-    window.close();
-  }));
+  button.addEventListener("click", () => void operate(() => reloadCurrentPage("visit")));
 }
 resourceForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -401,4 +530,19 @@ bulk.addEventListener("click", () => {
 confirmCookies.addEventListener("close", () => {
   if (confirmCookies.returnValue === "delete") void deleteCookies(null);
 });
-void operate(load);
+void operate(async () => {
+  const mode = liveWindow ? launch.get("reload") : null;
+  if (!mode) return load();
+  // Consume the initial command once. Refreshing this extension window must not reload the site again.
+  launch.delete("reload");
+  const url = new URL(location.href);
+  url.search = launch.toString();
+  history.replaceState(null, "", url);
+  if (mode === "observe") {
+    await showReloadProgress({ tabId: Number(launch.get("tab")), documentId: launch.get("document") }, mode);
+    return;
+  }
+  await load(true);
+  if (snapshot.site?.documentId !== launch.get("document")) throw new Error(message("errorPageChanged"));
+  await reloadCurrentPage(mode);
+});

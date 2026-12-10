@@ -2,6 +2,14 @@
 
 [Español](CHANGELOG.md) · **English** · [Português (Brasil)](CHANGELOG.pt-BR.md)
 
+## 1.4.5 · December 10, 2026
+
+- Adds **Reload page**. A separate window stays open and starts a new count for blocked requests, detections, and filtered elements.
+- Save a hidden element for an exact domain with preview, confirmation, and individual restore. An ambiguous selector leaves the elements visible.
+- Expands the local report with counts by list, manually hidden elements, and detected signals. It distinguishes zero, last known count, and unavailable data. The domain is optional.
+- Checks the ZIP in Chrome and Edge, including local video playback and seeking at all three protection levels. Store monitoring distinguishes drafts, review, and live versions and deduplicates notices.
+- Updates EasyList and EasyPrivacy to `6dd3da5bfc71` and PhishDestroy to `0c71114d1280` from December 10. AdGuard Spanish/Portuguese moves to `2.0.36.66` from December 8.
+
 ## 1.4.4 · December 6, 2026
 
 - Adds a temporary element picker with cancel and restore controls, and groups observed trackers by category.

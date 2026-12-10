@@ -2,6 +2,14 @@
 
 [Español](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Português (Brasil)**
 
+## 1.4.5 · 10 de dezembro de 2026
+
+- Adiciona **Recarregar página**. Uma janela de atividade fica aberta e reinicia os contadores de bloqueios, detecções e elementos filtrados para a nova página.
+- Salve um elemento oculto por domínio exato com prévia, confirmação e restauração individual. Uma seleção ambígua mantém os elementos visíveis.
+- O diagnóstico local exibe contagens por lista, elementos ocultados manualmente e sinais detectados. Distingue zero, última contagem e dados indisponíveis. O domínio é opcional.
+- Verifica o ZIP no Chrome e no Edge com reprodução e salto de tempo em um vídeo local nos três níveis. O acompanhamento das lojas diferencia rascunho, análise e publicação e evita avisos repetidos.
+- Atualiza EasyList e EasyPrivacy para `6dd3da5bfc71` e PhishDestroy para `0c71114d1280`, de 10 de dezembro. O AdGuard Espanhol/Português passa para `2.0.36.66`, de 8 de dezembro.
+
 ## 1.4.4 · 6 de dezembro de 2026
 
 - Adiciona um seletor temporário com controles para cancelar e restaurar e agrupa os rastreadores observados por categoria.

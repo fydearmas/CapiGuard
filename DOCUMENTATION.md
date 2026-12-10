@@ -13,17 +13,19 @@
 - **Filtro regional.** El conjunto `adguard_es_pt` viene empaquetado y desactivado. Ajustes conserva la preferencia con la protección en pausa y la reaplica al reanudar. El navegador evalúa las reglas de red y el worker entrega al script de página solo los selectores locales del dominio.
 - **Cookies.** El worker obtiene el almacén y la partición de la pestaña, limita el alcance al host actual y sus dominios aplicables y descarta los valores de las cookies al recibirlas. El panel recibe únicamente metadatos. El borrado expira cookies por su identidad de dominio, ruta, almacén y partición, y verifica cuántas siguen presentes.
 - **Reputación.** Las coincidencias de la lista local de PhishDestroy redirigen la navegación principal a un aviso con prioridad sobre la pausa por sitio. En páginas accesibles, la reputación y las señales de HTTPS, caracteres internacionales y similitud ortográfica con algunas marcas se pueden consultar en el panel. Las señales aisladas son informativas.
+- **Recarga desde el panel.** Abre una ventana de actividad independiente, vinculada a la pestaña original. Reinicia la presentación de bloqueos, detecciones y elementos filtrados. El worker devuelve datos del documento nuevo y limita las consultas de coincidencias durante la recarga. Los recuentos se actualizan con muestras reales. Si Chromium limita la consulta, se conserva la última muestra válida del documento y se identifica como tal. La recarga conserva las cookies y muestra su inventario actual cuando está disponible.
+- **Elementos guardados.** El selector temporal sigue disponible. La opción permanente guarda en `storage.local` un selector acotado por etiqueta e ID o clase y por dominio exacto. Comprueba que haya una coincidencia válida y única antes de aplicarla. La pausa suspende estas reglas. Se pueden restaurar por separado desde Actividad.
 
 ## Reglas y actualizaciones
 
-Revisiones incluidas en CapiGuard 1.4.4. Los metadatos enlazados indican la revisión completa, la fuente y su SHA-256.
+Revisiones incluidas en CapiGuard 1.4.5. Los metadatos enlazados indican la revisión completa, la fuente y su SHA-256.
 
 | Fuente | Revisión | Fecha de origen (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`90dc3cfa4a9f`](rules/easylist.lock.json) | 2026-12-06 |
-| PhishDestroy | [`29434617d7bd`](reputation/source.json) | 2026-12-06 |
+| EasyList + EasyPrivacy | [`6dd3da5bfc71`](rules/easylist.lock.json) | 2026-12-10 |
+| PhishDestroy | [`0c71114d1280`](reputation/source.json) | 2026-12-10 |
 | AdGuard Tracking Protection | [`2.1.17.16`](rules/adguard-tracking/source.json) | 2026-12-06 |
-| AdGuard Español/Portugués | [`2.0.36.61`](rules/adguard-es-pt/source.json) | 2026-12-04 |
+| AdGuard Español/Portugués | [`2.0.36.66`](rules/adguard-es-pt/source.json) | 2026-12-08 |
 
 El [filtro regional](rules/adguard-es-pt/README.md) se compila desde el texto oficial de AdGuard fijado con versión, fecha y SHA-256. El ZIP contiene la fuente, sus avisos y los scripts que permiten reproducir esa adaptación.
 

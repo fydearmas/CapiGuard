@@ -13,17 +13,19 @@
 - **Filtro regional.** O conjunto `adguard_es_pt` vem desativado. A extensão guarda a preferência durante a pausa e a reaplica ao retomar a proteção. O Chromium avalia as regras de rede. O worker fornece ao script de conteúdo os seletores visuais do domínio.
 - **Cookies.** O worker identifica o armazenamento e a partição da aba, limita o acesso ao host atual e aos domínios superiores aplicáveis e descarta os valores dos cookies assim que os recebe. O painel recebe apenas metadados. Ao excluir, expira os cookies por domínio, caminho, armazenamento e partição e verifica quantos restaram.
 - **Reputação.** Uma correspondência na lista local do PhishDestroy redireciona a navegação principal para um alerta com prioridade sobre a pausa por site. O painel exibe a avaliação de reputação e sinais sobre HTTPS, caracteres internacionais e domínios semelhantes aos de marcas. Sinais isolados são informativos.
+- **Recarga pelo painel.** Abre uma janela de atividade separada vinculada à aba original. Reinicia a exibição dos contadores de bloqueios, detecções e elementos filtrados. O worker responde com dados do novo documento e limita as consultas durante a recarga. As contagens usam amostras reais. Se o Chromium limitar a consulta, o painel identifica a última contagem disponível para o documento. Os cookies são preservados e o painel mostra o inventário assim que estiver disponível.
+- **Elementos salvos.** A seleção temporária continua disponível. A opção de salvar mantém um seletor restrito por tag e ID ou classe em `storage.local` para o domínio exato. A regra é aplicada somente quando há uma correspondência válida e única. A pausa suspende essas regras. Restaure-as individualmente em Atividade.
 
 ## Regras e atualizações
 
-Revisões incluídas no CapiGuard 1.4.4. Os metadados nos links registram a revisão completa, a fonte e seu SHA-256.
+Revisões incluídas no CapiGuard 1.4.5. Os metadados nos links registram a revisão completa, a fonte e seu SHA-256.
 
 | Fonte | Revisão | Data da fonte (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`90dc3cfa4a9f`](rules/easylist.lock.json) | 2026-12-06 |
-| PhishDestroy | [`29434617d7bd`](reputation/source.json) | 2026-12-06 |
+| EasyList + EasyPrivacy | [`6dd3da5bfc71`](rules/easylist.lock.json) | 2026-12-10 |
+| PhishDestroy | [`0c71114d1280`](reputation/source.json) | 2026-12-10 |
 | AdGuard Tracking Protection | [`2.1.17.16`](rules/adguard-tracking/source.json) | 2026-12-06 |
-| AdGuard Espanhol/Português | [`2.0.36.61`](rules/adguard-es-pt/source.json) | 2026-12-04 |
+| AdGuard Espanhol/Português | [`2.0.36.66`](rules/adguard-es-pt/source.json) | 2026-12-08 |
 
 O [filtro regional](rules/adguard-es-pt/README.pt-BR.md) é compilado a partir do texto oficial do AdGuard, fixado por versão, data e SHA-256. O ZIP contém a fonte, os avisos e os scripts de compilação reproduzível.
 

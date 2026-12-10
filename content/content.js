@@ -122,7 +122,8 @@
     }
   }
 
-  function setPolicy(nextEnabled, nextSelectors = []) {
+  function setPolicy(nextEnabled, nextSelectors = [], savedRules = []) {
+    if (nextEnabled) picker.setSaved(savedRules);
     const changed = nextSelectors.length !== regionalSelectors.length ||
       nextSelectors.some((selector, index) => selector !== regionalSelectors[index]);
     if (enabled === nextEnabled && !changed) return;
@@ -131,7 +132,7 @@
     regionalSelectors = nextSelectors;
     enabled = nextEnabled;
     if (enabled) start();
-    else picker.restore();
+    else picker.clear();
   }
 
   function queueRoot(root) {
@@ -227,6 +228,7 @@
       eachMatch(root, SOURCE_ELEMENTS, inspectSource);
       if (cosmeticSelector) eachMatch(root, cosmeticSelector, inspectCosmetic);
     }
+    picker.rescanSaved();
     youtube?.skipAdIfAvailable();
     reportActivity();
   }
@@ -234,16 +236,18 @@
   function reportActivity() {
     if (!enabled) return;
     const hidden = filteredElements.size;
-    const manualHidden = picker.count();
+    const { total: manualHidden, temporary: temporaryHidden } = picker.count();
     if (lastReport?.hidden === hidden && lastReport.manualHidden === manualHidden &&
+        lastReport.temporaryHidden === temporaryHidden &&
         lastReport.detectionRevision === detectionRevision) return;
     const report = {
       action: "content:report",
       detections: [...detections.values()],
       hidden,
       manualHidden,
+      temporaryHidden,
     };
-    lastReport = { hidden, manualHidden, detectionRevision };
+    lastReport = { hidden, manualHidden, temporaryHidden, detectionRevision };
     chrome.runtime.sendMessage(report).catch(() => {});
   }
 
@@ -251,7 +255,7 @@
     const revision = ++policyRevision;
     chrome.runtime.sendMessage({ action: "content:getPolicy" }).then((policy) => {
       if (revision !== policyRevision || !policy?.ok || typeof policy.enabled !== "boolean") return;
-      setPolicy(policy.enabled, policy.regionalSelectors);
+      setPolicy(policy.enabled, policy.regionalSelectors, policy.savedRules);
       if (enabled) {
         lastReport = undefined;
         queueRoot(document);
@@ -263,7 +267,8 @@
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (sender.id !== chrome.runtime.id) return;
     if (message?.action === "content:pickerStart") {
-      const errorKey = enabled ? picker.start(message.labels, reportActivity) : "pickerUnavailable";
+      const save = message.remember ? rule => chrome.runtime.sendMessage({ action: "content:saveElement", rule }) : null;
+      const errorKey = enabled ? picker.start(message.labels, reportActivity, save) : "pickerUnavailable";
       reply(errorKey ? { errorKey } : { ok: true });
       return;
     }
@@ -275,7 +280,8 @@
     }
     if (message?.action !== "content:policy" || typeof message.enabled !== "boolean") return;
     policyRevision += 1;
-    setPolicy(message.enabled, message.regionalSelectors);
+    setPolicy(message.enabled, message.regionalSelectors, message.savedRules);
+    reportActivity();
   });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) refreshPolicy();

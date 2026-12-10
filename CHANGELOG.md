@@ -6,6 +6,14 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
 
+## [1.4.5] - 2026-12-10
+
+- Añade **Recargar página** al panel. La actividad se abre en una ventana que permanece visible. Los recuentos de bloqueos, detecciones y elementos filtrados se reinician para la nueva página.
+- Permite guardar un elemento oculto por dominio exacto, con vista previa, confirmación y restauración individual. Si el selector coincide con varios elementos, todos quedan visibles.
+- Amplía el diagnóstico local con recuentos por lista, elementos ocultos manualmente y señales detectadas. Distingue cero, último recuento y datos pendientes. El dominio es opcional.
+- Verifica el ZIP en Chrome y Edge, con vídeo local y salto de tiempo en los tres niveles. El seguimiento de tiendas distingue borrador, revisión y versión pública y evita avisos repetidos.
+- Actualiza EasyList y EasyPrivacy a `6dd3da5bfc71` y PhishDestroy a `0c71114d1280` del 10 de diciembre. AdGuard Español/Portugués pasa a `2.0.36.66` del 8 de diciembre.
+
 ## [1.4.4] - 2026-12-06
 
 - Añade un selector de elementos temporal con cancelación y restauración, y agrupa los rastreadores observados por categoría.

@@ -12,7 +12,7 @@ EXTENSION = {
     "manifest.json", "LICENSE",
     *(f"_locales/{locale}/messages.json" for locale in ("es", "en", "pt_BR")),
     "background/service-worker.js", "background/protection.js", "background/level-rules.js",
-    "background/reputation.js", "background/site-cookies.js",
+    "background/reputation.js", "background/site-cookies.js", "background/saved-elements.js",
     "popup/popup.html", "popup/popup.js", "popup/popup.css", "popup/theme.css",
     "options/options.html", "options/options.js", "options/options.css",
     "content/content.js", "content/youtube-adblocker.js",

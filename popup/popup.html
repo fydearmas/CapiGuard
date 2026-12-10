@@ -25,9 +25,11 @@
         <button id="sitePause" data-i18n="sitePause" class="button primary" hidden>Pausar en este sitio</button>
         <button id="siteResumeReload" data-i18n="resumeReload" class="button quiet" hidden>Reanudar y recargar</button>
         <button id="visitResume" data-i18n="resumeReload" class="button primary" hidden>Reanudar y recargar</button>
+        <button id="reloadPage" type="button" class="button quiet" data-i18n="reloadPage" hidden>Recargar página</button>
         <button id="refresh" data-i18n="refresh" class="button quiet">Actualizar</button>
         <button id="copyCleanLink" data-i18n="copyCleanLink" class="button quiet" hidden>Copiar enlace limpio</button>
       </div>
+      <p id="reloadStatus" class="muted" role="status" hidden></p>
       <input id="cleanLinkFallback" type="text" readonly hidden
         aria-label="Enlace limpio" data-i18n-aria-label="cleanLinkPreview">
       <details id="troubleshooting" class="troubleshooting" hidden>
@@ -95,8 +97,13 @@
         <div id="trackerList" class="tracker-groups"></div>
         <div id="elementActions" class="site-actions" hidden>
           <button id="startPicker" type="button" data-i18n="pickerStart" class="button quiet">Ocultar un elemento</button>
+          <button id="rememberPicker" type="button" data-i18n="pickerRemember" class="button quiet">Guardar elemento oculto</button>
           <button id="restorePicker" type="button" class="button quiet" hidden></button>
         </div>
+        <section id="savedElementSection" hidden>
+          <h3 data-i18n="pickerSaved">Elementos guardados</h3>
+          <ul id="savedElementList" class="data-list"></ul>
+        </section>
       </section>
       <section id="cookiesPanel" role="tabpanel" tabindex="0" aria-labelledby="tabCookies" hidden>
         <div class="panel-heading">

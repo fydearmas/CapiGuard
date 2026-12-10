@@ -10,7 +10,7 @@ npm run build
 
 The command bundles the code and compiled lists. It creates a ZIP and SHA-256 checksum file in **dist/**. Build output is reproducible without modifying the source.
 
-The archive is named `capiguard-v<version>.zip` and the checksum file is named `capiguard-v<version>-SHA256SUMS.txt`. See the [revisions bundled with 1.4.4](DOCUMENTATION.en.md#rules-and-updates).
+The archive is named `capiguard-v<version>.zip` and the checksum file is named `capiguard-v<version>-SHA256SUMS.txt`. See the [revisions bundled with 1.4.5](DOCUMENTATION.en.md#rules-and-updates).
 
 To install a development build, extract the ZIP and load the unpacked directory. Distribute the complete ZIP to the stores and keep the checksum with it. The package includes licenses and attribution. It also contains the regional filter source and the scripts needed to reproduce that adaptation.
 
@@ -25,3 +25,5 @@ This runs unit tests and checks that the regional filter can be rebuilt from the
 See the [test matrix](TEST_PAGES.en.md), [third-party notices](rules/THIRD_PARTY_NOTICES.en.md), [technical documentation](DOCUMENTATION.en.md), and [store submission guide](packaging/store/LISTING.en.md).
 
 The browser suite also verifies per-site levels, mixed-query cleaning, payment and sign-in paths, and reports with the domain omitted by default.
+
+The browser suite uses a [local WebM video](tests/fixtures/seek.webm) in Chrome and Edge. It checks playback and seeking at all three levels, saved elements and individual restore, reload in a persistent window with real counts, and the local report in all three languages.

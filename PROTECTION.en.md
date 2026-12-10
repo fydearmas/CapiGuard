@@ -1,4 +1,4 @@
-# CapiGuard 1.4.4 privacy and permissions
+# CapiGuard 1.4.5 privacy and permissions
 
 [Español](PROTECTION.md) · **English** · [Português (Brasil)](PROTECTION.pt-BR.md)
 
@@ -28,6 +28,6 @@ Use of information received through browser APIs adheres to the applicable Chrom
 
 For privacy questions, contact the developer through his [website](https://frankdearmas.dev/).
 
-The report button previews the version, protection level and status, and filter dates locally. The domain is included only when you check the box. The report contains no cookies, browsing history, or full URLs. GitHub opens a blank form. **Copy clean link** writes the cleaned link to your clipboard only when you ask it to.
+The local report previews the version, protection level and status, counts by list, manually hidden elements, detected signals, and filter dates. The domain is included only when you check the box. The report contains no cookies, browsing history, or full URLs. GitHub opens a blank form. **Copy clean link** writes the cleaned link to your clipboard only when you ask it to.
 
-The element picker works in the main document. The selection stays in that tab until you reload, pause filtering, or restore the elements. The extension does not transmit your selection.
+The picker works in the main document. Temporary hiding ends on reload. If you confirm a saved selection, CapiGuard keeps the exact domain and a tag-and-ID or tag-and-class selector on your device. Remove each saved selection from Activity.

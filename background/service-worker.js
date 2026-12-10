@@ -7,6 +7,7 @@ import { tierRuleMatch } from "./level-rules.js";
 import { cleanLink } from "../utils/clean-url.js";
 import { LocalizedError } from "../utils/i18n.js";
 import { getReputation } from "./reputation.js";
+import { elementRuleId, siteElements, validElementRule, withSiteElement, withoutSiteElement } from "./saved-elements.js";
 import { expireCookies, getSiteCookies, summarizeCookies } from "./site-cookies.js";
 
 const POPUP = chrome.runtime.getURL("popup/popup.html");
@@ -65,17 +66,18 @@ async function getDocument(tabId) {
   return url && frame.documentId ? { tabId, documentId: frame.documentId, url } : null;
 }
 
-async function currentSite(expected) {
+async function currentSite(expected, pinnedTabId) {
   let tab;
-  if (expected) {
-    tab = await chrome.tabs.get(expected.tabId).catch(() => null);
+  const tabId = expected?.tabId ?? pinnedTabId;
+  if (Number.isInteger(tabId)) {
+    tab = await chrome.tabs.get(tabId).catch(() => null);
   } else {
     const window = await chrome.windows.getLastFocused({ windowTypes: ["normal"] }).catch(() => null);
     if (Number.isInteger(window?.id)) {
       [tab] = await chrome.tabs.query({ active: true, windowId: window.id });
     }
   }
-  const site = tab?.active ? await getDocument(tab.id) : null;
+  const site = tab && (tab.active || pinnedTabId === tab.id) ? await getDocument(tab.id) : null;
   if (expected && (site?.tabId !== expected.tabId || site?.documentId !== expected.documentId)) {
     throw new LocalizedError("errorPageChangedRetry");
   }
@@ -114,16 +116,24 @@ async function reportContent(sender, message) {
       unique.set(name, { name, category, domains: [...new Set([...previous, ...domains])].slice(0, 8) });
     }
     const hidden = Number.isSafeInteger(message.hidden) ? Math.max(0, Math.min(message.hidden, 10000)) : current.hidden;
-    const manualHidden = Number.isSafeInteger(message.manualHidden) ? Math.max(0, Math.min(message.manualHidden, 25)) : 0;
-    await chrome.storage.session.set({ [key]: { ...current, detections: [...unique.values()], hidden, manualHidden } });
+    const manualHidden = Number.isSafeInteger(message.manualHidden) ? Math.max(0, Math.min(message.manualHidden, 50)) : 0;
+    const temporaryHidden = Number.isSafeInteger(message.temporaryHidden)
+      ? Math.max(0, Math.min(message.temporaryHidden, manualHidden, 25)) : 0;
+    await chrome.storage.session.set({
+      [key]: { ...current, detections: [...unique.values()], hidden, manualHidden, temporaryHidden }
+    });
     return { ok: true };
   });
 }
 
-async function countBlocks(site) {
+async function countBlocks(site, record, sample) {
+  if (!sample) {
+    return { sources: record?.blockSources ?? null, stale: Boolean(record?.blockCountStale) };
+  }
   let sources;
   try {
-    // Chromium associates matches for a tab ID with its current document.
+    // Chromium resets tracked matches on a main-frame commit. Requests from the new
+    // navigation can start before the commit timestamp, so avoid a time cutoff here.
     const { rulesMatchedInfo } = await chrome.declarativeNetRequest.getMatchedRules({ tabId: site.tabId });
     sources = Object.fromEntries(NETWORK_FILTERS.map((id) => [id, 0]));
     for (const { rule } of rulesMatchedInfo) {
@@ -132,29 +142,39 @@ async function countBlocks(site) {
       if (source && Object.hasOwn(sources, source)) sources[source]++;
     }
   } catch {
-    const last = (await readDocument(site))?.blockSources ?? null;
-    return { sources: last, stale: last !== null };
+    const previous = await readDocument(site);
+    await saveBlockCount(site, previous?.blockSources ?? null, true);
+    return { sources: previous?.blockSources ?? null, stale: Boolean(previous?.blockSources) };
   }
 
+  await saveBlockCount(site, sources, false);
+  return { sources, stale: false };
+}
+
+async function saveBlockCount(site, sources, stale) {
+  if (!sources) return;
   await writeDocument(site.tabId, async () => {
     if ((await getDocument(site.tabId))?.documentId !== site.documentId) return;
     const key = recordKey(site.tabId);
     const record = (await chrome.storage.session.get(key))[key];
     if (record && record.documentId !== site.documentId) return;
     const previous = record?.blockSources;
-    if (NETWORK_FILTERS.every(id => previous?.[id] === sources[id])) return;
-    await chrome.storage.session.set({ [key]: { ...(record ?? emptyDocument(site.documentId)), blockSources: sources } });
+    if (Boolean(record?.blockCountStale) === stale &&
+        NETWORK_FILTERS.every(id => previous?.[id] === sources[id])) return;
+    await chrome.storage.session.set({
+      [key]: { ...(record ?? emptyDocument(site.documentId)), blockSources: sources, blockCountStale: stale }
+    });
   }).catch(() => {});
-  return { sources, stale: false };
 }
 
-async function siteSummary(site, protection) {
+async function siteSummary(site, protection, sample = true) {
   const record = await readDocument(site);
   const policy = pagePolicy(protection, site.url.hostname, site.tabId);
-  const [{ sources: blockSources, stale: blockCountStale }, reputation, cookies] = await Promise.all([
-    countBlocks(site),
+  const [{ sources: blockSources, stale: blockCountStale }, reputation, cookies, savedRules] = await Promise.all([
+    countBlocks(site, record, sample),
     getReputation(site.url),
-    getSiteCookies(site.tabId, site.url).catch(() => null)
+    getSiteCookies(site.tabId, site.url).catch(() => null),
+    readSavedElements().then(saved => siteElements(saved, site.url.hostname.replace(/\.$/, "")))
   ]);
   const current = await getDocument(site.tabId);
   if (current?.documentId !== site.documentId) throw new LocalizedError("errorPageChanged");
@@ -168,6 +188,8 @@ async function siteSummary(site, protection) {
     detections: record?.detections ?? [],
     hidden: policy.enabled ? (record?.hidden ?? 0) : 0,
     manualHidden: policy.enabled ? (record?.manualHidden ?? 0) : 0,
+    temporaryHidden: policy.enabled ? (record?.temporaryHidden ?? 0) : 0,
+    savedElements: savedRules.map(elementRuleId),
     reputation,
     cookies: cookies ? summarizeCookies(cookies, protection.classifyCookies) : null
   };
@@ -179,32 +201,41 @@ async function loadRegionalCosmetics() {
   return response.json();
 }
 
-async function contentPolicy(protection, host, tabId) {
+async function readSavedElements() {
+  const { savedElements } = await chrome.storage.local.get("savedElements");
+  return savedElements && typeof savedElements === "object" ? savedElements : {};
+}
+
+async function contentPolicy(protection, host, tabId, saved) {
   const { enabled } = pagePolicy(protection, host, tabId);
-  if (!enabled || !protection.regionalEnabled) return { enabled };
+  if (!enabled) return { enabled };
+  const savedRules = siteElements(saved ?? await readSavedElements(), host.replace(/\.$/, ""));
+  const base = { enabled, savedRules };
+  if (!protection.regionalEnabled) return base;
 
   const data = await (regionalCosmetics ??= loadRegionalCosmetics()).catch(() => {
     regionalCosmetics = undefined;
     return null;
   });
-  if (!data) return { enabled };
+  if (!data) return base;
   const labels = host.replace(/\.$/, "").split(".");
   const scopes = labels.slice(0, Math.max(1, labels.length - 1)).map((_, index) => labels.slice(index).join("."));
-  if (data.skipAll.includes("*") || scopes.some((scope) => data.skipAll.includes(scope))) return { enabled };
+  if (data.skipAll.includes("*") || scopes.some((scope) => data.skipAll.includes(scope))) return base;
   const excluded = new Set(["*", ...scopes].flatMap((scope) =>
     Object.hasOwn(data.exceptions, scope) ? data.exceptions[scope] : []));
   const regionalSelectors = [...new Set(scopes.flatMap((scope) =>
     Object.hasOwn(data.domains, scope) ? data.domains[scope] : []))].filter((selector) => !excluded.has(selector));
-  return { enabled, regionalSelectors };
+  return { ...base, regionalSelectors };
 }
 
-async function updateContentPolicy() {
-  const protection = await readProtection();
-  const tabs = await chrome.tabs.query({ url: ["https://*/*", "http://*/*"] });
+async function updateContentPolicy(changedHost) {
+  const [protection, saved, tabs] = await Promise.all([
+    readProtection(), readSavedElements(), chrome.tabs.query({ url: ["https://*/*", "http://*/*"] })
+  ]);
   await Promise.allSettled(tabs.map(async (tab) => {
     const site = await getDocument(tab.id);
-    if (!site) return;
-    const policy = await contentPolicy(protection, site.url.hostname, site.tabId);
+    if (!site || (changedHost && site.url.hostname.replace(/\.$/, "") !== changedHost)) return;
+    const policy = await contentPolicy(protection, site.url.hostname, site.tabId, saved);
     // A frozen tab may not receive the update until it wakes up.
     void chrome.tabs.sendMessage(tab.id, { action: "content:policy", ...policy }, { documentId: site.documentId }).catch(() => {});
   }));
@@ -219,6 +250,24 @@ function changePolicy(apply) {
   return queuePolicyChange(async () => {
     await apply();
     await updateContentPolicy();
+  });
+}
+
+async function rememberElement(sender, rule) {
+  if (!validElementRule(rule)) throw new LocalizedError("pickerSaveUnavailable");
+  return queuePolicyChange(async () => {
+    const site = await getDocument(sender.tab.id);
+    if (site?.documentId !== sender.documentId) throw new LocalizedError("errorPageChanged");
+    const host = site.url.hostname.replace(/\.$/, "");
+    if (!pagePolicy(await readProtection(), host, site.tabId).enabled) throw new LocalizedError("pickerUnavailable");
+    const saved = await readSavedElements();
+    const next = withSiteElement(saved, host, { tag: rule.tag, kind: rule.kind, value: rule.value });
+    if (!next) throw new LocalizedError("pickerSaveLimit");
+    if (next !== saved) {
+      await chrome.storage.local.set({ savedElements: next });
+      await updateContentPolicy(host);
+    }
+    return { ok: true, rules: siteElements(next, host) };
   });
 }
 
@@ -256,6 +305,42 @@ async function clearCookies(message) {
   return { ok: true, removed: selected.size - remaining, remaining };
 }
 
+const reloadModes = new Set(["page", "visit", "site"]);
+
+async function pauseSiteFromPopup(expected, paused, reload = false) {
+  let reloaded = false;
+  await changePolicy(async () => {
+    const site = await currentSite(expected);
+    await changeSitePause(site.url.hostname, paused);
+    if (!reload || paused || (await getDocument(site.tabId))?.documentId !== site.documentId) return;
+    reloaded = await chrome.tabs.reload(site.tabId).then(() => true, () => false);
+  });
+  return { ok: true, reloaded };
+}
+
+async function openReloadWindow(expected, mode) {
+  const site = await currentSite(expected);
+  const tab = await chrome.tabs.get(site.tabId);
+  const owner = await chrome.windows.get(tab.windowId);
+  const url = new URL(POPUP);
+  url.search = new URLSearchParams({
+    tab: String(site.tabId), document: site.documentId, reload: mode === "page" ? "observe" : mode
+  }).toString();
+  const width = 450;
+  const height = Math.max(450, Math.min(720, (owner.height ?? 780) - 112));
+  const position = Number.isInteger(owner.left) && Number.isInteger(owner.top) && Number.isInteger(owner.width)
+    ? { left: owner.left + Math.max(0, owner.width - width - 24), top: owner.top + 75 } : {};
+  if (mode === "page") {
+    await currentSite(expected);
+    await chrome.tabs.reload(site.tabId);
+  }
+  await chrome.windows.create({
+    url: url.href, type: "popup", width, height, ...position,
+    ...(tab.incognito ? { incognito: true } : {})
+  });
+  return { ok: true };
+}
+
 function assertDocument(expected) {
   if (!Number.isInteger(expected?.tabId) || typeof expected?.documentId !== "string") {
     throw new LocalizedError("errorOpenSite");
@@ -273,10 +358,13 @@ async function handle(message, sender) {
       return { ok: true, ...await contentPolicy(await readProtection(), url.hostname, sender.tab.id) };
     }
     if (message.action === "content:report") return reportContent(sender, message);
+    if (message.action === "content:saveElement") return rememberElement(sender, message.rule);
     return { ok: false };
   }
 
-  if (sender.url !== POPUP && sender.url !== OPTIONS) return { ok: false };
+  const popup = sender.url?.split("?")[0] === POPUP ? new URL(sender.url) : null;
+  if (!popup && sender.url !== OPTIONS) return { ok: false };
+  const pinned = popup?.searchParams.has("tab") ? Number(popup.searchParams.get("tab")) : undefined;
   switch (message.action) {
     case "settings:get":
       return { ok: true, protection: await readProtection() };
@@ -310,15 +398,63 @@ async function handle(message, sender) {
       return { ok: true, protection: await readProtection() };
   }
 
-  if (sender.url !== POPUP) return { ok: false };
+  if (!popup) return { ok: false };
   switch (message.action) {
     case "popup:get": {
-      const [site, protection] = await Promise.all([currentSite(), readProtection()]);
-      return { ok: true, protection, site: site ? await siteSummary(site, protection) : null };
+      const [site, protection] = await Promise.all([currentSite(undefined, pinned), readProtection()]);
+      return { ok: true, protection, site: site ? await siteSummary(site, protection, message.cached !== true) : null };
+    }
+    case "popup:openReloadWindow":
+      if (pinned !== undefined || !reloadModes.has(message.mode)) return { ok: false };
+      return openReloadWindow(assertDocument(message.expected), message.mode);
+    case "popup:reload": {
+      const expected = assertDocument(message.expected);
+      if (expected.tabId !== pinned || !reloadModes.has(message.mode)) return { ok: false };
+      if (message.mode === "visit") {
+        await troubleshootSite(expected);
+        return { ok: true, reloaded: true };
+      }
+      if (message.mode === "site") return pauseSiteFromPopup(expected, false, true);
+      const site = await currentSite(expected, pinned);
+      await chrome.tabs.reload(site.tabId);
+      return { ok: true, reloaded: true };
+    }
+    case "popup:reloadProgress": {
+      const expected = assertDocument(message.expected);
+      if (expected.tabId !== pinned) return { ok: false };
+      const tab = await chrome.tabs.get(expected.tabId).catch(() => null);
+      if (!tab) throw new LocalizedError("errorPageChanged");
+      const site = await getDocument(tab.id);
+      const loading = tab.status === "loading";
+      if (site?.documentId === expected.documentId || (!site && loading)) {
+        return { ok: true, pending: true };
+      }
+      const protection = await readProtection();
+      try {
+        return {
+          ok: true, loading, protection,
+          site: site ? await siteSummary(site, protection, message.sample === true) : null
+        };
+      } catch (error) {
+        if (error instanceof LocalizedError && error.message === "errorPageChanged") return { ok: true, pending: true };
+        throw error;
+      }
     }
     case "popup:cleanLink": {
       const site = await currentSite(assertDocument(message.expected));
       return { ok: true, url: cleanLink(site.url) };
+    }
+    case "popup:forgetElement": {
+      const expected = assertDocument(message.expected);
+      if (typeof message.id !== "string") return { ok: false };
+      return queuePolicyChange(async () => {
+        const site = await currentSite(expected);
+        const host = site.url.hostname.replace(/\.$/, "");
+        const saved = await readSavedElements();
+        await chrome.storage.local.set({ savedElements: withoutSiteElement(saved, host, message.id) });
+        await updateContentPolicy(host);
+        return { ok: true };
+      });
     }
     case "popup:pickerStart":
     case "popup:pickerRestore": {
@@ -327,10 +463,12 @@ async function handle(message, sender) {
       if (!policy.enabled) throw new LocalizedError("pickerUnavailable");
       const start = message.action === "popup:pickerStart";
       const labels = message.labels;
-      if (start && ![labels?.help, labels?.cancel].every(label =>
-        typeof label === "string" && label.length > 0 && label.length <= 200)) return { ok: false };
+      const remember = start && message.remember === true;
+      const keys = remember ? ["help", "cancel", "preview", "confirm", "unavailable", "limit"] : ["help", "cancel"];
+      if (start && !keys.every(key =>
+        typeof labels?.[key] === "string" && labels[key].length > 0 && labels[key].length <= 200)) return { ok: false };
       const result = await chrome.tabs.sendMessage(site.tabId, {
-        action: start ? "content:pickerStart" : "content:pickerRestore", labels
+        action: start ? "content:pickerStart" : "content:pickerRestore", labels, remember
       }, { documentId: site.documentId }).catch(() => null);
       if (!result) throw new LocalizedError("pickerUnavailable");
       return result;
@@ -358,21 +496,9 @@ async function handle(message, sender) {
         return { ok: true };
       });
     }
-    case "popup:troubleshoot":
-      return troubleshootSite(assertDocument(message.expected));
-    case "popup:sitePause": {
-      const expected = assertDocument(message.expected);
+    case "popup:sitePause":
       if (typeof message.paused !== "boolean") return { ok: false };
-      let reloaded = false;
-      await changePolicy(async () => {
-        const site = await currentSite(expected);
-        await changeSitePause(site.url.hostname, message.paused);
-        if (message.reload !== true || message.paused) return;
-        if ((await getDocument(site.tabId))?.documentId !== site.documentId) return;
-        reloaded = await chrome.tabs.reload(site.tabId).then(() => true, () => false);
-      });
-      return { ok: true, reloaded };
-    }
+      return pauseSiteFromPopup(assertDocument(message.expected), message.paused);
     case "popup:clearCookies":
       assertDocument(message.expected);
       if (message.id != null && typeof message.id !== "string") return { ok: false };

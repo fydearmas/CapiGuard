@@ -10,7 +10,7 @@ npm run build
 
 O comando reúne o código e as listas compiladas. Gera o ZIP da extensão e o arquivo com a soma SHA-256 em **dist/**. A compilação é reproduzível e mantém os arquivos-fonte intactos.
 
-O ZIP se chama `capiguard-v<versão>.zip` e a soma está em `capiguard-v<versão>-SHA256SUMS.txt`. Consulte as [revisões da versão 1.4.4](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
+O ZIP se chama `capiguard-v<versão>.zip` e a soma está em `capiguard-v<versão>-SHA256SUMS.txt`. Consulte as [revisões da versão 1.4.5](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
 
 Para instalar uma versão de desenvolvimento, extraia o ZIP e carregue a pasta descompactada. Envie o ZIP completo às lojas e mantenha a soma de verificação junto dele. O pacote inclui as licenças e os avisos de autoria. Também inclui a fonte do filtro regional e os scripts necessários para reproduzir a adaptação.
 
@@ -25,3 +25,5 @@ O comando executa os testes unitários e verifica se é possível recompilar o f
 Consulte a [matriz de testes](TEST_PAGES.pt-BR.md), os [avisos de terceiros](rules/THIRD_PARTY_NOTICES.pt-BR.md), a [documentação técnica](DOCUMENTATION.pt-BR.md) e o [guia de envio às lojas](packaging/store/LISTING.pt-BR.md).
 
 A suíte também verifica níveis por site, limpeza de URLs mistas, rotas de pagamentos e login, e diagnósticos sem o domínio por padrão.
+
+A suíte de navegador usa um [vídeo WebM local](tests/fixtures/seek.webm) no Chrome e no Edge. Verifica reprodução e salto de tempo nos três níveis, elementos salvos e restauração individual, recarga em uma janela persistente com contagens reais e o diagnóstico nos três idiomas.

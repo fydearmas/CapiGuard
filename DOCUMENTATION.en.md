@@ -13,17 +13,19 @@
 - **Regional filter.** The bundled `adguard_es_pt` ruleset starts disabled. The extension stores the preference while protection is paused and reapplies it on resume. Chromium evaluates the network rules. The worker sends the content script the visual selectors for that domain.
 - **Cookies.** The worker finds the tab’s store and partition, limits access to the current host and applicable parent domains, and discards cookie values on receipt. The popup receives metadata only. Deletion expires cookies by domain, path, store, and partition, then checks how many remain.
 - **Reputation.** A match in the local PhishDestroy list redirects top-level navigation to a warning with priority over a site pause. The popup shows the reputation assessment along with HTTPS, internationalized domain, and lookalike-domain signals. Individual signals are informational.
+- **Reload from the popup.** Opens a separate activity window tied to the original tab. It resets the displayed counts for blocks, detections, and filtered elements. The worker reports on the new document and limits matched-rule queries during the reload. Counts use actual samples. If Chromium limits queries, the popup identifies the last available count for that document. Reload preserves cookies and shows the current inventory when it becomes available.
+- **Saved elements.** Temporary selection remains available. Saving stores a restricted tag-and-ID or tag-and-class selector in `storage.local` for the exact domain. A saved rule applies only to a valid, unique match. Pausing suspends these rules. Restore each one from Activity.
 
 ## Rules and updates
 
-Revisions bundled with CapiGuard 1.4.4. The linked metadata records the full revision, the source, and its SHA-256.
+Revisions bundled with CapiGuard 1.4.5. The linked metadata records the full revision, the source, and its SHA-256.
 
 | Source | Revision | Source date (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`90dc3cfa4a9f`](rules/easylist.lock.json) | 2026-12-06 |
-| PhishDestroy | [`29434617d7bd`](reputation/source.json) | 2026-12-06 |
+| EasyList + EasyPrivacy | [`6dd3da5bfc71`](rules/easylist.lock.json) | 2026-12-10 |
+| PhishDestroy | [`0c71114d1280`](reputation/source.json) | 2026-12-10 |
 | AdGuard Tracking Protection | [`2.1.17.16`](rules/adguard-tracking/source.json) | 2026-12-06 |
-| AdGuard Spanish/Portuguese | [`2.0.36.61`](rules/adguard-es-pt/source.json) | 2026-12-04 |
+| AdGuard Spanish/Portuguese | [`2.0.36.66`](rules/adguard-es-pt/source.json) | 2026-12-08 |
 
 The [regional filter](rules/adguard-es-pt/README.en.md) is compiled from the official AdGuard text pinned by version, date, and SHA-256. The ZIP includes the source, notices, and reproducible build scripts.
 

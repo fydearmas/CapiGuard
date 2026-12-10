@@ -1,4 +1,4 @@
-# CapiGuard 1.4.4
+# CapiGuard 1.4.5
 
 ![CapiGuard](icons/icon128.png)
 
@@ -6,9 +6,9 @@
 
 Extensión de escritorio para **Chrome y Microsoft Edge** con soporte para las reglas de Manifest V3 de Chromium 145 o posterior. Bloquea anuncios y rastreadores, muestra la actividad de la página y advierte sobre sitios que coinciden con la lista local de reputación.
 
-CapiGuard 1.4.4 mantiene tus preferencias y añade niveles por sitio, limpieza de enlaces y un informe de diagnóstico que puedes revisar antes de compartir. Desde Actividad, oculta un elemento de la página hasta recargarla. Puedes cancelar con Esc y restaurar lo que ocultaste desde el panel.
+CapiGuard 1.4.5 permite recargar la página y ver la actividad en una ventana de CapiGuard que permanece abierta. En **Actividad** puedes ocultar un elemento hasta la próxima recarga o guardarlo para ese dominio con confirmación y restauración individual. El diagnóstico local explica los recuentos por lista y las señales detectadas.
 
-La 1.4.4 incluye listas verificadas el 6 de diciembre de 2026. EasyList, EasyPrivacy, PhishDestroy y la selección de AdGuard Tracking Protection usan revisiones del día. La revisión más reciente del filtro regional de AdGuard es del 4 de diciembre. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
+EasyList, EasyPrivacy y PhishDestroy incluyen revisiones del 10 de diciembre de 2026. AdGuard Español/Portugués incluye la del 8 de diciembre y la selección de AdGuard Tracking Protection conserva la del 6. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
 
 ## Instalar
 
@@ -16,7 +16,7 @@ La 1.4.4 incluye listas verificadas el 6 de diciembre de 2026. EasyList, EasyPri
 
 Las versiones distribuidas en tiendas se instalan desde la ficha de cada navegador. Para una instalación descomprimida de desarrollo:
 
-1. Extrae **capiguard-v1.4.4.zip** en una carpeta fija.
+1. Extrae **capiguard-v1.4.5.zip** en una carpeta fija.
 2. Abre la página de extensiones de Chrome en **chrome://extensions/**.
 3. Activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta que contiene **manifest.json**.
 4. Abre una página nueva o recarga la pestaña donde quieras usar el filtro visual. Fija el icono de CapiGuard si quieres abrir el panel desde la barra.

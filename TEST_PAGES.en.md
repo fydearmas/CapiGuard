@@ -91,3 +91,11 @@ In the December 5, 2026 local comparison (Chrome and Edge 158), CapiGuard 1.4.3 
 The [EasyList Cookie List](https://easylist.to/) evaluation yielded 17,620 site-scoped cosmetic entries with the current compiler. Inclusion is deferred because hiding a banner can leave the consent manager without a recorded choice.
 
 The browser test checks Escape cancellation, selection without following the underlying link, and restoration without a reload.
+
+## Version 1.4.5 regression checks
+
+1. Under **Activity**, pick an element with a unique ID or class and save it. Check that it stays visible during preview, confirm, reload, and verify that it is hidden. It should stay visible on another domain or subdomain. Pause and resume to suspend and reapply the rule. Restore the individual selection.
+
+2. Use **Reload page** in the popup. The activity window stays open, shows zero for the page counters, and updates as the new document receives requests and elements. Check that existing cookies remain available afterwards.
+
+3. Play and seek to 3 seconds in the local video fixture at Moderate, Medium, and Strict. Playback should continue. Open the report in all three languages and check counts, signals, and the optional domain.
