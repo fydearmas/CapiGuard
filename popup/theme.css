@@ -76,7 +76,7 @@ button, summary { cursor: pointer; }
 .warning-shell img { display: block; }
 .warning-shell h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-select, input[type="text"] {
+select, input[type="text"], textarea {
   min-height: 40px;
   border: 1px solid var(--border);
   border-radius: 8px;

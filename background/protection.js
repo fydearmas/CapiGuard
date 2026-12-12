@@ -5,8 +5,12 @@ const FILTERS = ["tracker_rules", "easylist", "easyprivacy", "reputation"];
 export const REGIONAL_FILTER = "adguard_es_pt";
 const LEVELS = new Set(["moderate", "medium", "severe"]);
 const STATIC_FILTERS = [...FILTERS, REGIONAL_FILTER];
-const PROTECTION_KEYS = ["protectionEnabled", "regionalEnabled", "privacyLevel", "siteLevels"];
+const PROTECTION_KEYS = ["protectionEnabled", "regionalEnabled", "privacyLevel", "siteLevels", "scriptBlocks"];
 const MAX_SITE_LEVELS = 100;
+const MAX_SCRIPT_BLOCKS = 100;
+const MAX_SCRIPT_BLOCKS_PER_ORIGIN = 12;
+const FIRST_SCRIPT_RULE_ID = 2100001;
+export const isScriptBlockRule = id => id >= FIRST_SCRIPT_RULE_ID && id < FIRST_SCRIPT_RULE_ID + MAX_SCRIPT_BLOCKS;
 const VISIT_PAUSE_PRIORITY = 1000;
 const RESOURCE_EXCEPTION_PRIORITY = 2;
 const MAX_RESOURCE_EXCEPTIONS = 12;
@@ -60,19 +64,57 @@ function storedSiteLevels(settings) {
     isPrivacyLevel(level) && siteDomain(domain) === domain).slice(0, MAX_SITE_LEVELS));
 }
 
-function desiredTiers(settings) {
-  return settings.protectionEnabled === false ? []
-    : scopedTierRules(preferredLevel(settings), storedSiteLevels(settings));
+function scriptOrigin(value) {
+  try {
+    const url = new URL(value);
+    return url.origin === value && ["http:", "https:"].includes(url.protocol) && siteDomain(url.hostname)
+      ? url : null;
+  } catch {
+    return null;
+  }
 }
 
-function sameTiers(existingTiers, desired) {
-  if (existingTiers.length !== desired.length) return false;
-  const existing = new Map(existingTiers.map(rule => [rule.id, rule]));
+function validScriptPath(path) {
+  return typeof path === "string" && path.length <= 180 &&
+    /^\/(?:[a-z0-9_.~-]+\/)*[a-z0-9_.~-]+\.m?js$/i.test(path) &&
+    !path.split("/").some(part => part === "." || part === "..");
+}
+
+function storedScriptBlocks(settings) {
+  if (!Array.isArray(settings.scriptBlocks)) return [];
+  return settings.scriptBlocks.filter(block => scriptOrigin(block?.origin) && validScriptPath(block.path))
+    .slice(0, MAX_SCRIPT_BLOCKS);
+}
+
+const escapeRegex = value => value.replaceAll(".", "\\.");
+
+function desiredDynamicRules(settings) {
+  if (settings.protectionEnabled === false) return [];
+  const scripts = storedScriptBlocks(settings).map(({ origin, path }, index) => {
+    const host = scriptOrigin(origin).hostname;
+    return {
+      id: FIRST_SCRIPT_RULE_ID + index, priority: 20, action: { type: "block" },
+      condition: {
+        topDomains: [host], initiatorDomains: [host], requestDomains: [host],
+        domainType: "firstParty", resourceTypes: ["script"],
+        regexFilter: "^" + escapeRegex(origin + path) + "(?:[?]|$)",
+        isUrlFilterCaseSensitive: true
+      }
+    };
+  });
+  return [...scopedTierRules(preferredLevel(settings), storedSiteLevels(settings)), ...scripts];
+}
+
+const isManagedRule = id => isTierRule(id) || isScriptBlockRule(id);
+
+function sameRules(currentRules, desired) {
+  if (currentRules.length !== desired.length) return false;
+  const existing = new Map(currentRules.map(rule => [rule.id, rule]));
   return desired.every(rule => {
     const current = existing.get(rule.id);
     return current?.priority === rule.priority && sameRuleFields(current.action, rule.action) &&
       sameRuleFields(current.condition, rule.condition) &&
-      ["topDomains", "excludedTopDomains", "requestDomains", "excludedRequestDomains"].every(key =>
+      ["topDomains", "excludedTopDomains", "requestDomains", "excludedRequestDomains", "initiatorDomains"].every(key =>
         sameRuleFields(current.condition[key], rule.condition[key]));
   });
 }
@@ -88,9 +130,9 @@ function sameRuleFields(actual, expected) {
 }
 
 async function applySettings(settings) {
-  const current = (await dnr.getDynamicRules()).filter(({ id }) => isTierRule(id));
-  const desired = desiredTiers(settings);
-  const changed = !sameTiers(current, desired);
+  const current = (await dnr.getDynamicRules()).filter(({ id }) => isManagedRule(id));
+  const desired = desiredDynamicRules(settings);
+  const changed = !sameRules(current, desired);
   if (changed) await dnr.updateDynamicRules({ removeRuleIds: current.map(({ id }) => id), addRules: desired });
   try {
     await setRulesEnabled(settings);
@@ -98,6 +140,11 @@ async function applySettings(settings) {
     if (changed) await dnr.updateDynamicRules({ removeRuleIds: desired.map(({ id }) => id), addRules: current });
     throw error;
   }
+}
+
+export async function reconcileProtection() {
+  await protectionReady;
+  await applySettings(await chrome.storage.local.get(PROTECTION_KEYS));
 }
 
 export async function readProtection() {
@@ -110,15 +157,25 @@ export async function readProtection() {
   ]);
   const expected = requiredRulesets(settings);
   const privacyLevel = preferredLevel(settings);
-  const tiersPresent = sameTiers(rules.filter(({ id }) => isTierRule(id)), desiredTiers(settings));
+  const desired = desiredDynamicRules(settings);
+  const managedRulesPresent = sameRules(rules.filter(({ id }) => isManagedRule(id)), desired);
+  const registeredScripts = new Map(rules.filter(({ id }) => isScriptBlockRule(id)).map(rule => [rule.id, rule]));
+  const expectedScripts = new Map(desired.filter(({ id }) => isScriptBlockRule(id)).map(rule => [rule.id, rule]));
+  const scriptBlocks = storedScriptBlocks(settings);
   return {
     enabled: FILTERS.every((id) => rulesets.includes(id)),
     privacyLevel,
     privacyLevelPreferred: privacyLevel,
     siteLevels: storedSiteLevels(settings),
+    scriptBlocks: scriptBlocks.map((block, index) => {
+      const id = FIRST_SCRIPT_RULE_ID + index;
+      const registered = registeredScripts.get(id);
+      const expectedRule = expectedScripts.get(id);
+      return { ...block, registered: Boolean(registered && expectedRule && sameRules([registered], [expectedRule])) };
+    }),
     regionalEnabled: rulesets.includes(REGIONAL_FILTER),
     regionalPreferred: settings.regionalEnabled === true,
-    partial: !tiersPresent || STATIC_FILTERS.some((id) => rulesets.includes(id) !== expected.includes(id)),
+    partial: !managedRulesPresent || STATIC_FILTERS.some((id) => rulesets.includes(id) !== expected.includes(id)),
     pausedSites: rules.find(({ id }) => id === SITE_ALLOW_ID)?.condition.topDomains ?? [],
     visits: visitRules.filter(({ priority }) => priority === VISIT_PAUSE_PRIORITY)
       .map(({ condition }) => ({ tabId: condition.tabIds[0], host: condition.topDomains[0] })),
@@ -162,6 +219,30 @@ export async function setSiteLevel(host, level) {
   else Object.defineProperty(sites, domain, { value: level, enumerable: true, configurable: true });
   if (Object.keys(sites).length > MAX_SITE_LEVELS) throw new LocalizedError("errorSiteLevelLimit");
   await saveRuleSettings({ siteLevels: sites });
+}
+
+export function changeScriptBlock(origin, path, blocked) {
+  return changeScriptBlocks(origin, [path], blocked);
+}
+
+export async function changeScriptBlocks(origin, paths, blocked, preferences = {}) {
+  if (!scriptOrigin(origin) || !Array.isArray(paths) || !paths.length ||
+      paths.length > MAX_SCRIPT_BLOCKS_PER_ORIGIN || !paths.every(validScriptPath)) {
+    throw new LocalizedError("scriptBlockInvalid");
+  }
+  const current = storedScriptBlocks(await chrome.storage.local.get("scriptBlocks"));
+  const requested = new Set(paths);
+  const existing = new Set(current.filter(rule => rule.origin === origin).map(rule => rule.path));
+  const additions = [...requested].filter(path => !existing.has(path)).map(path => ({ origin, path }));
+  const scriptBlocks = blocked ? [...current, ...additions]
+    : current.filter(rule => rule.origin !== origin || !requested.has(rule.path));
+  if (scriptBlocks.length > MAX_SCRIPT_BLOCKS ||
+      scriptBlocks.filter(rule => rule.origin === origin).length > MAX_SCRIPT_BLOCKS_PER_ORIGIN) {
+    throw new LocalizedError("scriptBlockLimit");
+  }
+  if (scriptBlocks.length !== current.length || Object.keys(preferences).length) {
+    await saveRuleSettings({ ...preferences, scriptBlocks });
+  }
 }
 
 function siteDomain(value) {

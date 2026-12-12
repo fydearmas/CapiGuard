@@ -16,16 +16,28 @@
 - **Reload from the popup.** Opens a separate activity window tied to the original tab. It resets the displayed counts for blocks, detections, and filtered elements. The worker reports on the new document and limits matched-rule queries during the reload. Counts use actual samples. If Chromium limits queries, the popup identifies the last available count for that document. Reload preserves cookies and shows the current inventory when it becomes available.
 - **Saved elements.** Temporary selection remains available. Saving stores a restricted tag-and-ID or tag-and-class selector in `storage.local` for the exact domain. A saved rule applies only to a valid, unique match. Pausing suspends these rules. Restore each one from Activity.
 
+## Visual filtering per site
+
+If a site is missing a button or another element, open **This site isn’t working → Turn off visual filtering on this site**. Network blocking and phishing warnings stay active. The setting applies to the exact host displayed and is stored in this browser. Turning visual filtering back on restores list selectors and saved selections. Visual matches count elements matching selectors, including those already hidden by the site.
+
+## Custom site rules
+
+Open **Script rules for this site** and enter the exact path of a file on the displayed origin, such as `/js/file.js`. Select **Block** and reload the page. Select **Undo** next to a path and reload to restore the script. Under **Activity → Save hidden element**, preview and save a visual selector or remove it individually.
+
+Script rules store the origin and path locally. They block only script requests to the specified origin and path from the site or its subdomains. They apply regardless of the query string. Pausing protection suspends these rules.
+
 ## Rules and updates
 
-Revisions bundled with CapiGuard 1.4.5. The linked metadata records the full revision, the source, and its SHA-256.
+Revisions bundled with CapiGuard 1.4.6. The linked metadata records the full revision, the source, and its SHA-256.
 
 | Source | Revision | Source date (UTC) |
 | --- | --- | --- |
 | EasyList + EasyPrivacy | [`6dd3da5bfc71`](rules/easylist.lock.json) | 2026-12-10 |
 | PhishDestroy | [`0c71114d1280`](reputation/source.json) | 2026-12-10 |
-| AdGuard Tracking Protection | [`2.1.17.16`](rules/adguard-tracking/source.json) | 2026-12-06 |
+| AdGuard Tracking Protection | [`2.1.17.65`](rules/adguard-tracking/source.json) | 2026-12-11 |
 | AdGuard Spanish/Portuguese | [`2.0.36.66`](rules/adguard-es-pt/source.json) | 2026-12-08 |
+
+Adds two Google ad hosts for third-party requests across all levels and 14 AdGuard Tracking Protection hosts for XHR and ping in Medium and Strict.
 
 The [regional filter](rules/adguard-es-pt/README.en.md) is compiled from the official AdGuard text pinned by version, date, and SHA-256. The ZIP includes the source, notices, and reproducible build scripts.
 

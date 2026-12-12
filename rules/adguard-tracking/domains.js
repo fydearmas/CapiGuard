@@ -1,9 +1,23 @@
 export const additionalTrackers = [
+  "adfstat.yandex.ru",
+  "ads-api.twitter.com",
+  "analytics.query.yahoo.com",
+  "analytics.s3.amazonaws.com",
+  "analyticsengine.s3.amazonaws.com",
+  "api-adservices.apple.com",
   "api.rudderstack.com",
+  "books-analytics-events.apple.com",
   "collector.snowplow.supercell.com",
   "data.eu.pendo.io",
+  "data.mistat.india.xiaomi.com",
+  "data.mistat.rus.xiaomi.com",
+  "data.mistat.xiaomi.com",
   "data.pendo.io",
   "dataplane.rudderstack.com",
+  "iot-eu-logser.realme.com",
+  "iot-logser.realme.com",
+  "notes-analytics-events.apple.com",
   "pendo-data-prod.box.com",
-  "snowplow-pixel.tradingview.com"
+  "snowplow-pixel.tradingview.com",
+  "weather-analytics-events.apple.com"
 ];

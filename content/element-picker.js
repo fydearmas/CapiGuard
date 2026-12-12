@@ -54,13 +54,14 @@
   }
 
   function setSaved(rules) {
+    if (JSON.stringify(savedRules) === JSON.stringify(rules)) return;
     savedRules = rules;
     rescanSaved();
   }
 
   function count() {
     syncHidden();
-    return { total: hiddenElements.size, temporary: temporary.size };
+    return { total: hiddenElements.size, temporary: temporary.size, saved: remembered.size, configured: savedRules.length };
   }
 
   function unhide(element, previous) {
@@ -256,5 +257,5 @@
     return null;
   }
 
-  globalThis.capiguardElementPicker = { clear, count, rescanSaved, restore, setSaved, start };
+  globalThis.capiguardElementPicker = { clear, count, hasSaved: () => savedRules.length > 0, rescanSaved, restore, setSaved, start };
 })();

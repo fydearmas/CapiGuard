@@ -6,6 +6,18 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
 
+## [1.4.6] - 2026-12-11
+
+- Permite desactivar y reactivar solo el filtro visual para un dominio desde **Este sitio no funciona**.
+- Separa las consultas de actividad durante la recarga del inventario de cookies y comparte la cuota del recuento automático entre ventanas.
+- Procesa los cambios del documento por lotes, muestra las coincidencias visuales y reintenta los informes de actividad que no se confirman.
+- Amplía la cobertura de anuncios con dos destinos de Google para solicitudes de terceros en los tres niveles. Añade 14 destinos de AdGuard Tracking Protection para XHR y ping en Media y Severa.
+- Añade reglas de scripts por origen y ruta exacta, con opción de deshacer cada bloqueo.
+- **Recargar página** sincroniza las reglas guardadas antes de cargar el sitio y el filtro visual reintenta aplicar la configuración si falla la primera consulta.
+- Permite guardar manualmente un selector visual simple por dominio exacto desde **Actividad**, con opción de restaurar el elemento.
+- La ventana de actividad conserva el sitio fijado al editar sus reglas aunque cambie la pestaña activa. El diagnóstico local distingue las reglas guardadas, registradas y aplicadas.
+- Guarda varias rutas y un selector visual para el sitio mostrado en una sola operación, con opción de recargar después de verificar el guardado.
+
 ## [1.4.5] - 2026-12-10
 
 - Añade **Recargar página** al panel. La actividad se abre en una ventana que permanece visible. Los recuentos de bloqueos, detecciones y elementos filtrados se reinician para la nueva página.

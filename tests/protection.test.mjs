@@ -36,7 +36,7 @@ globalThis.chrome = {
   },
 };
 const {
-  changeResourceException, changeVisitPause, endVisitPause, isPrivacyLevel, pagePolicy, readProtection,
+  changeResourceException, changeScriptBlock, changeVisitPause, endVisitPause, isPrivacyLevel, isScriptBlockRule, pagePolicy, readProtection,
   setGlobalProtection, setPrivacyLevel, setRegionalProtection, setSiteLevel
 } = await import('../background/protection.js');
 
@@ -137,4 +137,43 @@ test('el dominio más específico gana y el nivel heredado vuelve al borrar la p
   await setSiteLevel('example.test', null);
   assert.equal(pagePolicy(await readProtection(), 'sub.example.test', 1).level, 'severe');
   assert.ok(dynamicRules.every(rule => !rule.condition.excludedTopDomains && !rule.condition.excludedRequestDomains));
+});
+
+test('una regla de script guarda una ruta exacta, acompaña a la protección y puede deshacerse', async () => {
+  const origin = 'https://example.test:8443';
+  const path = '/js/banner.js';
+  for (const invalid of ['//other.test/x.js', '/a/../x.js', '/x.*.js', '/x.js?token=test']) {
+    await assert.rejects(changeScriptBlock(origin, invalid, true), /scriptBlockInvalid/);
+  }
+  await changeScriptBlock(origin, path, true);
+  await changeScriptBlock(origin, path, true);
+  assert.deepEqual((await readProtection()).scriptBlocks, [{ origin, path, registered: true }]);
+  const [rule] = dynamicRules.filter(({ id }) => isScriptBlockRule(id));
+  assert.equal(dynamicRules.filter(({ id }) => isScriptBlockRule(id)).length, 1);
+  const condition = rule.condition;
+  assert.deepEqual(condition.topDomains, ['example.test']);
+  assert.deepEqual(condition.initiatorDomains, ['example.test']);
+  assert.deepEqual(condition.resourceTypes, ['script']);
+  const pattern = new RegExp(condition.regexFilter);
+  assert.ok(pattern.test(origin + path + '?v=2'));
+  for (const other of ['http://example.test:8443/js/banner.js', 'https://example.test/js/banner.js',
+    'https://sub.example.test:8443/js/banner.js', origin + '/js/banner.js.map', origin + '/js/bannerXjs']) {
+    assert.ok(!pattern.test(other), other);
+  }
+  rejectPreference = true;
+  try {
+    await assert.rejects(changeScriptBlock(origin, path, false), /fallo de escritura/);
+    assert.ok(dynamicRules.some(({ id }) => isScriptBlockRule(id)));
+    assert.equal((await readProtection()).partial, false);
+  } finally {
+    rejectPreference = false;
+  }
+  await setGlobalProtection(false);
+  assert.ok(!dynamicRules.some(({ id }) => isScriptBlockRule(id)));
+  assert.deepEqual((await readProtection()).scriptBlocks, [{ origin, path, registered: false }]);
+  await setGlobalProtection(true);
+  assert.ok(dynamicRules.some(({ id }) => isScriptBlockRule(id)));
+  await changeScriptBlock(origin, path, false);
+  assert.ok(!dynamicRules.some(({ id }) => isScriptBlockRule(id)));
+  assert.deepEqual((await readProtection()).scriptBlocks, []);
 });

@@ -99,3 +99,36 @@ The browser test checks Escape cancellation, selection without following the und
 2. Use **Reload page** in the popup. The activity window stays open, shows zero for the page counters, and updates as the new document receives requests and elements. Check that existing cookies remain available afterwards.
 
 3. Play and seek to 3 seconds in the local video fixture at Moderate, Medium, and Strict. Playback should continue. Open the report in all three languages and check counts, signals, and the optional domain.
+
+## CapiGuard 1.4.6
+
+1. Under **This site isn’t working**, turn off visual filtering. Check that the test element reappears, tracking requests remain blocked after reload, and the same menu can restore visual filtering.
+2. Reload twice with Activity open. Each reload starts at zero and displays the new document's counts. When the automatic quota is reached, check that the last count stays visible and is labelled accordingly.
+3. Insert a batch of 100 elements into a dynamic page. Check that visual matches increase and the page's regular button still works.
+
+## Comparison by protection level and additional tests
+
+In d3ward, open the same site in a clean profile per browser. Record Moderate, Medium and Strict with visual filtering on, then repeat with only visual filtering off. Keep the regional setting fixed and log network, script and selector results separately. Confirm specific requests in **Network**. Check sign-in, video and checkout before broadening a rule.
+
+| Test | What to check |
+| --- | --- |
+| [Marca](https://www.marca.com/) | Open the home page and a story. Check images, menus and reload with visual filtering off. |
+| [TurtleCute AdBlock Test](https://adblock.turtlecute.org/) | Compare network, script and hiding results with d3ward. |
+| [EFF Cover Your Tracks](https://coveryourtracks.eff.org/) | Check ad and beacon blocking. Record browser fingerprinting separately. |
+| [uBlock Origin CSS tests](https://gorhill.github.io/uBlock/tests/) | Use supported CSS selector cases as a reference for the local visual fixture. |
+| [BrowserLeaks WebRTC](https://browserleaks.com/webrtc) | Use as a browser control. CapiGuard does not alter IP or WebRTC. |
+
+## Sources for broader coverage
+
+Use these sources to find candidates and compare coverage. Before importing a rule, review its license, request type and scope. DNS lists may block an entire domain and cannot express the same exceptions as web filters.
+
+- [AdGuard Tracking Protection](https://filters.adtidy.org/extension/chromium/filters/3.txt)
+- [AdGuard DNS Filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)
+- [AdGuard Host Lists Registry](https://github.com/AdguardTeam/HostlistsRegistry)
+- [HaGeZi Multi Normal / Pro](https://github.com/hagezi/dns-blocklists)
+- [OISD Small / Big](https://oisd.nl/)
+- [StevenBlack Unified Hosts](https://github.com/StevenBlack/hosts)
+
+## Custom site rules
+
+Block a script path with a query on the test site. Check a similar filename, the file on a subdomain, and the same script requested from the control site still load. Select **Undo** and verify the original script loads after reload.

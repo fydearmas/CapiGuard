@@ -23,6 +23,10 @@ const fixtureHost = 'capiguard-smoke.test';
 const fixtureSubdomain = 'sub.' + fixtureHost;
 const telemetryHost = 'browser-intake-ap1-datadoghq.com';
 const additionalTracker = 'collector.snowplow.supercell.com';
+const reviewedTrackers = ['analyticsengine.s3.amazonaws.com', 'weather-analytics-events.apple.com'];
+const reviewedAds = ['adservice.google.com', 'afs.googlesyndication.com'];
+const unrelatedStorage = 'capiguard-control.s3.amazonaws.com';
+const reviewedHosts = [...reviewedAds, ...reviewedTrackers, unrelatedStorage];
 const cdnHost = 'assets.capiguard-cdn.test';
 const subdomainHost = 'sub.' + cdnHost;
 const levelResources = [fixtureHost, cdnHost, subdomainHost, telemetryHost, 'doubleclick.net', 'static.doubleclick.net'];
@@ -104,9 +108,32 @@ const fixture = createServer((request, response) => {
     response.end('<!doctype html><video controls muted preload="metadata" src="/video.webm"></video>');
     return;
   }
+  if (request.url.startsWith('/script-rules')) {
+    const sameOriginScript = "/js/capiguard-fixture.js?v=1";
+    const siblingScript = "/js/capiguard-fixture.js.backup";
+    const targetScript = "http://" + fixtureHost + ":" + fixture.address().port + sameOriginScript;
+    const scripts = hostname === fixtureHost ? [sameOriginScript, siblingScript] : [sameOriginScript, siblingScript, targetScript];
+    response.setHeader("Content-Type", "text/html");
+    response.end(`<!doctype html><h1>Reglas de scripts</h1><div id="rules-banner">Elemento de prueba</div><script>
+      window.scriptProof = Promise.all(${JSON.stringify(scripts)}.map(src => new Promise(resolve => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.onload = () => resolve(true);
+        script.onerror = () => resolve(false);
+        document.head.append(script);
+      })));
+    </script>`);
+    return;
+  }
+  if (request.url.startsWith("/js/capiguard-fixture.js")) {
+    response.setHeader("Content-Type", "application/javascript");
+    response.end("/* recurso inocuo de prueba */");
+    return;
+  }
   if (hostname === fixtureSubdomain) {
     response.setHeader('Content-Type', 'text/html');
-    response.end('<!doctype html><a id="manual-banner" href="#test">Elemento de otro dominio</a>');
+    response.end('<!doctype html><a id="manual-banner" href="#test">Elemento de otro dominio</a>' +
+      '<aside id="test-ad" class="' + cosmeticSelector.slice(1) + '">Anuncio</aside>');
     return;
   }
   if (hostname === fixtureHost && request.url === '/live') {
@@ -161,7 +188,7 @@ const fixture = createServer((request, response) => {
     response.end(`<main id="content">Contenido</main><aside id="scoped" class="${scopedCase.className}">Anuncio acotado</aside>`);
     return;
   }
-  if (hostname === additionalTracker && request.url === '/collect') {
+  if ([additionalTracker, ...reviewedHosts].includes(hostname) && request.url === '/collect') {
     response.setHeader('Access-Control-Allow-Origin', '*');
     response.end('fixture');
     return;
@@ -180,6 +207,8 @@ const fixture = createServer((request, response) => {
     const sources = levelResources.map(host => 'http://' + host + ':' + fixture.address().port + '/profile-asset');
     response.setHeader('Content-Type', 'text/html');
     response.end(`<!doctype html><main>Prueba de niveles</main><script>
+      window.reviewedResources = Promise.all(${JSON.stringify(reviewedHosts)}.map(host =>
+        fetch('http://' + host + ':${fixture.address().port}/collect').then(response => response.ok, () => false)));
       window.extraTracking = fetch('http://${additionalTracker}:${fixture.address().port}/collect')
         .then(response => response.ok, () => false);
       window.levelResources = Promise.all(${JSON.stringify(sources)}.map(src => new Promise(resolve => {
@@ -265,7 +294,7 @@ await new Promise((resolve, reject) => {
 });
 const port = fixture.address().port;
 // DNS de las pruebas apunta a loopback, incluido el destino del caso de phishing.
-const localHosts = [...levelResources, additionalTracker, fixtureSubdomain, 'localhost', scopedCase.host, regionalCase.host, regionalAsset, phishingHost, 'google-analytics.com'];
+const localHosts = [...levelResources, ...reviewedHosts, additionalTracker, fixtureSubdomain, 'localhost', scopedCase.host, regionalCase.host, regionalAsset, phishingHost, 'google-analytics.com'];
 const resolver = [...new Set(localHosts)].map(host => 'MAP ' + host + ' 127.0.0.1').join(', ') + ', MAP * ~NOTFOUND';
 const child = spawn(browser, [
   ...(process.env.CAPIGUARD_QA_HEADFUL === '1' ? ['--window-size=1300,900'] : ['--headless=new']),
@@ -497,6 +526,14 @@ async function verify() {
     }).then(tab => tab.id)`);
     await send('Target.activateTarget', {targetId: panel.targetId});
     assert.equal(await evaluate(settings, `chrome.tabs.get(${otherTab}).then(tab => tab.active)`), true);
+    await evaluate(livePopup, `document.querySelector("#siteLevel").value = "severe";
+      document.querySelector("#siteLevel").dispatchEvent(new Event("change")); true`);
+    await until(() => evaluate(livePopup, '!document.querySelector("#siteLevel").disabled && document.querySelector("#siteLevel").value === "severe"'),
+      "la ventana fijada cambia el nivel del sitio aunque otra pestaña esté activa");
+    await evaluate(livePopup, `document.querySelector("#siteLevel").value = "";
+      document.querySelector("#siteLevel").dispatchEvent(new Event("change")); true`);
+    await until(() => evaluate(livePopup, '!document.querySelector("#siteLevel").disabled && document.querySelector("#siteLevel").value === ""'),
+      "restaura el nivel original antes de recargar");
     const beforeSecond = await evaluate(tab, 'performance.timeOrigin');
     assert.deepEqual(await evaluate(livePopup, 'document.querySelector("#reloadPage").click(); ' + metrics), ['0','0','0']);
     await until(() => evaluate(tab, 'performance.timeOrigin !== ' + beforeSecond), 'segunda recarga desde la misma ventana');
@@ -504,9 +541,96 @@ async function verify() {
       metrics + '.join(",") === "5,2,1"'),
       'segunda recarga termina en la misma ventana', 15000);
     assert.deepEqual(await evaluate(livePopup, metrics), ['5','2','1']);
+    await evaluate(settings, 'chrome.storage.session.set({"activity:automaticSamples": Array(18).fill(Date.now())})');
+    const exhausted = await evaluate(livePopup, `(async () => {
+      const params = new URL(location.href).searchParams;
+      const tabId = Number(params.get("tab"));
+      const frame = await chrome.webNavigation.getFrame({tabId, frameId: 0});
+      const result = await chrome.runtime.sendMessage({
+        action: "popup:reloadProgress", expected: {tabId, documentId: params.get("document")},
+        knownDocumentId: frame.documentId, sample: true, filtering: true, cosmeticEnabled: true
+      });
+      return [result.activity?.blocked, result.activity?.blockCountStale];
+    })()`);
+    assert.deepEqual(exhausted, [5, true], 'agotar el presupuesto automático conserva el último recuento con estado desactualizado');
     console.log(product, 'la ventana permanece abierta tras recargar, cambiar el foco y volver a recargar con datos reales');
 
     return;
+  }
+
+  let workerSession;
+  if (locale === "es") {
+    const worker = await until(async () => {
+      const {targetInfos} = await send('Target.getTargets');
+      return targetInfos.find(target => target.type === 'service_worker' && target.url === 'chrome-extension://' + id + '/background/service-worker.js');
+    }, 'service worker disponible');
+    workerSession = await attach(worker.targetId);
+    const visual = await openPopup(id, siteUrl);
+    const toggleVisual = () => evaluate(visual, `(() => {
+      document.querySelector("#troubleshooting").open = true;
+      document.querySelector("#cosmeticPause").click();
+      return true;
+    })()`);
+    const visualStatus = paused => evaluate(visual, 'Boolean(document.querySelector("#cosmeticStatus").textContent) === ' + paused +
+      ' && !document.querySelector("#cosmeticPause").disabled');
+    await toggleVisual();
+    await until(() => visualStatus(true), 'preferencia de filtro visual aplicada');
+    await until(() => evaluate(tab, adDisplay + ' !== "none"'), 'desactivar solo el filtro recupera el elemento');
+    const beforeVisualReload = await evaluate(tab, 'performance.timeOrigin');
+    await send('Page.reload', {}, tab);
+    await until(() => evaluate(tab, 'performance.timeOrigin !== ' + beforeVisualReload +
+      ' && document.readyState === "complete" && !!window.fixtureRequests'), 'recarga con excepción visual');
+    assert.deepEqual(await evaluate(tab, 'window.fixtureRequests'), [false, false], 'la protección de red sigue activa');
+    assert.notEqual(await evaluate(tab, adDisplay), 'none', 'la pausa visual persiste al recargar');
+    const {targetId: visualSubdomain} = await send('Target.createTarget', {
+      url: 'http://' + fixtureSubdomain + ':' + port + '/', background: true
+    });
+    const subdomain = await attach(visualSubdomain);
+    await until(() => evaluate(subdomain, 'Boolean(document.querySelector("#test-ad")) && ' + adDisplay + ' === "none"'),
+      'la excepción visual solo afecta al dominio exacto');
+    await send('Target.closeTarget', {targetId: visualSubdomain});
+
+    const resumed = await openPopup(id, siteUrl);
+    await evaluate(resumed, 'document.querySelector("#troubleshooting").open = true; document.querySelector("#cosmeticPause").click(); true');
+    await until(() => evaluate(tab, adDisplay + ' === "none"'), 'reactivar el filtro recupera el ocultamiento');
+    await evaluate(workerSession, `(() => {
+      const write = chrome.storage.session.set.bind(chrome.storage.session);
+      globalThis.activityReportRetries = 0;
+      chrome.storage.session.set = async changes => {
+        if (globalThis.activityReportRetries === 0 && Object.values(changes).some(value => value?.hidden >= 101)) {
+          globalThis.activityReportRetries++;
+          chrome.storage.session.set = write;
+          throw new Error("Fallo temporal simulado al guardar la actividad");
+        }
+        return write(changes);
+      };
+      return true;
+    })()`);
+    await evaluate(tab, `(() => {
+      const group = document.createDocumentFragment();
+      for (let n = 0; n < 100; n++) {
+        const element = document.createElement("aside");
+        element.className = ${JSON.stringify(cosmeticSelector.slice(1))};
+        element.dataset.burst = "";
+        group.append(element);
+      }
+      const control = document.createElement("button");
+      control.id = "burst-control";
+      control.addEventListener("click", () => { control.dataset.working = "true"; });
+      group.append(control);
+      document.querySelector("main").append(group);
+      control.click();
+      return true;
+    })()`);
+    const dynamic = await openPopup(id, siteUrl);
+    await until(() => evaluate(dynamic, `chrome.runtime.sendMessage({action: "popup:get", cached: true}).then(result => result.site?.hidden >= 101)`), 'las coincidencias se actualizan al insertar 100 elementos');
+    assert.equal(await evaluate(workerSession, 'globalThis.activityReportRetries'), 1,
+      'la actividad se registra aunque falle el primer guardado');
+    assert.equal(await evaluate(tab, 'document.querySelector("#burst-control").dataset.working'), 'true');
+    assert.notEqual(await evaluate(tab, 'getComputedStyle(document.querySelector("#burst-control")).display'), 'none');
+    await evaluate(tab, 'document.querySelectorAll("[data-burst], #burst-control").forEach(element => element.remove()); true');
+    console.log(product, 'pausa visual reversible, bloqueo de red activo y 100 inserciones dinámicas verificadas');
+
   }
 
   const popup = await openPopup(id, siteUrl);
@@ -525,6 +649,8 @@ async function verify() {
   assert.equal(await evaluate(popup, 'document.documentElement.lang'), language.tag);
   assert.equal(await evaluate(popup, 'document.querySelector("#startPicker").textContent'), localeMessages.pickerStart.message);
   assert.equal(await evaluate(popup, 'document.querySelector("#reloadPage").textContent'), localeMessages.reloadPage.message);
+  assert.equal(await evaluate(popup, 'document.querySelector("#cosmeticPause").textContent'), localeMessages.cosmeticPause.message);
+  assert.equal(await evaluate(popup, 'document.querySelector("#scriptBlocks summary").textContent'), localeMessages.scriptBlockHeading.message);
   assert.equal(await evaluate(popup, 'document.querySelector("#rememberPicker").textContent'), localeMessages.pickerRemember.message);
   if (locale !== 'es') {
     await send('Page.navigate', {url: 'http://' + phishingHost + ':' + port + '/'}, tab);
@@ -557,11 +683,6 @@ async function verify() {
     initialCount = await evaluate(popup, blockCount);
   }
   assert.equal(initialCount, '2', 'recuento inicial del popup');
-  const worker = await until(async () => {
-    const {targetInfos} = await send('Target.getTargets');
-    return targetInfos.find(target => target.type === 'service_worker' && target.url === 'chrome-extension://' + id + '/background/service-worker.js');
-  }, 'service worker disponible');
-  const workerSession = await attach(worker.targetId);
   await evaluate(workerSession, `globalThis.originalGetMatchedRules = chrome.declarativeNetRequest.getMatchedRules;
     chrome.declarativeNetRequest.getMatchedRules = async () => { throw new Error('Cuota agotada en la prueba'); }; true`);
   await evaluate(popup, 'document.querySelector("#refresh").click()');
@@ -584,7 +705,7 @@ async function verify() {
   assert.ok(await evaluate(popup, 'document.querySelector("#blockCountStale").hidden'));
   await evaluate(settings, `(async () => {
     for (const enabled of [false, true]) {
-      await chrome.tabs.sendMessage(${activeSite.tabId}, {action: "content:policy", enabled}, {documentId: "${activeSite.documentId}"});
+      await chrome.tabs.sendMessage(${activeSite.tabId}, {action: "content:policy", enabled, cosmeticEnabled: enabled}, {documentId: "${activeSite.documentId}"});
     }
   })()`);
   // Wait for the content script without spending Chromium's matched-rule quota.
@@ -611,9 +732,14 @@ async function verify() {
 
   await evaluate(popup, 'document.querySelector("#sitePause").click()');
   await until(() => evaluate(tab, adDisplay + ' !== "none"'), 'pause immediately restores ad element');
-  await evaluate(tab, '(() => { const script = document.createElement("script"); script.src = "http://doubleclick.net:' + port + '/paused.js"; document.head.append(script); return true; })()');
-  await until(() => hits.get('doubleclick.net') === 1, 'paused site allows request');
   await until(() => evaluate(popup, '!document.querySelector("#sitePause").disabled && document.querySelector("#protectionStatus").textContent === "En pausa en este sitio"'), 'pausa confirmada con otra pestaña congelada');
+  const beforeSitePauseRequest = hits.get('doubleclick.net') ?? 0;
+  assert.equal(await evaluate(tab, 'new Promise(resolve => { const script = document.createElement("script"); ' +
+    'script.onload = () => resolve(true); script.onerror = () => resolve(false); ' +
+    'script.src = "http://doubleclick.net:' + port + '/paused.js"; document.head.append(script); })'), true,
+    'paused site allows request');
+  assert.ok(hits.get('doubleclick.net') > beforeSitePauseRequest);
+
   await send('Page.setWebLifecycleState', {state: 'active'}, frozenTab);
   await until(() => evaluate(frozenTab, adDisplay + ' !== "none"'), 'la pestaña descongelada aplica la pausa');
   await send('Page.setWebLifecycleState', {state: 'frozen'}, frozenTab);
@@ -854,10 +980,12 @@ async function verify() {
   await videoCheck("moderate");
   assert.deepEqual(await levels(), [true, true, true, true, false, false]);
   assert.equal(await evaluate(tab, 'window.extraTracking'), true);
+  assert.deepEqual(await evaluate(tab, 'window.reviewedResources'), [false, false, true, true, true]);
   await changeLevel('medium');
   await videoCheck('medium');
   assert.deepEqual(await levels(), [true, true, true, false, false, false]);
   assert.equal(await evaluate(tab, 'window.extraTracking'), false);
+  assert.deepEqual(await evaluate(tab, 'window.reviewedResources'), [false, false, false, false, true]);
   for (const [path, result] of [
     ['catalog?utm_source=blog&fbclid=fixture', 'catalog'],
     ['catalog?utm_source=blog&variant=7', 'catalog?variant=7'],
@@ -885,6 +1013,7 @@ async function verify() {
   await changeLevel('severe');
   await videoCheck('severe');
   assert.deepEqual(await levels(), [true, false, false, false, false, false]);
+  assert.deepEqual(await evaluate(tab, 'window.reviewedResources'), [false, false, false, false, false]);
   const strictPopup = await openPopup(id, profilesUrl);
   assert.equal(await evaluate(strictPopup, 'document.querySelector("#currentLevel").textContent'), 'Nivel · Severa');
   const allowDomain = async (popup, domain) => {
@@ -937,7 +1066,7 @@ async function verify() {
     'document.querySelector("#openReport").click(); true');
   await until(() => evaluate(diagnostics, 'document.querySelector("#reportDialog").open'), 'diálogo de diagnóstico');
   const report = () => evaluate(diagnostics, 'document.querySelector("#reportPreview").value');
-  assert.ok((await report()).includes("CapiGuard " + version));
+  assert.ok((await report()).includes("CapiGuard " + version + " · " + id));
   assert.match(await report(), /AdGuard Tracking Protection · 20/);
   assert.ok(!(await report()).includes(fixtureHost) && !(await report()).includes('product=one'));
   await evaluate(diagnostics, 'document.querySelector("#reportIncludeDomain").click(); true');
@@ -1022,8 +1151,22 @@ async function verify() {
   await send('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...confirmPoint }, tab);
   await send('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...confirmPoint }, tab);
   await until(() => evaluate(tab, bannerDisplay + ' === "none"'), 'la confirmación guarda y oculta');
+  await evaluate(workerSession, `(() => {
+    const read = chrome.storage.local.get;
+    globalThis.policyReadFailures = 0;
+    chrome.storage.local.get = async (keys) => {
+      if (keys === "cosmeticExceptions" && new Error().stack.includes("contentPolicy")) {
+        chrome.storage.local.get = read;
+        globalThis.policyReadFailures++;
+        throw new Error("Temporary policy read failure");
+      }
+      return read.call(chrome.storage.local, keys);
+    };
+  })()`);
   await send('Page.reload', {}, tab);
-  await until(() => evaluate(tab, 'document.querySelector("#manual-banner") && ' + bannerDisplay + ' === "none"'), 'el guardado persiste al recargar');
+  await until(() => evaluate(tab, 'document.querySelector("#manual-banner") && ' + bannerDisplay + ' === "none"'),
+    'el filtro guardado se recupera tras un fallo temporal durante la recarga');
+  assert.equal(await evaluate(workerSession, 'globalThis.policyReadFailures'), 1);
   await evaluate(tab, 'const duplicate = document.querySelector("#manual-banner").cloneNode(); document.body.append(duplicate); true');
   await until(() => evaluate(tab, bannerDisplay + ' !== "none"'), 'una coincidencia ambigua restaura el elemento');
   await evaluate(tab, 'document.querySelectorAll("#manual-banner")[1].remove(); true');
@@ -1046,6 +1189,29 @@ async function verify() {
   await until(() => evaluate(tab, bannerDisplay + ' !== "none"'), 'restauración individual');
   assert.deepEqual(await evaluate(settings, 'chrome.storage.local.get("savedElements").then(x => x.savedElements)'), {});
   console.log(product, 'guarda un elemento con vista previa, protege coincidencias ambiguas y permite restaurarlo');
+
+  const selectorPanel = await openPopup(id, siteUrl);
+  const submitSelector = (selector) => evaluate(selectorPanel, `document.querySelector("#manualElementRule").open = true;
+    document.querySelector("#elementSelector").value = ${JSON.stringify(selector)};
+    document.querySelector("#elementSelectorForm").requestSubmit(); true`);
+  await submitSelector("a#manual-banner, body");
+  await until(() => evaluate(selectorPanel, 'document.querySelector("#notice").textContent === ' +
+    JSON.stringify(localeMessages.elementSelectorInvalid.message)), "rechaza selectores compuestos");
+  await submitSelector("a#future-banner");
+  await until(() => evaluate(selectorPanel, 'document.querySelector("#savedElementList").textContent.includes("a#future-banner")'),
+    "guarda manualmente un selector antes de que aparezca el elemento");
+  const futureBanner = 'document.querySelector("#future-banner")';
+  await evaluate(tab, 'const future = document.querySelector("#manual-banner").cloneNode(); future.id = "future-banner"; document.body.append(future); true');
+  await until(() => evaluate(tab, 'getComputedStyle(' + futureBanner + ').display === "none"'), "aplica el selector al aparecer el elemento");
+  await evaluate(selectorPanel, 'document.querySelector("#openReport").click(); true');
+  await until(() => evaluate(selectorPanel, 'document.querySelector("#reportDialog").open && ' +
+    'document.querySelector("#reportPreview").value.includes("guardados 1 · recibidos 1 · aplicados 1")'),
+    "el diagnóstico distingue selectores guardados, recibidos y aplicados");
+  await evaluate(selectorPanel, 'document.querySelector("#reportDialog").close(); true');
+  await evaluate(selectorPanel, 'document.querySelector("#savedElementList button").click(); true');
+  await until(() => evaluate(tab, 'getComputedStyle(' + futureBanner + ').display !== "none"'), "deshacer restaura el elemento");
+  await evaluate(tab, futureBanner + '.remove(); true');
+  console.log(product, "valida un selector manual, aplica la coincidencia única y permite deshacerlo");
 
   const languageSelect = 'document.querySelector("#interfaceLanguage")';
   assert.equal(await evaluate(settings, languageSelect + '.value'), 'auto');
@@ -1079,6 +1245,62 @@ async function verify() {
       'aviso de phishing en el idioma seleccionado ' + choice);
   }
   console.log(product, 'cambia el idioma desde Ajustes y aplica la preferencia al popup, los errores y el aviso local');
+
+  await changeLevel("moderate");
+  const customUrl = siteUrl + "script-rules";
+  const readScripts = async (url) => {
+    const time = await evaluate(tab, "performance.timeOrigin");
+    await send("Page.navigate", { url }, tab);
+    await until(() => evaluate(tab, "performance.timeOrigin !== " + time + " && Boolean(window.scriptProof)"), "página de reglas personalizada cargada");
+    return evaluate(tab, "window.scriptProof");
+  };
+  assert.deepEqual(await readScripts(customUrl), [true, true]);
+  const scriptPanel = await openPopup(id, customUrl);
+  const prepareSiteRules = paths => evaluate(scriptPanel, `document.querySelector("#scriptBlocks").open = true;
+    document.querySelector("#scriptBlockPath").value = ${JSON.stringify(paths)};
+    document.querySelector("#scriptBlockSelector").value = "div#rules-banner"; true`);
+  await prepareSiteRules("/js/capiguard-fixture.js\nhttps://other.test/bad.js");
+  await evaluate(scriptPanel, 'document.querySelector("#scriptBlockForm").requestSubmit(); true');
+  await until(() => evaluate(scriptPanel, 'document.querySelector("#notice").dataset.tone === "warn"'), "el lote inválido se rechaza");
+  assert.equal(await evaluate(scriptPanel, 'document.querySelector("#scriptBlockList").children.length'), 0);
+  assert.equal(await evaluate(scriptPanel, 'document.querySelector("#savedElementList").children.length'), 0);
+  const rejectedBatch = await evaluate(settings, 'chrome.storage.local.get(["scriptBlocks", "savedElements"])');
+  assert.deepEqual(rejectedBatch.scriptBlocks ?? [], []);
+  assert.deepEqual(rejectedBatch.savedElements ?? {}, {});
+  await prepareSiteRules("/js/capiguard-fixture.js\n/js/another-ad.js");
+  const beforeSaveAndReload = await evaluate(tab, "performance.timeOrigin");
+  await evaluate(scriptPanel, 'document.querySelector("#saveRulesAndReload").click(); true');
+  await until(() => evaluate(tab, "performance.timeOrigin !== " + beforeSaveAndReload + " && Boolean(window.scriptProof)"),
+    "Guardar y recargar abre un documento nuevo solo después de guardar el lote");
+  assert.deepEqual(await evaluate(tab, "window.scriptProof"), [false, true], "bloquea solo la ruta exacta con cualquier consulta");
+  await until(() => evaluate(tab, 'getComputedStyle(document.querySelector("#rules-banner")).display === "none"'),
+    "aplica también el selector guardado por el mismo formulario");
+  const reloadPanel = await openPopup(id, customUrl);
+  await evaluate(settings, `(async () => {
+    const rules = await chrome.declarativeNetRequest.getDynamicRules();
+    const savedRule = rules.find(rule => rule.condition.regexFilter?.includes("/js/capiguard-fixture"));
+    if (!savedRule) throw new Error("Custom rule missing before the test");
+    await chrome.declarativeNetRequest.updateDynamicRules({removeRuleIds: [savedRule.id]});
+  })()`);
+  const previousDocument = await evaluate(tab, "performance.timeOrigin");
+  await evaluate(reloadPanel, 'document.querySelector("#reloadPage").click(); true');
+  await until(() => evaluate(tab, "performance.timeOrigin !== " + previousDocument + " && Boolean(window.scriptProof)"),
+    "Recargar página abre un documento nuevo");
+  assert.deepEqual(await evaluate(tab, "window.scriptProof"), [false, true], "la recarga recupera el bloqueo guardado");
+  const otherOrigin = "http://" + cdnHost + ":" + port + "/script-rules";
+  assert.deepEqual(await readScripts(otherOrigin), [true, true, true], "otro sitio carga sus propios scripts y el script externo");
+  assert.deepEqual(await readScripts("http://" + fixtureSubdomain + ":" + port + "/script-rules").then(result => result.slice(0, 2)),
+    [true, true], "los scripts propios del subdominio se conservan");
+  await readScripts(customUrl);
+  const undoPanel = await openPopup(id, customUrl);
+  await evaluate(undoPanel, 'document.querySelector("#scriptBlocks").open = true; document.querySelector("#scriptBlockList button").click(); true');
+  await until(() => evaluate(undoPanel, 'document.querySelector("#scriptBlockList").children.length === 1'), "deshacer elimina la primera ruta");
+  await evaluate(undoPanel, 'document.querySelector("#scriptBlockList button").click(); true');
+  await until(() => evaluate(undoPanel, '!document.querySelector("#scriptBlockList").children.length'), "deshacer elimina la segunda ruta");
+  await evaluate(undoPanel, 'document.querySelector("#savedElementList button").click(); true');
+  await until(() => evaluate(tab, 'getComputedStyle(document.querySelector("#rules-banner")).display !== "none"'), "deshacer restaura el elemento");
+  assert.deepEqual(await readScripts(customUrl), [true, true], "el script vuelve a cargar al deshacer y recargar");
+  console.log(product, "aplica la regla de script, conserva los otros sitios y deshace el bloqueo");
 }
 
 try {

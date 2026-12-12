@@ -45,10 +45,30 @@
           <p id="siteLevelHelp" class="muted"></p>
         </div>
         <p id="visitHelp" class="muted" data-i18n="troubleshootHelp">Prueba a recargar esta pestaña con el filtrado en pausa. Puedes reanudarlo aquí. La pausa termina al salir del dominio o cerrar la pestaña.</p>
+        <p id="cosmeticStatus" role="status" class="muted"></p>
         <div class="site-actions">
+          <button id="cosmeticPause" type="button" class="button quiet" hidden></button>
           <button id="visitPause" data-i18n="pauseReload" class="button quiet">Pausar y recargar</button>
           <button id="openReport" class="button quiet" data-i18n="reportProblem">Reportar problema</button>
         </div>
+      </details>
+      <details id="scriptBlocks" class="troubleshooting" hidden>
+        <summary data-i18n="scriptBlockHeading">Reglas de scripts para este sitio</summary>
+        <p id="scriptOrigin" class="muted"></p>
+        <p id="scriptBlockHelp" class="muted" data-i18n="scriptBlockHelp"></p>
+        <form id="scriptBlockForm">
+          <label for="scriptBlockPath" data-i18n="scriptBlockPathLabel">Rutas de los scripts</label>
+          <textarea id="scriptBlockPath" rows="2" placeholder="/js/archivo.js" required maxlength="2171"
+            aria-describedby="scriptOrigin scriptBlockHelp" autocapitalize="off" spellcheck="false"></textarea>
+          <label for="scriptBlockSelector" data-i18n="scriptBlockSelectorLabel">Selector visual opcional</label>
+          <input id="scriptBlockSelector" type="text" placeholder="div#banner" maxlength="75"
+            autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div class="site-actions">
+            <button id="addScriptBlock" type="submit" class="button quiet" data-i18n="scriptBlockAdd">Guardar reglas</button>
+            <button id="saveRulesAndReload" type="submit" class="button quiet" data-i18n="saveRulesAndReload">Guardar y recargar</button>
+          </div>
+        </form>
+        <ul id="scriptBlockList" class="data-list"></ul>
       </details>
       <details id="resourceExceptions" class="troubleshooting" hidden>
         <summary data-i18n="resourceExceptions">Permitir un recurso externo</summary>
@@ -100,6 +120,18 @@
           <button id="rememberPicker" type="button" data-i18n="pickerRemember" class="button quiet">Guardar elemento oculto</button>
           <button id="restorePicker" type="button" class="button quiet" hidden></button>
         </div>
+        <details id="manualElementRule" class="troubleshooting" hidden>
+          <summary data-i18n="elementSelectorHeading">Añadir un selector visual</summary>
+          <p id="elementSelectorHelp" class="muted" data-i18n="elementSelectorHelp"></p>
+          <form id="elementSelectorForm">
+            <label for="elementSelector" data-i18n="elementSelectorLabel">Selector del elemento</label>
+            <div class="resource-input">
+              <input id="elementSelector" type="text" placeholder="div#banner" required maxlength="75"
+                aria-describedby="elementSelectorHelp" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <button id="saveElementSelector" class="button quiet" data-i18n="pickerSaveConfirm">Guardar y ocultar</button>
+            </div>
+          </form>
+        </details>
         <section id="savedElementSection" hidden>
           <h3 data-i18n="pickerSaved">Elementos guardados</h3>
           <ul id="savedElementList" class="data-list"></ul>

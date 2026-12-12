@@ -17,7 +17,7 @@ const riskExplanation = {
   none: message("riskNoneHelp")
 };
 const listNames = { easylist: "EasyList", easyprivacy: "EasyPrivacy", tracker_rules: "CapiGuard", adguard_es_pt: message("regionalName"),
-  adguard_tracking: "AdGuard Tracking Protection", privacy_medium: message("level_medium"), privacy_severe: message("level_severe") };
+  adguard_tracking: "AdGuard Tracking Protection", privacy_medium: message("level_medium"), privacy_severe: message("level_severe"), custom_scripts: message("scriptBlockCounter") };
 const categories = {
   Analytics: message("analytics"), "Social Media": message("social"),
   Advertising: message("advertising"), Marketing: message("trackerMarketing")
@@ -27,6 +27,7 @@ const resourceDomain = byId("resourceDomain");
 const activityTab = byId("tabActivity");
 const cookiesTab = byId("tabCookies");
 const sitePause = byId("sitePause");
+const cosmeticPause = byId("cosmeticPause");
 const siteResumeReload = byId("siteResumeReload");
 const visitPause = byId("visitPause");
 const visitResume = byId("visitResume");
@@ -36,6 +37,7 @@ const reloadPage = byId("reloadPage");
 const reloadStatus = byId("reloadStatus");
 const confirmCookies = byId("confirmCookies");
 const siteLevel = byId("siteLevel");
+const scriptBlockPath = byId("scriptBlockPath");
 const copyCleanLink = byId("copyCleanLink");
 const cleanLinkFallback = byId("cleanLinkFallback");
 const reportDialog = byId("reportDialog");
@@ -69,19 +71,26 @@ function updateButtons() {
   refresh.disabled = busy;
   reloadPage.disabled = busy || !snapshot?.site;
   siteLevel.disabled = busy || !snapshot?.site;
+  scriptBlockPath.disabled = busy;
+  byId("addScriptBlock").disabled = busy;
+  byId("scriptBlockSelector").disabled = busy;
+  byId("saveRulesAndReload").disabled = busy;
   copyCleanLink.disabled = busy;
   byId("openReport").disabled = busy;
   byId("startPicker").disabled = busy;
   byId("rememberPicker").disabled = busy;
+  byId("elementSelector").disabled = busy;
+  byId("saveElementSelector").disabled = busy;
   byId("restorePicker").disabled = busy;
   sitePause.disabled = busy;
+  cosmeticPause.disabled = busy;
   siteResumeReload.disabled = busy;
   visitPause.disabled = busy;
   visitResume.disabled = busy;
   bulk.disabled = busy || !snapshot?.site?.cookies?.length;
   resourceDomain.disabled = busy;
   byId("allowResource").disabled = busy;
-  for (const button of document.querySelectorAll("#cookiesList button, #allowedResources button, #savedElementList button")) button.disabled = busy;
+  for (const button of document.querySelectorAll("#cookiesList button, #allowedResources button, #savedElementList button, #scriptBlockList button")) button.disabled = busy;
 }
 
 function createRow(title, subtitle) {
@@ -136,7 +145,9 @@ function render(response, animateCounts = false) {
   siteResumeReload.hidden = sitePause.hidden || !site?.pause;
   visitResume.hidden = !protection.enabled || !site?.visitPaused || Boolean(site.pause);
   byId("troubleshooting").hidden = !site;
-  byId("elementActions").hidden = !site?.filtering;
+  byId("elementActions").hidden = !site?.filtering || site.cosmeticPaused;
+  byId("manualElementRule").hidden = byId("elementActions").hidden;
+  cosmeticPause.hidden = !site || (!site.filtering && !site.cosmeticPaused);
   visitPause.hidden = !site?.filtering;
   byId("visitHelp").hidden = !site?.filtering;
   copyCleanLink.hidden = !site?.cleanLinkAvailable;
@@ -153,6 +164,7 @@ function render(response, animateCounts = false) {
   currentLevel.hidden = !protection.enabled;
   currentLevel.textContent = message("currentLevel", message("level_" + (site?.level ?? protection.privacyLevel)));
   byId("resourceExceptions").hidden = !site?.filtering || site.level !== "severe";
+  byId("scriptBlocks").hidden = !site;
   if (!site) return;
   siteLevel.value = site.levelOverride?.domain === site.host ? site.levelOverride.level : "";
   const inherited = site.levelOverride?.domain && site.levelOverride.domain !== site.host;
@@ -160,7 +172,10 @@ function render(response, animateCounts = false) {
     ? message("siteLevelInherited", site.levelOverride.domain)
     : message("siteLevelHelp");
   renderResourceExceptions(site.resourceExceptions);
+  renderScriptBlocks(site);
 
+  cosmeticPause.textContent = message(site.cosmeticPaused ? "cosmeticResume" : "cosmeticPause");
+  status(byId("cosmeticStatus"), site.cosmeticPaused ? message("cosmeticPausedStatus") : "");
   sitePause.textContent = site.pause && site.pause !== site.host ? message("resumeDomain", site.pause)
     : site.pause ? message("resumeSite") : message("sitePause");
   const blocked = byId("trackersBlocked");
@@ -251,6 +266,51 @@ function render(response, animateCounts = false) {
   }));
 }
 
+function renderScriptBlocks(site) {
+  byId("scriptOrigin").textContent = site.origin;
+  byId("scriptBlockList").replaceChildren(...site.scriptBlocks.map(path => {
+    const row = createRow(path, "");
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "button quiet";
+    remove.textContent = message("scriptBlockUndo");
+    remove.setAttribute("aria-label", message("scriptBlockUndoPath", path));
+    remove.addEventListener("click", () => void operate(async () => {
+      await updateScriptBlock(path, false);
+      if (snapshot.site) scriptBlockPath.focus();
+    }));
+    row.append(remove);
+    return row;
+  }));
+}
+
+async function updateScriptBlock(path, blocked) {
+  await request("popup:scriptBlock", { expected: currentDocument(), path, blocked });
+  await load(true);
+  status(byId("notice"), message("reloadToApply"));
+}
+
+byId("scriptBlockForm").addEventListener("submit", event => {
+  event.preventDefault();
+  void operate(async () => {
+    const paths = scriptBlockPath.value.split("\n").map(path => path.trim()).filter(Boolean);
+    const selector = byId("scriptBlockSelector").value.trim();
+    const expected = currentDocument();
+    await request("popup:saveSiteRules", { expected, paths, selector });
+    await load(true);
+    if (snapshot.site?.documentId !== expected.documentId || snapshot.site.tabId !== expected.tabId) {
+      throw new Error(message("errorPageChangedRetry"));
+    }
+    if (!paths.every(path => snapshot.site.scriptBlocks.includes(path)) ||
+        (selector && !snapshot.site.savedElements.includes(selector))) {
+      throw new Error(message("customRulesUnconfirmed"));
+    }
+    byId("scriptBlockForm").reset();
+    if (event.submitter?.id === "saveRulesAndReload") await reloadCurrentPage();
+    else status(byId("notice"), message("customRulesSaved", snapshot.site.host), "good");
+  });
+});
+
 function renderResourceExceptions(domains) {
   byId("allowedResources").replaceChildren(...domains.map((domain) => {
     const item = document.createElement("li");
@@ -274,8 +334,8 @@ async function updateResourceException(domain, allow) {
   status(byId("notice"), message("reloadToApply"));
 }
 
-async function load(cached = false) {
-  render(await request("popup:get", { cached }));
+async function load(cached = false, animateCounts = false) {
+  render(await request("popup:get", { cached }), animateCounts);
 }
 
 function resetPageActivity() {
@@ -317,27 +377,43 @@ async function showReloadProgress(expected, mode) {
     let completeAt;
     let sampled = false;
     let nextSample = 0;
+    let current;
     while (performance.now() < deadline) {
       await new Promise(resolve => setTimeout(resolve, 350));
       const now = performance.now();
       if (now - resetAt < 600) continue;
       const sample = now >= nextSample;
-      const progress = await request("popup:reloadProgress", { expected, sample });
+      const progress = await request("popup:reloadProgress", {
+        expected, sample, knownDocumentId: current?.documentId,
+        filtering: current?.filtering, cosmeticEnabled: current?.filtering && !current.cosmeticPaused
+      });
       if (progress.pending) continue;
       if (sample) {
         // Leave room in Chromium's matched-rules quota for subsequent reloads.
         nextSample = now + (sampled ? 4000 : 1100);
         sampled = true;
       }
-      render(progress, true);
-      updateButtons();
-      if (!progress.site) return;
+      if (progress.activity) {
+        const changed = Object.entries(progress.activity).some(([key, value]) =>
+          JSON.stringify(value) !== JSON.stringify(current[key]));
+        if (changed) {
+          current = { ...current, ...progress.activity };
+          render({ ...snapshot, site: current }, true);
+        }
+      } else {
+        current = progress.site;
+        render(progress, true);
+        updateButtons();
+        completeAt = undefined;
+        if (!current) return;
+      }
       if (!progress.loading && completeAt === undefined) {
         completeAt = now;
       }
-      if (completeAt !== undefined && now - completeAt >= 8500 && sample) return;
+      if (completeAt !== undefined && now - completeAt >= 8500 && sample) break;
     }
     if (snapshot === before || snapshot.site?.documentId === expected.documentId) throw new Error(message("reloadTimedOut"));
+    await load(true, true);
   } catch (error) {
     if (snapshot === before) {
       if (before) render(before);
@@ -403,6 +479,18 @@ for (const tab of [activityTab, cookiesTab]) {
   });
 }
 
+const elementSelectorForm = byId("elementSelectorForm");
+elementSelectorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  void operate(async () => {
+    await request("popup:saveElementSelector", {
+      expected: currentDocument(), selector: byId("elementSelector").value
+    });
+    elementSelectorForm.reset();
+    await load();
+  });
+});
+
 for (const id of ["startPicker", "rememberPicker"]) {
   byId(id).addEventListener("click", () => void operate(async () => {
     const remember = id === "rememberPicker";
@@ -451,12 +539,13 @@ copyCleanLink.addEventListener("click", () => void operate(async () => {
   }
 }));
 
-function renderReport(response, dates) {
+function renderReport(response, dates, rules) {
   const { site, protection } = response;
   const protectionStatus = protection.partial ? "protectionPartial" : !protection.enabled ? "pausedGlobal"
     : site.pause ? "pausedSite" : site.visitPaused ? "pausedTab" : "active";
   const rows = [
-    "CapiGuard " + chrome.runtime.getManifest().version,
+    // Cada carpeta desempaquetada recibe otro ID y otro almacenamiento: el ID distingue la instalación.
+    "CapiGuard " + chrome.runtime.getManifest().version + " · " + chrome.runtime.id,
     message("currentLevel", message("level_" + site.level)),
     message("protection") + " · " + message(protectionStatus),
     message("reportBlocked", String(site.blocked ?? message("noData"))) +
@@ -469,6 +558,16 @@ function renderReport(response, dates) {
       ...site.detections.map(item => item.name)].filter(Boolean).join(" · ") || message("reportNoSignals")),
     ...dates.map(([name, date]) => name + " · " + date)
   ];
+  if (rules) {
+    rows.push(
+      message("reportCustomScripts", [String(rules.installedScripts), String(rules.savedScripts),
+        String(site.blockSources?.custom_scripts ?? message("noData"))]),
+      message("reportCustomSelectors", [String(rules.savedSelectors),
+        String(rules.receivedSelectors ?? message("noData")), String(rules.appliedSelectors ?? message("noData"))]),
+      message(rules.cosmeticEnabled === null ? "reportCosmeticUnreachable"
+        : rules.cosmeticEnabled ? "reportCosmeticOn" : "reportCosmeticOff")
+    );
+  }
   if (reportDomain.checked) rows.push(message("reportDomain", site.host));
   byId("reportPreview").value = rows.join("\n");
 }
@@ -477,7 +576,7 @@ let reportData;
 reportDomain.addEventListener("change", () => renderReport(...reportData));
 byId("openReport").addEventListener("click", () => void operate(async () => {
   const source = snapshot;
-  const dates = await Promise.all(listMetadata.map(async ([name, path, field]) => {
+  const datesTask = Promise.all(listMetadata.map(async ([name, path, field]) => {
     try {
       const result = await fetch(chrome.runtime.getURL(path));
       if (!result.ok) throw new Error("metadata");
@@ -487,7 +586,11 @@ byId("openReport").addEventListener("click", () => void operate(async () => {
       return [name, message("dateUnavailable")];
     }
   }));
-  reportData = [source, dates];
+  const [dates, rules] = await Promise.all([
+    datesTask,
+    request("popup:ruleStatus", { expected: currentDocument() }).catch(() => null)
+  ]);
+  reportData = [source, dates, rules];
   reportDomain.checked = false;
   status(byId("reportStatus"), "");
   renderReport(...reportData);
@@ -507,6 +610,10 @@ byId("copyReport").addEventListener("click", async () => {
 byId("openSettings").addEventListener("click", () => void chrome.runtime.openOptionsPage());
 refresh.addEventListener("click", () => void operate(load));
 reloadPage.addEventListener("click", () => void operate(() => reloadCurrentPage()));
+cosmeticPause.addEventListener("click", () => void operate(async () => {
+  await request("popup:cosmeticPause", { paused: !snapshot.site.cosmeticPaused, expected: currentDocument() });
+  await load(true);
+}));
 sitePause.addEventListener("click", () => void operate(async () => {
   await request("popup:sitePause", { paused: !snapshot.site.pause, expected: currentDocument() });
   await load();

@@ -9,6 +9,14 @@ export function validElementRule(rule) {
     typeof rule.value === "string" && tokenPattern.test(rule.value);
 }
 
+export function parseElementSelector(selector) {
+  const match = typeof selector === "string" && /^([a-z]+)([.#])([\w-]+)$/.exec(selector.trim());
+  if (!match) return null;
+  const [, tag, separator, value] = match;
+  const rule = { tag, kind: separator === "#" ? "id" : "class", value };
+  return validElementRule(rule) ? rule : null;
+}
+
 export const elementRuleId = ({ tag, kind, value }) => tag + (kind === "id" ? "#" : ".") + value;
 
 export function siteElements(saved, host) {

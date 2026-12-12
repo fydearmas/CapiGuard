@@ -6,9 +6,13 @@
 
 Desktop extension for **Chrome and Microsoft Edge** on Chromium 145 or later. CapiGuard blocks ads and trackers, shows activity on the current page, and warns you about destinations on its local phishing list.
 
-CapiGuard 1.4.5 reloads the page while keeping its activity visible in a separate window. Under **Activity**, hide an element until the next reload or save it for that domain with confirmation and individual restore. The local report shows per-list counts and detected signals.
+CapiGuard 1.4.6 reloads the page while keeping its activity visible in a separate window. Under **Activity**, hide an element until the next reload or save it for that domain with confirmation and individual restore. The local report shows per-list counts and detected signals.
 
-EasyList, EasyPrivacy, and PhishDestroy include December 10, 2026 revisions. AdGuard Spanish/Portuguese includes the December 8 revision, and the AdGuard Tracking Protection selection retains its December 6 revision. See the [filter sources](DOCUMENTATION.en.md#rules-and-updates).
+If a site is missing a button or another element, open **This site isn’t working → Turn off visual filtering on this site**. Network blocking and phishing warnings stay active.
+
+Adds script rules by origin and exact path, with an undo control for each block.
+
+EasyList, EasyPrivacy, and PhishDestroy include December 10, 2026 revisions. AdGuard Spanish/Portuguese includes the December 8 revision, and the AdGuard Tracking Protection selection includes its December 11 revision. See the [filter sources](DOCUMENTATION.en.md#rules-and-updates).
 
 ## Install
 

@@ -50,4 +50,8 @@ Consulta [la procedencia, licencia y compilación del filtro regional](adguard-e
 
 ## Selección de AdGuard Tracking Protection
 
-[AdGuard](https://github.com/AdguardTeam/AdguardFilters) publica las reglas originales bajo GPL-3.0. La selección de la versión 2.1.17.16 y los dominios generados usan esa licencia. CapiGuard aplica los siete destinos solo a XHR y ping de terceros en Media y Severa. [Selección](adguard-tracking/source.txt) · [Metadatos](adguard-tracking/source.json) · [Texto de licencia](adguard-es-pt/LICENSE.txt) · [Compilador](../scripts/compile-tracking.mjs)
+[AdGuard](https://github.com/AdguardTeam/AdguardFilters) publica las reglas originales bajo GPL-3.0. La selección de la versión 2.1.17.65 y los dominios generados usan esa licencia. CapiGuard aplica los 21 destinos solo a XHR y ping de terceros en Media y Severa. [Selección](adguard-tracking/source.txt) · [Metadatos](adguard-tracking/source.json) · [Texto de licencia](adguard-es-pt/LICENSE.txt) · [Compilador](../scripts/compile-tracking.mjs)
+
+## Selección de AdGuard DNS
+
+[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) cubre `adservice.google.com` y `afs.googlesyndication.com`. CapiGuard usa esos dos destinos solo para recursos de terceros y conserva las navegaciones principales. La [fuente](https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt) se consultó el 11 de diciembre de 2026 (São Paulo). SHA-256 de la fuente `7bbaac1caaf20b8aa589ff2118d895a16e62a24ee55ca0fe06f8ec1ea442f9d1`. [Licencia GPL-3.0](https://github.com/AdguardTeam/AdGuardSDNSFilter/blob/master/LICENSE).

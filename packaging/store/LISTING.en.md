@@ -1,8 +1,8 @@
-# CapiGuard 1.4.5 store listing and submission
+# CapiGuard 1.4.6 store listing and submission
 
 [Español](LISTING.md) · **English** · [Português (Brasil)](LISTING.pt-BR.md)
 
-Update the existing listings using `dist/capiguard-v1.4.5.zip`. Verify the archive against `dist/capiguard-v1.4.5-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
+Update the existing listings using `dist/capiguard-v1.4.6.zip`. Verify the archive against `dist/capiguard-v1.4.6-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
 
 ## Identity and assets
 
@@ -26,7 +26,7 @@ The short descriptions come from the manifest. Copy the matching long descriptio
 
 Suggested single purpose for the privacy form: protect browsing privacy through local ad and tracker blocking, cookie management for the active site, and warnings about reported phishing destinations.
 
-Version 1.4.5 adds page reload with a persistent activity window, saved elements by domain, and per-list counts in the local report. It updates EasyList, EasyPrivacy, and AdGuard Spanish/Portuguese. Reload the page and follow the new page’s counts in a window that stays open. Under Activity, hide an element temporarily or save it for that domain with preview, confirmation, and individual restore.
+Adds an exact-host switch to turn visual filtering off and back on under **This site isn’t working**. Separates reload activity updates from cookie inventory and shares the automatic count budget across windows. Batches document changes, labels visual matches, and retries activity reports that are not acknowledged. Adds two Google ad hosts for third-party requests across all levels and 14 AdGuard Tracking Protection hosts for XHR and ping in Medium and Strict. Adds script rules by origin and exact path, with an undo control for each block.
 
 CapiGuard works without an account or AI services. Filtering and cookie management happen on your device. Cookie values are discarded when cookies are read and are never stored, displayed, or sent.
 
@@ -36,7 +36,7 @@ Preview each language and replace any older icons, screenshots, and promotional 
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.5. |
+| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.6. |
 | **Store listing** | Select each supported language and paste its long description. Check **Privacy & Security**, links, and the screenshot for that language. Supply the icon and optional promo tile. |
 | **Privacy** | Provide the single purpose and permission justifications. Review data declarations against the policy and the extension's local access to cookies, activity, and content. Select **No** for remote code and verify the public policy link. |
 | **Test instructions** | Use the public-site reviewer instructions below. |
@@ -48,7 +48,7 @@ Preview each language and replace any older icons, screenshots, and promotional 
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.5. |
+| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.6. |
 | **Availability and Properties** | Check public visibility, markets, category, and links. Keep the existing distribution selection. |
 | **Privacy** | Update the single purpose and permission justifications. Select **No** for remote code. Review the data disclosures and certifications, and check the public policy link. |
 | **Store listings → Edit details** | Paste each long description. The short description comes from the manifest. Provide the icon, at least 128 × 128, and the matching Settings screenshot. The promo tile is optional. |

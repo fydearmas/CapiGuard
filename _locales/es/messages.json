@@ -202,7 +202,7 @@
     "message": "Rastreadores detectados"
   },
   "filteredElements": {
-    "message": "Elementos filtrados"
+    "message": "Coincidencias visuales"
   },
   "noData": {
     "message": "Sin datos"
@@ -597,6 +597,18 @@
   "pickerSaveLimit": {
     "message": "Alcanzaste el límite de elementos guardados. Puedes restaurar uno desde Actividad."
   },
+  "elementSelectorHeading": {
+    "message": "Añadir un selector visual"
+  },
+  "elementSelectorLabel": {
+    "message": "Selector del elemento"
+  },
+  "elementSelectorHelp": {
+    "message": "Usa una etiqueta y un identificador o clase, como div#banner o aside.anuncio. Solo se oculta una coincidencia única en este dominio."
+  },
+  "elementSelectorInvalid": {
+    "message": "Escribe una etiqueta seguida de un identificador o una clase, como div#banner."
+  },
   "pickerSaved": {
     "message": "Elementos guardados"
   },
@@ -619,6 +631,43 @@
       }
     }
   },
+  "reportCustomScripts": {
+    "message": "Scripts personalizados · instalados $INSTALLED$ de $SAVED$ · bloqueos $MATCHES$",
+    "placeholders": {
+      "installed": {
+        "content": "$1"
+      },
+      "saved": {
+        "content": "$2"
+      },
+      "matches": {
+        "content": "$3"
+      }
+    }
+  },
+  "reportCustomSelectors": {
+    "message": "Selectores visuales · guardados $SAVED$ · recibidos $RECEIVED$ · aplicados $APPLIED$",
+    "placeholders": {
+      "saved": {
+        "content": "$1"
+      },
+      "received": {
+        "content": "$2"
+      },
+      "applied": {
+        "content": "$3"
+      }
+    }
+  },
+  "reportCosmeticUnreachable": {
+    "message": "Filtro visual · el documento no respondió"
+  },
+  "reportCosmeticOn": {
+    "message": "Filtro visual · activo en el documento"
+  },
+  "reportCosmeticOff": {
+    "message": "Filtro visual · desactivado en el documento"
+  },
   "reportManualHidden": {
     "message": "Elementos ocultos manualmente · $VALUE$",
     "placeholders": {
@@ -637,5 +686,61 @@
   },
   "reportNoSignals": {
     "message": "Ninguna"
+  },
+  "cosmeticPause": {
+    "message": "Desactivar solo el filtro visual en este sitio"
+  },
+  "cosmeticResume": {
+    "message": "Reactivar el filtro visual en este sitio"
+  },
+  "cosmeticPausedStatus": {
+    "message": "Filtro visual desactivado para este sitio. Este ajuste solo afecta a los elementos de la página."
+  },
+  "cosmeticPauseLimit": {
+    "message": "Ya alcanzaste el límite de sitios con el filtro visual desactivado."
+  },
+  "scriptBlockHeading": {
+    "message": "Reglas de scripts para este sitio"
+  },
+  "scriptBlockPathLabel": {
+    "message": "Rutas de los scripts"
+  },
+  "scriptBlockHelp": {
+    "message": "Una ruta exacta por línea. Las reglas se guardan para el sitio que figura arriba."
+  },
+  "scriptBlockAdd": {
+    "message": "Guardar reglas"
+  },
+  "scriptBlockSelectorLabel": {
+    "message": "Selector visual opcional"
+  },
+  "saveRulesAndReload": {
+    "message": "Guardar y recargar"
+  },
+  "customRulesSaved": {
+    "message": "Reglas guardadas para $HOST$.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "customRulesUnconfirmed": {
+    "message": "No se confirmó el guardado de las reglas para este sitio."
+  },
+  "scriptBlockUndo": {
+    "message": "Deshacer"
+  },
+  "scriptBlockUndoPath": {
+    "message": "Deshacer bloqueo de $1"
+  },
+  "scriptBlockInvalid": {
+    "message": "Introduce una ruta absoluta del mismo sitio que termine en .js o .mjs, sin dominio, consulta ni comodines."
+  },
+  "scriptBlockLimit": {
+    "message": "Límite alcanzado. Puedes guardar hasta 12 rutas por origen y 100 en total."
+  },
+  "scriptBlockCounter": {
+    "message": "Scripts personalizados"
   }
 }

@@ -40,22 +40,34 @@
     ["outbrain.com", ["Outbrain", "Advertising"]],
   ]);
   const SOURCE_ELEMENTS = "script,img[src],iframe[src]";
-  const MAX_PENDING_ROOTS = 50;
+  const ROOTS_PER_BATCH = 30;
+  const SAVED_SCAN_DELAY_MS = 250;
   const MAX_FILTERED_ELEMENTS = 5000;
   const SCAN_DELAY_MS = 120;
 
   const picker = globalThis.capiguardElementPicker;
   const youtube = globalThis.capiguardYouTube;
-  const pendingRoots = new Set();
+  const sourceRoots = new Set();
+  const cosmeticRoots = new Set();
   const filteredElements = new Set();
   const detections = new Map();
   const observer = new MutationObserver(queueMutations);
   let enabled = false;
+  let cosmeticEnabled = false;
   let cosmeticSheet;
   let regionalSelectors = [];
   let cosmeticSelector = "";
+  let cosmeticAttributes = [];
+  let checkSiblings = false;
   let scanTimer;
+  let savedScanTimer;
+  let reportTimer;
+  let reporting = false;
+  let failedReport;
+  let reportFailures = 0;
   let policyRevision = 0;
+  let policyRetry;
+  const policyRetryDelays = [150, 500, 1500];
   let lastReport;
   let detectionRevision = 0;
 
@@ -87,6 +99,9 @@
       (selector) => !excluded.has(selector) && CSS.supports(`selector(${selector})`)
     );
     cosmeticSelector = usableSelectors.join(",");
+    cosmeticAttributes = [...new Set(usableSelectors.flatMap(selector =>
+      [...selector.matchAll(/\[([\w-]+)/g)].map(match => match[1])))];
+    checkSiblings = usableSelectors.some(selector => /[+~](?!=)/.test(selector));
     cosmeticSheet = new CSSStyleSheet();
     cosmeticSheet.replaceSync(
       usableSelectors.map((selector) => `${selector} { display: none !important; }`).join("\n")
@@ -94,69 +109,103 @@
   }
 
   function start() {
-    if (!cosmeticSheet) createCosmeticSheet();
-    if (cosmeticSelector) {
-      document.adoptedStyleSheets = [...document.adoptedStyleSheets, cosmeticSheet];
+    if (cosmeticEnabled) {
+      if (!cosmeticSheet) createCosmeticSheet();
+      if (cosmeticSelector) document.adoptedStyleSheets = [...document.adoptedStyleSheets, cosmeticSheet];
+      queueRoot(cosmeticRoots, document);
     }
     observer.observe(document, {
       attributes: true,
-      attributeFilter: ["aria-disabled", "class", "disabled", "hidden", "href", "id", "src", "style"],
+      attributeFilter: cosmeticEnabled
+        ? [...new Set(["class", "id", "aria-disabled", "disabled", "href", "hidden", "role", "contenteditable", "src", "type", ...cosmeticAttributes])]
+        : ["src", "type"],
       childList: true,
+      characterData: true,
       subtree: true,
     });
-    queueRoot(document);
+    queueRoot(sourceRoots, document);
     scheduleScan();
   }
 
   function stop() {
     observer.disconnect();
     clearTimeout(scanTimer);
-    scanTimer = undefined;
-    pendingRoots.clear();
+    clearTimeout(savedScanTimer);
+    clearTimeout(reportTimer);
+    scanTimer = savedScanTimer = reportTimer = undefined;
+    sourceRoots.clear();
+    cosmeticRoots.clear();
     filteredElements.clear();
-    lastReport = undefined;
+    lastReport = failedReport = undefined;
+    reportFailures = 0;
     if (cosmeticSheet) {
-      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
-        (sheet) => sheet !== cosmeticSheet
-      );
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(sheet => sheet !== cosmeticSheet);
     }
   }
 
-  function setPolicy(nextEnabled, nextSelectors = [], savedRules = []) {
-    if (nextEnabled) picker.setSaved(savedRules);
+  function setPolicy(nextEnabled, nextCosmeticEnabled, nextSelectors = [], savedRules = []) {
     const changed = nextSelectors.length !== regionalSelectors.length ||
       nextSelectors.some((selector, index) => selector !== regionalSelectors[index]);
-    if (enabled === nextEnabled && !changed) return;
-    if (enabled) stop();
-    if (changed) cosmeticSheet = undefined;
-    regionalSelectors = nextSelectors;
-    enabled = nextEnabled;
-    if (enabled) start();
+    if (enabled !== nextEnabled || cosmeticEnabled !== nextCosmeticEnabled || changed) {
+      if (enabled) stop();
+      if (changed) cosmeticSheet = undefined;
+      regionalSelectors = nextSelectors;
+      enabled = nextEnabled;
+      cosmeticEnabled = nextCosmeticEnabled;
+      if (enabled) start();
+    }
+    if (cosmeticEnabled) picker.setSaved(savedRules);
     else picker.clear();
   }
 
-  function queueRoot(root) {
-    if (pendingRoots.has(document)) return;
-    if (root === document || pendingRoots.size >= MAX_PENDING_ROOTS) {
-      pendingRoots.clear();
-      pendingRoots.add(document);
-    } else if (root instanceof Element) {
-      pendingRoots.add(root);
-    }
+  function queueRoot(queue, root) {
+    if (queue.has(document)) return;
+    if (root === document) queue.clear();
+    if (root === document || root instanceof Element) queue.add(root);
   }
 
   function queueMutations(mutations) {
-    for (const mutation of mutations) {
-      if (mutation.type === "attributes" || mutation.target instanceof HTMLScriptElement) {
-        queueRoot(mutation.target);
+    let savedChanged = false;
+    let visualChanged = false;
+    for (const { type, target, attributeName, addedNodes, removedNodes } of mutations) {
+      if (type === "attributes" && (attributeName === "src" || attributeName === "type")) queueRoot(sourceRoots, target);
+      if (target instanceof HTMLScriptElement || type === "characterData" && target.parentElement instanceof HTMLScriptElement) {
+        queueRoot(sourceRoots, type === "characterData" ? target.parentElement : target);
       }
-      for (const node of mutation.addedNodes) queueRoot(node);
+      for (const node of addedNodes) queueRoot(sourceRoots, node);
+      if (!cosmeticEnabled || type === "characterData") continue;
+      visualChanged = true;
+      if (type === "attributes") {
+        if (["id", "class", "role", "contenteditable"].includes(attributeName)) savedChanged = true;
+        queueRoot(cosmeticRoots, checkSiblings ? (target.parentElement ?? target) : target);
+      } else if (addedNodes.length || removedNodes.length) {
+        savedChanged = true;
+        if (checkSiblings) queueRoot(cosmeticRoots, target);
+        else for (const node of addedNodes) queueRoot(cosmeticRoots, node);
+      }
     }
-    scheduleScan();
+    if (sourceRoots.size || cosmeticRoots.size || visualChanged) scheduleScan();
+    if (savedChanged && picker.hasSaved() && savedScanTimer === undefined) {
+      savedScanTimer = setTimeout(() => {
+        savedScanTimer = undefined;
+        picker.rescanSaved();
+        reportActivity();
+      }, SAVED_SCAN_DELAY_MS);
+    }
   }
 
   function scheduleScan() {
     if (scanTimer === undefined) scanTimer = setTimeout(scan, SCAN_DELAY_MS);
+  }
+
+  function takeRoots(queue) {
+    const batch = [];
+    for (const root of queue) {
+      queue.delete(root);
+      if (root.isConnected) batch.push(root);
+      if (batch.length >= ROOTS_PER_BATCH) break;
+    }
+    return batch.filter(root => !batch.some(other => root !== other && other.contains(root)));
   }
 
   function eachMatch(root, selector, inspect) {
@@ -206,69 +255,100 @@
     }
   }
 
-  function inspectCosmetic(element) {
-    if (filteredElements.size >= MAX_FILTERED_ELEMENTS || filteredElements.has(element)) return;
-    if (getComputedStyle(element).display === "none") filteredElements.add(element);
-  }
-
   function scan() {
     scanTimer = undefined;
     if (!enabled) return;
-    const roots = [...pendingRoots].filter((root) => root.isConnected);
-    pendingRoots.clear();
-    const scanRoots = roots.filter(
-      (root) => !roots.some((other) => other !== root && other.contains(root))
-    );
-    for (const element of filteredElements) {
-      if (!element.isConnected || scanRoots.some((root) => root.contains(element))) {
-        filteredElements.delete(element);
+    for (const root of takeRoots(sourceRoots)) eachMatch(root, SOURCE_ELEMENTS, inspectSource);
+    if (cosmeticEnabled) {
+      const roots = takeRoots(cosmeticRoots);
+      for (const element of filteredElements) {
+        if (!element.isConnected || roots.some(root => root.contains(element))) filteredElements.delete(element);
       }
+      for (const root of roots) {
+        if (cosmeticSelector) eachMatch(root, cosmeticSelector, element => {
+          if (filteredElements.size < MAX_FILTERED_ELEMENTS) filteredElements.add(element);
+        });
+      }
+      youtube?.skipAdIfAvailable();
     }
-    for (const root of scanRoots) {
-      eachMatch(root, SOURCE_ELEMENTS, inspectSource);
-      if (cosmeticSelector) eachMatch(root, cosmeticSelector, inspectCosmetic);
-    }
-    picker.rescanSaved();
-    youtube?.skipAdIfAvailable();
+    if (sourceRoots.size || cosmeticRoots.size) scheduleScan();
     reportActivity();
   }
 
+  function sameReport(a, b) {
+    return a?.hidden === b.hidden && a.manualHidden === b.manualHidden &&
+      a.temporaryHidden === b.temporaryHidden && a.detectionRevision === b.detectionRevision;
+  }
+
   function reportActivity() {
-    if (!enabled) return;
-    const hidden = filteredElements.size;
+    if (!enabled || reporting || reportTimer !== undefined) return;
     const { total: manualHidden, temporary: temporaryHidden } = picker.count();
-    if (lastReport?.hidden === hidden && lastReport.manualHidden === manualHidden &&
-        lastReport.temporaryHidden === temporaryHidden &&
-        lastReport.detectionRevision === detectionRevision) return;
-    const report = {
-      action: "content:report",
-      detections: [...detections.values()],
-      hidden,
-      manualHidden,
-      temporaryHidden,
-    };
-    lastReport = { hidden, manualHidden, temporaryHidden, detectionRevision };
-    chrome.runtime.sendMessage(report).catch(() => {});
+    const next = { hidden: filteredElements.size, manualHidden, temporaryHidden, detectionRevision };
+    if (sameReport(lastReport, next)) return;
+    if (!sameReport(failedReport, next)) reportFailures = 0;
+    if (reportFailures >= 4) return;
+    reporting = true;
+    const revision = policyRevision;
+    chrome.runtime.sendMessage({
+      action: "content:report", detections: [...detections.values()],
+      hidden: next.hidden, manualHidden, temporaryHidden,
+    }).then(reply => {
+      if (!reply?.ok) throw new Error("Activity was not recorded");
+      if (revision === policyRevision) {
+        lastReport = next;
+        failedReport = undefined;
+        reportFailures = 0;
+      }
+    }).catch(() => {
+      if (enabled && revision === policyRevision) {
+        failedReport = next;
+        reportFailures++;
+        reportTimer = setTimeout(() => {
+          reportTimer = undefined;
+          reportActivity();
+        }, 250 * 2 ** (reportFailures - 1));
+      }
+    }).finally(() => {
+      reporting = false;
+      reportActivity();
+    });
   }
 
   function refreshPolicy() {
+    clearTimeout(policyRetry);
     const revision = ++policyRevision;
+    requestPolicy(revision, 0);
+  }
+
+  function requestPolicy(revision, attempt) {
     chrome.runtime.sendMessage({ action: "content:getPolicy" }).then((policy) => {
-      if (revision !== policyRevision || !policy?.ok || typeof policy.enabled !== "boolean") return;
-      setPolicy(policy.enabled, policy.regionalSelectors, policy.savedRules);
-      if (enabled) {
-        lastReport = undefined;
-        queueRoot(document);
-        scheduleScan();
+      if (revision !== policyRevision) return;
+      if (!policy?.ok || typeof policy.enabled !== "boolean" || typeof policy.cosmeticEnabled !== "boolean") {
+        throw new Error("Site policy unavailable");
       }
-    }).catch(() => {});
+      setPolicy(policy.enabled, policy.cosmeticEnabled, policy.regionalSelectors, policy.savedRules);
+      if (enabled) {
+        lastReport = failedReport = undefined;
+        reportFailures = 0;
+        reportActivity();
+      }
+    }).catch(() => {
+      if (revision === policyRevision && attempt < policyRetryDelays.length) {
+        policyRetry = setTimeout(() => requestPolicy(revision, attempt + 1), policyRetryDelays[attempt]);
+      }
+    });
   }
 
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (sender.id !== chrome.runtime.id) return;
+    if (message?.action === "content:ruleStatus") {
+      const { saved, configured } = picker.count();
+      reply({ saved, configured, cosmeticEnabled });
+      return;
+    }
     if (message?.action === "content:pickerStart") {
       const save = message.remember ? rule => chrome.runtime.sendMessage({ action: "content:saveElement", rule }) : null;
-      const errorKey = enabled ? picker.start(message.labels, reportActivity, save) : "pickerUnavailable";
+      const errorKey = cosmeticEnabled ? picker.start(message.labels, reportActivity, save) : "pickerUnavailable";
       reply(errorKey ? { errorKey } : { ok: true });
       return;
     }
@@ -280,7 +360,8 @@
     }
     if (message?.action !== "content:policy" || typeof message.enabled !== "boolean") return;
     policyRevision += 1;
-    setPolicy(message.enabled, message.regionalSelectors, message.savedRules);
+    clearTimeout(policyRetry);
+    setPolicy(message.enabled, message.cosmeticEnabled, message.regionalSelectors, message.savedRules);
     reportActivity();
   });
   window.addEventListener("pageshow", (event) => {

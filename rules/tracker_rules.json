@@ -361,5 +361,15 @@
       "urlFilter": "||youtube.com/youtubei/v1/log_event^",
       "resourceTypes": ["xmlhttprequest", "ping"]
     }
+  },
+  {
+    "id": 41,
+    "priority": 3,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": ["adservice.google.com", "afs.googlesyndication.com"],
+      "domainType": "thirdParty",
+      "resourceTypes": ["sub_frame", "script", "image", "xmlhttprequest", "ping"]
+    }
   }
 ]

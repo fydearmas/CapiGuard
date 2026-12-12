@@ -2,6 +2,18 @@
 
 [Español](CHANGELOG.md) · **English** · [Português (Brasil)](CHANGELOG.pt-BR.md)
 
+## 1.4.6 · December 11, 2026
+
+- Adds an exact-host switch to turn visual filtering off and back on under **This site isn’t working**.
+- Separates reload activity updates from cookie inventory and shares the automatic count budget across windows.
+- Batches document changes, labels visual matches, and retries activity reports that are not acknowledged.
+- Adds two Google ad hosts for third-party requests across all levels and 14 AdGuard Tracking Protection hosts for XHR and ping in Medium and Strict.
+- Adds script rules by origin and exact path, with an undo control for each block.
+- **Reload page** syncs saved rules before loading the site, and visual filtering retries if the first policy request fails.
+- Lets you add a simple visual selector for the exact domain from **Activity**, with an option to restore the element.
+- The activity window keeps its pinned site when you edit rules after switching tabs. Local diagnostics distinguish saved, registered, and applied rules.
+- Save several paths and a visual selector for the displayed site together, with an option to reload after confirming the save.
+
 ## 1.4.5 · December 10, 2026
 
 - Adds **Reload page**. A separate window stays open and starts a new count for blocked requests, detections, and filtered elements.

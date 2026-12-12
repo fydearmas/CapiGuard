@@ -2,6 +2,18 @@
 
 [Español](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Português (Brasil)**
 
+## 1.4.6 · 11 de dezembro de 2026
+
+- Permite desativar e reativar apenas o filtro visual para um domínio em **Este site não funciona**.
+- Separa a atividade durante a recarga do inventário de cookies e compartilha a cota de contagem automática entre as janelas.
+- Processa mudanças do documento em lotes, mostra as correspondências visuais e tenta reenviar relatórios de atividade sem confirmação.
+- Adiciona dois destinos de publicidade do Google para solicitações de terceiros em todos os níveis e 14 destinos do AdGuard Tracking Protection para XHR e ping em Média e Severa.
+- Adiciona regras de scripts por origem e caminho exato, com opção de desfazer cada bloqueio.
+- **Recarregar página** sincroniza as regras salvas antes de carregar o site, e o filtro visual tenta novamente se a primeira consulta à configuração falhar.
+- Permite adicionar manualmente um seletor visual simples para o domínio exato em **Atividade**, com opção de restaurar o elemento.
+- A janela de atividade mantém o site fixado ao editar regras depois de trocar de aba. O diagnóstico local distingue regras salvas, registradas e aplicadas.
+- Salva vários caminhos e um seletor visual para o site exibido em uma única operação, com opção de recarregar após confirmar o salvamento.
+
 ## 1.4.5 · 10 de dezembro de 2026
 
 - Adiciona **Recarregar página**. Uma janela de atividade fica aberta e reinicia os contadores de bloqueios, detecções e elementos filtrados para a nova página.

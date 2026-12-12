@@ -1,4 +1,4 @@
-# Privacidad y permisos de CapiGuard 1.4.5
+# Privacidad y permisos de CapiGuard 1.4.6
 
 **Español** · [English](PROTECTION.en.md) · [Português (Brasil)](PROTECTION.pt-BR.md)
 
@@ -31,3 +31,7 @@ Para consultas sobre privacidad, contacta con el desarrollador a través de su [
 El diagnóstico genera una vista previa local con la versión, el nivel, el estado de protección, recuentos por lista, elementos ocultados manualmente, señales detectadas y fechas de los filtros. El dominio se añade solo al marcar la casilla. El informe no contiene cookies, historial ni URLs completas. Abrir GitHub muestra un formulario vacío. **Copiar enlace limpio** escribe el enlace en el portapapeles solo cuando lo solicitas.
 
 El selector funciona en el documento principal. La ocultación temporal se pierde al recargar. Si confirmas que quieres guardar una selección, CapiGuard conserva en el dispositivo el dominio exacto y un selector de etiqueta e ID o clase. Puedes quitar cada selección desde Actividad.
+
+La excepción del filtro visual guarda el dominio exacto en el almacenamiento local de la extensión. No envía ese dominio ni cambia las reglas de red o de phishing.
+
+Las reglas de script guardan localmente el origen y la ruta. Solo bloquean solicitudes de tipo script al origen y ruta indicados desde el sitio o sus subdominios. Se aplican con cualquier parámetro de consulta. Las pausas de protección suspenden estas reglas.

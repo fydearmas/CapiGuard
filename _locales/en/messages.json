@@ -202,7 +202,7 @@
     "message": "Detected trackers"
   },
   "filteredElements": {
-    "message": "Filtered elements"
+    "message": "Visual matches"
   },
   "noData": {
     "message": "No data"
@@ -597,6 +597,18 @@
   "pickerSaveLimit": {
     "message": "You reached the saved-element limit. Restore one from Activity."
   },
+  "elementSelectorHeading": {
+    "message": "Add a visual selector"
+  },
+  "elementSelectorLabel": {
+    "message": "Element selector"
+  },
+  "elementSelectorHelp": {
+    "message": "Use a tag and an ID or class, such as div#banner or aside.ad. This hides a single, unique match on this domain."
+  },
+  "elementSelectorInvalid": {
+    "message": "Enter a tag followed by an ID or a class, such as div#banner."
+  },
   "pickerSaved": {
     "message": "Saved elements"
   },
@@ -619,6 +631,43 @@
       }
     }
   },
+  "reportCustomScripts": {
+    "message": "Custom scripts · $INSTALLED$ of $SAVED$ registered · $MATCHES$ blocks",
+    "placeholders": {
+      "installed": {
+        "content": "$1"
+      },
+      "saved": {
+        "content": "$2"
+      },
+      "matches": {
+        "content": "$3"
+      }
+    }
+  },
+  "reportCustomSelectors": {
+    "message": "Visual selectors · $SAVED$ saved · $RECEIVED$ received · $APPLIED$ applied",
+    "placeholders": {
+      "saved": {
+        "content": "$1"
+      },
+      "received": {
+        "content": "$2"
+      },
+      "applied": {
+        "content": "$3"
+      }
+    }
+  },
+  "reportCosmeticUnreachable": {
+    "message": "Visual filter · the document did not respond"
+  },
+  "reportCosmeticOn": {
+    "message": "Visual filter · enabled in the document"
+  },
+  "reportCosmeticOff": {
+    "message": "Visual filter · disabled in the document"
+  },
   "reportManualHidden": {
     "message": "Manually hidden elements · $VALUE$",
     "placeholders": {
@@ -637,5 +686,61 @@
   },
   "reportNoSignals": {
     "message": "None"
+  },
+  "cosmeticPause": {
+    "message": "Turn off visual filtering on this site"
+  },
+  "cosmeticResume": {
+    "message": "Turn visual filtering back on for this site"
+  },
+  "cosmeticPausedStatus": {
+    "message": "Visual filtering is off for this site. This setting only affects page elements."
+  },
+  "cosmeticPauseLimit": {
+    "message": "You reached the limit for sites with visual filtering turned off."
+  },
+  "scriptBlockHeading": {
+    "message": "Script rules for this site"
+  },
+  "scriptBlockPathLabel": {
+    "message": "Script paths"
+  },
+  "scriptBlockHelp": {
+    "message": "Enter one exact path per line. The rules are saved for the site shown above."
+  },
+  "scriptBlockAdd": {
+    "message": "Save rules"
+  },
+  "scriptBlockSelectorLabel": {
+    "message": "Optional visual selector"
+  },
+  "saveRulesAndReload": {
+    "message": "Save and reload"
+  },
+  "customRulesSaved": {
+    "message": "Rules saved for $HOST$.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "customRulesUnconfirmed": {
+    "message": "Could not confirm that the rules were saved for this site."
+  },
+  "scriptBlockUndo": {
+    "message": "Undo"
+  },
+  "scriptBlockUndoPath": {
+    "message": "Undo blocking $1"
+  },
+  "scriptBlockInvalid": {
+    "message": "Enter an absolute path on this site ending in .js or .mjs, without a domain, query, or wildcard."
+  },
+  "scriptBlockLimit": {
+    "message": "Limit reached. You can save up to 12 paths per origin and 100 total."
+  },
+  "scriptBlockCounter": {
+    "message": "Custom scripts"
   }
 }

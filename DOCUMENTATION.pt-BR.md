@@ -16,16 +16,28 @@
 - **Recarga pelo painel.** Abre uma janela de atividade separada vinculada à aba original. Reinicia a exibição dos contadores de bloqueios, detecções e elementos filtrados. O worker responde com dados do novo documento e limita as consultas durante a recarga. As contagens usam amostras reais. Se o Chromium limitar a consulta, o painel identifica a última contagem disponível para o documento. Os cookies são preservados e o painel mostra o inventário assim que estiver disponível.
 - **Elementos salvos.** A seleção temporária continua disponível. A opção de salvar mantém um seletor restrito por tag e ID ou classe em `storage.local` para o domínio exato. A regra é aplicada somente quando há uma correspondência válida e única. A pausa suspende essas regras. Restaure-as individualmente em Atividade.
 
+## Filtro visual por site
+
+Se algum botão ou elemento sumir, abra **Este site não funciona → Desativar apenas o filtro visual neste site**. O bloqueio de rede e os avisos de phishing continuam ativos. A opção vale para o domínio exato exibido e é salva neste navegador. Ao reativar, os seletores das listas e as seleções salvas voltam a ser aplicados. Correspondências visuais contam elementos que correspondem aos seletores, incluindo os que o próprio site já ocultava.
+
+## Regras personalizadas por site
+
+Abra **Regras de scripts para este site** e informe o caminho exato de um arquivo da origem exibida, como `/js/arquivo.js`. Selecione **Bloquear** e recarregue a página. Selecione **Desfazer** junto ao caminho e recarregue para restaurar o script. Em **Atividade → Salvar elemento oculto**, confira a prévia, salve o seletor visual ou remova-o individualmente.
+
+As regras de script armazenam localmente a origem e o caminho. Bloqueiam apenas solicitações do tipo script para a origem e o caminho indicados, feitas pelo site ou seus subdomínios. A regra vale independentemente dos parâmetros da consulta. Pausar a proteção suspende essas regras.
+
 ## Regras e atualizações
 
-Revisões incluídas no CapiGuard 1.4.5. Os metadados nos links registram a revisão completa, a fonte e seu SHA-256.
+Revisões incluídas no CapiGuard 1.4.6. Os metadados nos links registram a revisão completa, a fonte e seu SHA-256.
 
 | Fonte | Revisão | Data da fonte (UTC) |
 | --- | --- | --- |
 | EasyList + EasyPrivacy | [`6dd3da5bfc71`](rules/easylist.lock.json) | 2026-12-10 |
 | PhishDestroy | [`0c71114d1280`](reputation/source.json) | 2026-12-10 |
-| AdGuard Tracking Protection | [`2.1.17.16`](rules/adguard-tracking/source.json) | 2026-12-06 |
+| AdGuard Tracking Protection | [`2.1.17.65`](rules/adguard-tracking/source.json) | 2026-12-11 |
 | AdGuard Espanhol/Português | [`2.0.36.66`](rules/adguard-es-pt/source.json) | 2026-12-08 |
+
+Adiciona dois destinos de publicidade do Google para solicitações de terceiros em todos os níveis e 14 destinos do AdGuard Tracking Protection para XHR e ping em Média e Severa.
 
 O [filtro regional](rules/adguard-es-pt/README.pt-BR.md) é compilado a partir do texto oficial do AdGuard, fixado por versão, data e SHA-256. O ZIP contém a fonte, os avisos e os scripts de compilação reproduzível.
 

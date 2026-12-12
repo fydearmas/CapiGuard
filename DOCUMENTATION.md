@@ -16,16 +16,28 @@
 - **Recarga desde el panel.** Abre una ventana de actividad independiente, vinculada a la pestaña original. Reinicia la presentación de bloqueos, detecciones y elementos filtrados. El worker devuelve datos del documento nuevo y limita las consultas de coincidencias durante la recarga. Los recuentos se actualizan con muestras reales. Si Chromium limita la consulta, se conserva la última muestra válida del documento y se identifica como tal. La recarga conserva las cookies y muestra su inventario actual cuando está disponible.
 - **Elementos guardados.** El selector temporal sigue disponible. La opción permanente guarda en `storage.local` un selector acotado por etiqueta e ID o clase y por dominio exacto. Comprueba que haya una coincidencia válida y única antes de aplicarla. La pausa suspende estas reglas. Se pueden restaurar por separado desde Actividad.
 
+## Filtro visual por sitio
+
+Si falta un botón o algún elemento de un sitio, abre **Este sitio no funciona → Desactivar solo el filtro visual en este sitio**. El bloqueo de red y los avisos de phishing siguen activos. El ajuste afecta solo al dominio mostrado. Se guarda en este navegador y se aplica en las pestañas de ese dominio. Al reactivar el filtro se restauran las reglas visuales de las listas y las selecciones guardadas. Las coincidencias visuales indican cuántos elementos coinciden con selectores, incluso si el sitio ya los ocultó.
+
+## Reglas personalizadas por sitio
+
+Abre **Reglas de scripts para este sitio** e introduce la ruta exacta de un archivo del origen mostrado, por ejemplo `/js/archivo.js`. Pulsa **Bloquear** y recarga la página. Pulsa **Deshacer** al lado de la ruta y recarga para restaurar el script. En **Actividad → Guardar elemento oculto** puedes guardar un selector visual con vista previa y quitarlo individualmente.
+
+Las reglas de script guardan localmente el origen y la ruta. Solo bloquean solicitudes de tipo script al origen y ruta indicados desde el sitio o sus subdominios. Se aplican con cualquier parámetro de consulta. Las pausas de protección suspenden estas reglas.
+
 ## Reglas y actualizaciones
 
-Revisiones incluidas en CapiGuard 1.4.5. Los metadatos enlazados indican la revisión completa, la fuente y su SHA-256.
+Revisiones incluidas en CapiGuard 1.4.6. Los metadatos enlazados indican la revisión completa, la fuente y su SHA-256.
 
 | Fuente | Revisión | Fecha de origen (UTC) |
 | --- | --- | --- |
 | EasyList + EasyPrivacy | [`6dd3da5bfc71`](rules/easylist.lock.json) | 2026-12-10 |
 | PhishDestroy | [`0c71114d1280`](reputation/source.json) | 2026-12-10 |
-| AdGuard Tracking Protection | [`2.1.17.16`](rules/adguard-tracking/source.json) | 2026-12-06 |
+| AdGuard Tracking Protection | [`2.1.17.65`](rules/adguard-tracking/source.json) | 2026-12-11 |
 | AdGuard Español/Portugués | [`2.0.36.66`](rules/adguard-es-pt/source.json) | 2026-12-08 |
+
+Amplía la cobertura de anuncios con dos destinos de Google para solicitudes de terceros en los tres niveles. Añade 14 destinos de AdGuard Tracking Protection para XHR y ping en Media y Severa.
 
 El [filtro regional](rules/adguard-es-pt/README.md) se compila desde el texto oficial de AdGuard fijado con versión, fecha y SHA-256. El ZIP contiene la fuente, sus avisos y los scripts que permiten reproducir esa adaptación.
 

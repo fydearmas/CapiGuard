@@ -42,6 +42,8 @@ dialog::backdrop { background: #101616bf; }
 dialog form { display: grid; gap: .75rem; }
 .resource-input { display: flex; gap: .4rem; margin-block: .35rem; }
 .resource-input input { min-width: 0; flex: 1; }
+#scriptBlockForm { display: grid; gap: .35rem; }
+#scriptBlockPath { resize: vertical; min-height: 3rem; }
 #allowedResources:empty { display: none; }
 .site-level { display: grid; gap: .3rem; margin-block: .4rem; }
 .site-level select { width: 100%; }

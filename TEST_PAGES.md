@@ -101,3 +101,36 @@ La prueba de navegador comprueba la cancelación con Esc, la selección sin acti
 2. Abre **Recargar página** desde el panel. La ventana de actividad debe seguir abierta, mostrar cero en los recuentos de la página y actualizarse al llegar las solicitudes y elementos del nuevo documento. Comprueba que las cookies previas siguen disponibles cuando termina.
 
 3. Reproduce el vídeo local de la prueba automatizada y salta al segundo 3 con Moderada, Media y Severa. Verifica que la reproducción continúa. Abre el diagnóstico en los tres idiomas y comprueba recuentos, señales y dominio opcional.
+
+## CapiGuard 1.4.6
+
+1. En **Este sitio no funciona**, desactiva solo el filtro visual. Comprueba que reaparece el elemento de prueba, que las solicitudes de rastreo siguen bloqueadas tras recargar y que se puede reactivar el filtro desde el mismo menú.
+2. Recarga dos veces con el panel de actividad abierto. Comprueba que cada recarga parte de cero, muestra las cifras del documento nuevo y conserva el último recuento con su aviso al agotar la cuota automática.
+3. Inserta un lote de 100 elementos en una página dinámica. Verifica que suben las coincidencias visuales y sigue funcionando el botón legítimo de la página.
+
+## Comparación por nivel y pruebas adicionales
+
+En d3ward, abre el mismo sitio en un perfil limpio por navegador. Registra Moderada, Media y Severa con el filtro visual activo, después repite con solo el filtro visual desactivado. Mantén el mismo ajuste regional y registra por separado los resultados de red, scripts y selectores. Confirma destinos concretos en **Red**. Revisa login, vídeo y compras antes de ampliar una regla.
+
+| Prueba | Qué comprobar |
+| --- | --- |
+| [Marca](https://www.marca.com/) | Abre la portada y un artículo. Prueba imágenes, menús y recarga con solo el filtro visual apagado. |
+| [TurtleCute AdBlock Test](https://adblock.turtlecute.org/) | Contrasta los resultados de red, scripts y ocultación con los de d3ward. |
+| [EFF Cover Your Tracks](https://coveryourtracks.eff.org/) | Comprueba bloqueo de anuncios y balizas de rastreo. Registra la huella del navegador como una métrica aparte. |
+| [uBlock Origin CSS tests](https://gorhill.github.io/uBlock/tests/) | Usa los casos de selectores CSS compatibles como referencia para la prueba visual local. |
+| [BrowserLeaks WebRTC](https://browserleaks.com/webrtc) | Úsalo como control del navegador. CapiGuard no modifica IP ni WebRTC. |
+
+## Fuentes para ampliar la cobertura
+
+Usa estas listas para encontrar candidatos y comparar su cobertura. Antes de incorporar una regla, revisa la licencia, el tipo de solicitud y el alcance. Las listas DNS pueden bloquear un dominio completo y no expresan las mismas excepciones que un filtro web.
+
+- [AdGuard Tracking Protection](https://filters.adtidy.org/extension/chromium/filters/3.txt)
+- [AdGuard DNS Filter](https://github.com/AdguardTeam/AdGuardSDNSFilter)
+- [AdGuard Host Lists Registry](https://github.com/AdguardTeam/HostlistsRegistry)
+- [HaGeZi Multi Normal / Pro](https://github.com/hagezi/dns-blocklists)
+- [OISD Small / Big](https://oisd.nl/)
+- [StevenBlack Unified Hosts](https://github.com/StevenBlack/hosts)
+
+## Reglas personalizadas por sitio
+
+Bloquea una ruta de script con query en el sitio de prueba. Comprueba que un nombre parecido, el archivo en un subdominio y la carga desde el sitio de control siguen funcionando. Usa **Deshacer** y verifica que el archivo original se carga tras recargar.

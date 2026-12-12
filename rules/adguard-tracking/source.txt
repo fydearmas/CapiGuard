@@ -1,11 +1,25 @@
 ! Title: AdGuard Tracking Protection filter
-! Version: 2.1.17.16
-! TimeUpdated: 2026-12-06T21:07:34+00:00
+! Version: 2.1.17.65
+! TimeUpdated: 2026-12-11T20:10:47+00:00
 ! License: https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE
+||adfstat.yandex.ru^
+||ads-api.twitter.com^
+||analytics.query.yahoo.com^
+||analytics.s3.amazonaws.com^
+||analyticsengine.s3.amazonaws.com^
+||api-adservices.apple.com^
 ||api.rudderstack.com^
+||books-analytics-events.apple.com^
 ||collector.snowplow.supercell.com^
 ||data.eu.pendo.io^
+||data.mistat.india.xiaomi.com^
+||data.mistat.rus.xiaomi.com^
+||data.mistat.xiaomi.com^
 ||data.pendo.io^
 ||dataplane.rudderstack.com^
+||iot-eu-logser.realme.com^
+||iot-logser.realme.com^
+||notes-analytics-events.apple.com^
 ||pendo-data-prod.box.com^
 ||snowplow-pixel.tradingview.com^
+||weather-analytics-events.apple.com^
