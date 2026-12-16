@@ -108,6 +108,13 @@ La prueba de navegador comprueba la cancelación con Esc, la selección sin acti
 2. Recarga dos veces con el panel de actividad abierto. Comprueba que cada recarga parte de cero, muestra las cifras del documento nuevo y conserva el último recuento con su aviso al agotar la cuota automática.
 3. Inserta un lote de 100 elementos en una página dinámica. Verifica que suben las coincidencias visuales y sigue funcionando el botón legítimo de la página.
 
+## CapiGuard 1.5.0
+
+1. En Moderada, abre la portada y un artículo de [Marca](https://www.marca.com/), [El País](https://elpais.com/) y [g1](https://g1.globo.com/). En **Red**, comprueba bloqueos de rutas de medición del propio sitio y que imágenes, menús, vídeo y comentarios siguen funcionando.
+2. Abre el diagnóstico y comprueba que la primera línea muestra la versión y el ID de la instalación.
+3. Con una regla de ruta genérica bloqueando un recurso, abre **Este sitio no funciona → Pausar en este sitio** y comprueba que el recurso vuelve a cargar.
+4. Activa el filtro regional y abre [20minutos](https://www.20minutos.es/), [El Mundo](https://www.elmundo.es/) y [Telecinco](https://www.telecinco.es/). Comprueba que la página, el vídeo y los menús funcionan, y que **Este sitio no funciona → Pausar en este sitio** retira los scriptlets tras recargar.
+
 ## Comparación por nivel y pruebas adicionales
 
 En d3ward, abre el mismo sitio en un perfil limpio por navegador. Registra Moderada, Media y Severa con el filtro visual activo, después repite con solo el filtro visual desactivado. Mantén el mismo ajuste regional y registra por separado los resultados de red, scripts y selectores. Confirma destinos concretos en **Red**. Revisa login, vídeo y compras antes de ampliar una regla.

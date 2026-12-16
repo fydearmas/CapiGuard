@@ -106,6 +106,13 @@ O teste de navegador verifica o cancelamento com Esc, a seleção sem seguir o l
 2. Recarregue duas vezes com Atividade aberta. Confira que cada recarga parte de zero e mostra as contagens da nova página. Ao esgotar a cota automática, confirme que a última contagem continua visível com o aviso.
 3. Adicione um lote de 100 elementos a uma página dinâmica. Confira que as correspondências visuais aumentam e que o botão normal da página continua funcionando.
 
+## CapiGuard 1.5.0
+
+1. Em Moderada, abra a página inicial e uma notícia do [Marca](https://www.marca.com/), do [El País](https://elpais.com/) e do [g1](https://g1.globo.com/). Em **Rede**, confira o bloqueio de caminhos de medição do próprio site e que imagens, menus, vídeo e comentários continuam funcionando.
+2. Abra o diagnóstico e confira que a primeira linha mostra a versão e o ID da instalação.
+3. Com uma regra de caminho genérico bloqueando um recurso, abra **Este site não funciona → Pausar neste site** e confira que o recurso volta a carregar.
+4. Ative o filtro regional e abra [20minutos](https://www.20minutos.es/), [El Mundo](https://www.elmundo.es/) e [Telecinco](https://www.telecinco.es/). Confira que a página, o vídeo e os menus funcionam e que **Este site não funciona → Pausar neste site** retira os scriptlets após recarregar.
+
 ## Comparação por nível e testes adicionais
 
 No d3ward, abra o mesmo site em um perfil limpo por navegador. Registre Moderada, Média e Severa com o filtro visual ativo e depois repita com apenas o filtro visual desativado. Mantenha a opção regional e registre separadamente rede, scripts e seletores. Confirme solicitações em **Rede**. Teste login, vídeo e compras antes de ampliar uma regra.

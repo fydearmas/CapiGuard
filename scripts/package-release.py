@@ -13,6 +13,8 @@ EXTENSION = {
     *(f"_locales/{locale}/messages.json" for locale in ("es", "en", "pt_BR")),
     "background/service-worker.js", "background/protection.js", "background/level-rules.js",
     "background/reputation.js", "background/site-cookies.js", "background/saved-elements.js",
+    "background/seasonal-icons.js", "utils/seasonal-ribbon.js", "icons/seasonal/santa-sleigh.png", "background/scriptlets.js", "content/scriptlets.js",
+    "rules/scriptlets-base.js", "rules/adguard-es-pt/scriptlets.js", "scripts/scriptlet-compiler.mjs",
     "popup/popup.html", "popup/popup.js", "popup/popup.css", "popup/theme.css",
     "options/options.html", "options/options.js", "options/options.css",
     "content/content.js", "content/youtube-adblocker.js",
@@ -26,8 +28,13 @@ EXTENSION = {
     "rules/adguard-tracking/domains.js", "rules/adguard-tracking/source.txt", "rules/adguard-tracking/source.json",
     "scripts/compile-tracking.mjs", "scripts/compile-regional.mjs", "scripts/filter-compiler.mjs",
     *MANIFEST["icons"].values(),
+    *(f"icons/seasonal/{style}/{season}/icon{size}.png"
+      for style in ("casco-guerrero", "gorro-hacker")
+      for season in ("navidad", "halloween", "ano-nuevo", "carnaval")
+      for size in MANIFEST["action"]["default_icon"]),
     *(rule["path"] for rule in MANIFEST["declarative_net_request"]["rule_resources"]),
     *(path for entry in MANIFEST["content_scripts"] for path in entry["js"]),
+    *(path for entry in MANIFEST["web_accessible_resources"] for path in entry["resources"]),
 }
 
 

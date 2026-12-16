@@ -4,7 +4,7 @@
 
 ## EasyList e EasyPrivacy
 
-As regras de rede de `easylist.json` e `easyprivacy.json` e os seletores de `cosmetic-selectors.js` são adaptações de **The EasyList authors**. Os três arquivos são redistribuídos sob [Creative Commons Attribution-ShareAlike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/). O [aviso de licença da EasyList](https://easylist.to/pages/licence.html) permite essa licença para adaptações.
+As regras de rede de `easylist.json` e `easyprivacy.json` e os seletores de `cosmetic-selectors.js` e os argumentos de scriptlets de `scriptlets-base.js` são adaptações de **The EasyList authors**. Os quatro arquivos são redistribuídos sob [Creative Commons Attribution-ShareAlike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/). O [aviso de licença da EasyList](https://easylist.to/pages/licence.html) permite essa licença para adaptações.
 
 A revisão, o endereço do pacote-fonte e seu SHA-256 estão em [easylist.lock.json](easylist.lock.json). O [repositório oficial da EasyList](https://github.com/easylist/easylist) contém as regras e os modelos originais.
 

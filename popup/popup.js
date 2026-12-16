@@ -1,7 +1,9 @@
+import { mountSeasonalRibbon } from "../utils/seasonal-ribbon.js";
 import { loadLanguage, localizePage, message } from "../utils/i18n.js";
 
 await loadLanguage();
 localizePage();
+mountSeasonalRibbon();
 
 const byId = (id) => document.getElementById(id);
 const labels = {

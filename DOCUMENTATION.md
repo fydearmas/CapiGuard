@@ -28,14 +28,18 @@ Las reglas de script guardan localmente el origen y la ruta. Solo bloquean solic
 
 ## Reglas y actualizaciones
 
-Revisiones incluidas en CapiGuard 1.4.6. Los metadatos enlazados indican la revisión completa, la fuente y su SHA-256.
+Revisiones incluidas en CapiGuard 1.5.0. Los metadatos enlazados indican la revisión completa, la fuente y su SHA-256.
 
 | Fuente | Revisión | Fecha de origen (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`6dd3da5bfc71`](rules/easylist.lock.json) | 2026-12-10 |
-| PhishDestroy | [`0c71114d1280`](reputation/source.json) | 2026-12-10 |
-| AdGuard Tracking Protection | [`2.1.17.65`](rules/adguard-tracking/source.json) | 2026-12-11 |
-| AdGuard Español/Portugués | [`2.0.36.66`](rules/adguard-es-pt/source.json) | 2026-12-08 |
+| EasyList + EasyPrivacy | [`ded79bf35a9d`](rules/easylist.lock.json) | 2026-12-16 |
+| PhishDestroy | [`900ec571fede`](reputation/source.json) | 2026-12-16 |
+| AdGuard Tracking Protection | [`2.1.18.5`](rules/adguard-tracking/source.json) | 2026-12-16 |
+| AdGuard Español/Portugués | [`2.0.36.74`](rules/adguard-es-pt/source.json) | 2026-12-15 |
+
+Además de los filtros por dominio, CapiGuard compila los filtros de ruta genérica de EasyList, EasyPrivacy y el filtro regional, por ejemplo `/prebid.` o `/hit.xiti?`. Estos fragmentos se aplican a recursos de cualquier sitio, nunca a la navegación principal, y necesitan al menos cinco caracteres literales. Las expresiones regulares de las listas no se incluyen.
+
+Las reglas `$redirect` de las listas responden con recursos neutros incluidos en el paquete (`redirects/`) cuando el filtro indica el tipo de recurso. Los scriptlets de las listas se compilan solo si están limitados a sitios concretos y usan funciones que implementa `content/scriptlets.js`. Se excluyen las funciones `trusted-*`, los scriptlets genéricos y los dominios comodín. El service worker los registra en el mundo de la página únicamente para esos dominios, y los retira al desactivar la protección, pausar el sitio o iniciar una pausa de diagnóstico.
 
 Amplía la cobertura de anuncios con dos destinos de Google para solicitudes de terceros en los tres niveles. Añade 14 destinos de AdGuard Tracking Protection para XHR y ping en Media y Severa.
 

@@ -1,4 +1,4 @@
-# CapiGuard 1.4.6 privacy and permissions
+# CapiGuard 1.5.0 privacy and permissions
 
 [Español](PROTECTION.md) · **English** · [Português (Brasil)](PROTECTION.pt-BR.md)
 
@@ -17,6 +17,8 @@ CapiGuard works without an account and does not ask for passwords, PINs, or API 
 - **Active tab.** Queries rule matches when you interact with the toolbar icon.
 - **Navigation and storage.** Distinguish documents within a tab, save preferences, and keep temporary activity for each document.
 - **Declarative rules.** The browser processes blocks and exceptions using bundled network lists, including the regional filter if enabled.
+- **Page scripts.** Registers the bundled scriptlets only on sites that have rules. They neutralize ad and anti-adblock scripts on the device and send no data.
+- **Alarms.** Schedules toolbar icon updates when the local date changes.
 
 ## Local processing
 

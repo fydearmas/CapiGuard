@@ -1,6 +1,6 @@
 ! Title: AdGuard Tracking Protection filter
-! Version: 2.1.17.65
-! TimeUpdated: 2026-12-11T20:10:47+00:00
+! Version: 2.1.18.5
+! TimeUpdated: 2026-12-16T07:09:45+00:00
 ! License: https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE
 ||adfstat.yandex.ru^
 ||ads-api.twitter.com^

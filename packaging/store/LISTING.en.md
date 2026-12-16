@@ -1,8 +1,8 @@
-# CapiGuard 1.4.6 store listing and submission
+# CapiGuard 1.5.0 store listing and submission
 
 [Español](LISTING.md) · **English** · [Português (Brasil)](LISTING.pt-BR.md)
 
-Update the existing listings using `dist/capiguard-v1.4.6.zip`. Verify the archive against `dist/capiguard-v1.4.6-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
+Update the existing listings using `dist/capiguard-v1.5.0.zip`. Verify the archive against `dist/capiguard-v1.5.0-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
 
 ## Identity and assets
 
@@ -36,7 +36,7 @@ Preview each language and replace any older icons, screenshots, and promotional 
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.4.6. |
+| **Package** | Select **Upload New Package** in the existing listing. Verify version 1.5.0. |
 | **Store listing** | Select each supported language and paste its long description. Check **Privacy & Security**, links, and the screenshot for that language. Supply the icon and optional promo tile. |
 | **Privacy** | Provide the single purpose and permission justifications. Review data declarations against the policy and the extension's local access to cookies, activity, and content. Select **No** for remote code and verify the public policy link. |
 | **Test instructions** | Use the public-site reviewer instructions below. |
@@ -48,7 +48,7 @@ Preview each language and replace any older icons, screenshots, and promotional 
 
 | Screen | What to update or verify |
 | --- | --- |
-| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.4.6. |
+| **Extension overview / Packages** | Start an update for the existing extension, replace the ZIP, and check that the dashboard reads 1.5.0. |
 | **Availability and Properties** | Check public visibility, markets, category, and links. Keep the existing distribution selection. |
 | **Privacy** | Update the single purpose and permission justifications. Select **No** for remote code. Review the data disclosures and certifications, and check the public policy link. |
 | **Store listings → Edit details** | Paste each long description. The short description comes from the manifest. Provide the icon, at least 128 × 128, and the matching Settings screenshot. The promo tile is optional. |
@@ -66,6 +66,8 @@ Preview each language and replace any older icons, screenshots, and promotional 
 | `webNavigation` | Identifies each tab document, associates metrics with it, and ends diagnostic pauses and Strict exceptions when the domain changes. |
 | `storage` | Stores preferences such as interface language and protection level, paused domains, and temporary per-document activity during the session. |
 | `declarativeNetRequest` | Applies the bundled ad, tracker, and phishing rules and handles link cleanup and user-enabled exceptions locally. |
+| `scripting` | Registers the bundled scriptlets in the page's world, only for domains with rules, and withdraws them when the site is paused or protection is off. Runs no remote code. |
+| `alarms` | Schedules toolbar icon changes based on the local date. |
 
 The browser returns cookies for the active site, including sign-in cookies. CapiGuard discards values on receipt and uses only metadata to list and delete selected cookies. It does not ask for passwords, PINs, or API keys and uses no AI.
 

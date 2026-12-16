@@ -28,14 +28,18 @@ Script rules store the origin and path locally. They block only script requests 
 
 ## Rules and updates
 
-Revisions bundled with CapiGuard 1.4.6. The linked metadata records the full revision, the source, and its SHA-256.
+Revisions bundled with CapiGuard 1.5.0. The linked metadata records the full revision, the source, and its SHA-256.
 
 | Source | Revision | Source date (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`6dd3da5bfc71`](rules/easylist.lock.json) | 2026-12-10 |
-| PhishDestroy | [`0c71114d1280`](reputation/source.json) | 2026-12-10 |
-| AdGuard Tracking Protection | [`2.1.17.65`](rules/adguard-tracking/source.json) | 2026-12-11 |
-| AdGuard Spanish/Portuguese | [`2.0.36.66`](rules/adguard-es-pt/source.json) | 2026-12-08 |
+| EasyList + EasyPrivacy | [`ded79bf35a9d`](rules/easylist.lock.json) | 2026-12-16 |
+| PhishDestroy | [`900ec571fede`](reputation/source.json) | 2026-12-16 |
+| AdGuard Tracking Protection | [`2.1.18.5`](rules/adguard-tracking/source.json) | 2026-12-16 |
+| AdGuard Spanish/Portuguese | [`2.0.36.74`](rules/adguard-es-pt/source.json) | 2026-12-15 |
+
+Besides domain filters, CapiGuard compiles the generic path filters of EasyList, EasyPrivacy and the regional filter, for example `/prebid.` or `/hit.xiti?`. These fragments apply to resources on any site, never to the top-level navigation, and need at least five literal characters. Regular expressions from the lists are not included.
+
+The lists' `$redirect` rules answer with neutral resources bundled in the package (`redirects/`) when the filter names the resource type. List scriptlets are compiled only when they are scoped to specific sites and use functions implemented by `content/scriptlets.js`. `trusted-*` functions, generic scriptlets and wildcard domains are excluded. The service worker registers them in the page's world only for those domains and withdraws them when protection is turned off, the site is paused or a diagnostic pause starts.
 
 Adds two Google ad hosts for third-party requests across all levels and 14 AdGuard Tracking Protection hosts for XHR and ping in Medium and Strict.
 

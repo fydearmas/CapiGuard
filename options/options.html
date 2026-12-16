@@ -15,6 +15,19 @@
       <div><p class="section-label">CapiGuard <span id="version"></span></p><h1 data-i18n="settings">Ajustes</h1></div>
       <p id="brandNote" class="brand-note muted" data-i18n="brandNote" data-version="1.4.2" hidden>CapiGuard estrena nombre e icono para que puedas distinguir la extensión en las tiendas. Tus preferencias y sitios en pausa se conservan.</p>
     </header>
+    <div id="seasonalRibbon" class="seasonal-ribbon" hidden>
+      <div class="seasonal-greeting">
+        <p data-i18n="seasonalChristmasGreeting">¡Felices fiestas de parte de CapiGuard!</p>
+        <button id="seasonalMotion" class="button" type="button" data-i18n="seasonalPauseMotion">Pausar animación</button>
+      </div>
+      <div class="seasonal-scene" aria-hidden="true">
+        <img src="../icons/seasonal/santa-sleigh.png" alt="">
+        <span class="reindeer-legs rear-legs lead"></span>
+        <span class="reindeer-legs front-legs lead"></span>
+        <span class="reindeer-legs rear-legs following"></span>
+        <span class="reindeer-legs front-legs following"></span>
+      </div>
+    </div>
 
     <section class="settings-card" aria-labelledby="filtersHeading">
       <h2 id="filtersHeading" data-i18n="protection">Protección</h2>
@@ -63,6 +76,17 @@
         <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
       </select>
       <p id="languageStatus" class="status" role="status"></p>
+    </section>
+
+    <section class="settings-card select-setting">
+      <label for="seasonalIconStyle" data-i18n="seasonalIconLabel">Icono de la barra</label>
+      <select id="seasonalIconStyle" aria-describedby="seasonalIconHelp" disabled>
+        <option value="casco-guerrero" data-i18n="seasonalIconWarrior">Temporada con casco de guerrero</option>
+        <option value="gorro-hacker" data-i18n="seasonalIconHacker">Temporada con gorro hacker</option>
+        <option value="normal" data-i18n="seasonalIconNormal">Icono normal todo el año</option>
+      </select>
+      <p id="seasonalIconHelp" class="muted" data-i18n="seasonalIconHelp"></p>
+      <p id="seasonalIconStatus" class="status" role="status"></p>
     </section>
 
     <footer class="developer-credit">

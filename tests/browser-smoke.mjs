@@ -47,6 +47,12 @@ const initialNetwork = (await Promise.all(['tracker_rules', 'easylist', 'easypri
 const occupiedHosts = new Set(initialNetwork.flatMap(({condition}) => [
   ...(condition.requestDomains ?? []), condition.urlFilter?.match(/^\|\|([\w.-]+)/)?.[1],
 ]));
+// Generic list fragments such as "://ads." can also block a host. Translate them to DNR's URL filter semantics.
+const urlFilterPattern = filter => new RegExp(filter.replace(/[.+?${}()[\]\\/]/g, '\\$&').replace(/\*/g, '.*')
+  .replace(/\^/g, '(?:[^\\w.%-]|$)').replace(/^\|/, '^').replace(/\|$/, '$'), 'i');
+const genericBlocks = initialNetwork.filter(({action, condition}) => action.type === 'block' &&
+  condition.urlFilter && !condition.urlFilter.startsWith('||') && !condition.initiatorDomains)
+  .map(({condition}) => urlFilterPattern(condition.urlFilter));
 const regionalRules = JSON.parse(await readFile(resolve(unpacked, 'rules/adguard-es-pt/network.json')));
 const regionalAsset = regionalRules.filter(({action, condition}) => action.type === 'block' &&
   condition.resourceTypes?.includes('script') && Object.keys(condition).every(key =>
@@ -54,9 +60,17 @@ const regionalAsset = regionalRules.filter(({action, condition}) => action.type 
   .flatMap(({condition}) => condition.requestDomains ?? []).find(host => {
     const labels = host.split('.');
     return /^[a-z0-9.-]+\.com$/.test(host) && host !== regionalCase.host &&
-      !labels.some((_, index) => occupiedHosts.has(labels.slice(index).join('.')));
+      !labels.some((_, index) => occupiedHosts.has(labels.slice(index).join('.'))) &&
+      !genericBlocks.some(pattern => pattern.test('http://' + host + ':8080/regional-check.js'));
   });
 assert.ok(regionalAsset, 'Hay un dominio de prueba exclusivo del filtro regional');
+// A list redirect that answers a script with the bundled noop.js.
+const redirectHost = initialNetwork.filter(({action, condition}) => action.type === 'redirect' &&
+  action.redirect.extensionPath === '/redirects/noop.js' && condition.resourceTypes.join() === 'script' &&
+  Object.keys(condition).every(key => ['requestDomains', 'resourceTypes'].includes(key)))
+  .flatMap(({condition}) => condition.requestDomains)[0];
+assert.ok(redirectHost, 'Las listas incluyen una redirección de script a noop.js');
+let scriptletFetches = 0;
 const rules = JSON.parse(await readFile(resolve(unpacked, 'rules/reputation.json')));
 const phishingHost = rules.flatMap(rule => rule.condition.requestDomains)
   .find(host => /^[a-z]+[a-z0-9-]+\.(?:net|com)$/.test(host));
@@ -84,6 +98,22 @@ const fixture = createServer((request, response) => {
   const hostname = request.headers.host.split(':')[0];
   hits.set(hostname, (hits.get(hostname) ?? 0) + 1);
   response.setHeader('Cache-Control', 'no-store');
+  if (hostname === redirectHost) {
+    response.setHeader('Content-Type', 'application/javascript');
+    response.end('window.redirectProof = "servidor";');
+    return;
+  }
+  if (hostname === fixtureHost && request.url === '/scriptlets') {
+    response.setHeader('Content-Type', 'text/html; charset=utf-8');
+    response.end('<main id="content">Contenido</main><div id="attr-target" data-ad="1">Elemento</div>' +
+      `<script src="http://${redirectHost}:${fixture.address().port}/redirect.js" onload="window.redirectLoaded = true" onerror="window.redirectLoaded = false"></script>`);
+    return;
+  }
+  if (hostname === fixtureHost && request.url === '/blocked-fetch') {
+    scriptletFetches++;
+    response.end('servidor');
+    return;
+  }
   if (hostname === fixtureHost && request.url === '/video.webm' && media) {
     const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? '');
     response.setHeader('Content-Type', 'video/webm');
@@ -175,7 +205,7 @@ const fixture = createServer((request, response) => {
   if (request.url === '/regional' && hostname === regionalCase.host) {
     response.setHeader('Content-Type', 'text/html; charset=utf-8');
     response.end(`<main id="content">Contenido</main><aside id="scoped" class="${regionalCase.className}">Anuncio regional</aside>`
-      + `<script src="http://${regionalAsset}:${fixture.address().port}/regional-ad.js"></script>`);
+      + `<script src="http://${regionalAsset}:${fixture.address().port}/regional-check.js"></script>`);
     return;
   }
   if (hostname === regionalAsset) {
@@ -294,7 +324,7 @@ await new Promise((resolve, reject) => {
 });
 const port = fixture.address().port;
 // DNS de las pruebas apunta a loopback, incluido el destino del caso de phishing.
-const localHosts = [...levelResources, ...reviewedHosts, additionalTracker, fixtureSubdomain, 'localhost', scopedCase.host, regionalCase.host, regionalAsset, phishingHost, 'google-analytics.com'];
+const localHosts = [redirectHost, ...levelResources, ...reviewedHosts, additionalTracker, fixtureSubdomain, 'localhost', scopedCase.host, regionalCase.host, regionalAsset, phishingHost, 'google-analytics.com'];
 const resolver = [...new Set(localHosts)].map(host => 'MAP ' + host + ' 127.0.0.1').join(', ') + ', MAP * ~NOTFOUND';
 const child = spawn(browser, [
   ...(process.env.CAPIGUARD_QA_HEADFUL === '1' ? ['--window-size=1300,900'] : ['--headless=new']),
@@ -419,6 +449,21 @@ async function verifyUpgrade(product) {
     interfaceLanguage: 'pt-BR', regionalEnabled: true, classifyCookies: false,
   };
   await evaluate(old, 'chrome.storage.local.set(' + JSON.stringify(preferences) + ')');
+  const rulesUrl = 'http://' + fixtureHost + ':' + port + '/script-rules';
+  const {targetId: rulesTarget} = await send('Target.createTarget', {url: rulesUrl});
+  const rulesPage = await attach(rulesTarget);
+  const bannerDisplay = 'getComputedStyle(document.querySelector("#rules-banner")).display';
+  await until(() => evaluate(rulesPage, 'Boolean(window.scriptProof)'), 'página de reglas abierta con la versión anterior');
+  assert.deepEqual(await evaluate(rulesPage, 'window.scriptProof'), [true, true]);
+  const oldPopup = await openPopup(id, rulesUrl);
+  await evaluate(oldPopup, `document.querySelector("#scriptBlocks").open = true;
+    document.querySelector("#scriptBlockPath").value = ${JSON.stringify("/js/capiguard-fixture.js\n/js/another-ad.js")};
+    document.querySelector("#scriptBlockSelector").value = "div#rules-banner";
+    document.querySelector("#addScriptBlock").click(); true`);
+  await until(() => evaluate(oldPopup, 'document.querySelector("#scriptBlockList").children.length === 2 && ' +
+    'document.querySelector("#savedElementList").textContent.includes("div#rules-banner") && ' +
+    '!document.querySelector("#addScriptBlock").disabled'), 'guarda las dos rutas y el selector desde la versión anterior');
+
   await cp(resolve(unpacked), path, { recursive: true });
   const replacement = await send('Extensions.loadUnpacked', {path});
   assert.equal(replacement.id, id, 'recargar el mismo directorio conserva el identificador');
@@ -439,7 +484,21 @@ async function verifyUpgrade(product) {
   await until(() => evaluate(page, 'document.querySelector("#test-ad") && getComputedStyle(document.querySelector("#test-ad")).display === "none"'), 'el filtrado sigue activo tras actualizar');
   const refreshed = await openPopup(id, url);
   assert.equal(await evaluate(refreshed, 'document.querySelector("#reloadPage").textContent'), expectedUpgradeReload);
-  console.log(product, oldVersion + ' → ' + version, 'conserva preferencias y permisos al actualizar el paquete');
+  const beforeRulesReload = await evaluate(rulesPage, 'performance.timeOrigin');
+  await send('Page.reload', {ignoreCache: true}, rulesPage);
+  await until(() => evaluate(rulesPage, 'performance.timeOrigin !== ' + beforeRulesReload + ' && Boolean(window.scriptProof)'),
+    'recarga el sitio de las reglas con el paquete actualizado');
+  assert.deepEqual(await evaluate(rulesPage, 'window.scriptProof'), [false, true],
+    'la regla de red se conserva y la ruta parecida sigue disponible');
+  await until(() => evaluate(rulesPage, bannerDisplay + ' === "none"'), 'el selector guardado sigue ocultando el elemento');
+  const upgradedPopup = await openPopup(id, rulesUrl);
+  const expectedRules = ['/js/capiguard-fixture.js', '/js/another-ad.js'];
+  for (const rule of expectedRules) {
+    const savedScripts = await evaluate(upgradedPopup, 'document.querySelector("#scriptBlockList").textContent');
+    assert.ok(savedScripts.includes(rule), 'la ruta sigue guardada al actualizar');
+  }
+  assert.match(await evaluate(upgradedPopup, 'document.querySelector("#savedElementList").textContent'), /div#rules-banner/);
+  console.log(product, oldVersion + ' → ' + version, 'QA-07 conserva el ID, las preferencias, las rutas y el selector al actualizar');
 }
 
 const expectedUpgradeReload = 'Recarregar página';
@@ -565,6 +624,36 @@ async function verify() {
       return targetInfos.find(target => target.type === 'service_worker' && target.url === 'chrome-extension://' + id + '/background/service-worker.js');
     }, 'service worker disponible');
     workerSession = await attach(worker.targetId);
+    await until(() => evaluate(settings, 'chrome.alarms.get("capiguard-seasonal-icon").then(alarm => alarm?.scheduledTime > Date.now())'),
+      "el cambio de icono queda programado al iniciar la extensión");
+    const seasonalIcon = 'document.querySelector("#seasonalIconStyle")';
+    await until(() => evaluate(settings, '!' + seasonalIcon + '.disabled && ' + seasonalIcon + '.value === "casco-guerrero"'),
+      "Ajustes muestra el estilo estacional predeterminado");
+    await evaluate(workerSession, `(() => {
+      const setIcon = chrome.action.setIcon.bind(chrome.action);
+      globalThis.restoreToolbarIconTest = () => { chrome.action.setIcon = setIcon; };
+      chrome.action.setIcon = async details => {
+        const path = details.path[16];
+        await setIcon(details);
+        globalThis.toolbarIconUpdates = (globalThis.toolbarIconUpdates ?? 0) + 1;
+        globalThis.toolbarIcon16 = path;
+      };
+    })()`);
+    const setIconStyle = style => evaluate(settings, `${seasonalIcon}.value = ${JSON.stringify(style)};
+      ${seasonalIcon}.dispatchEvent(new Event("change")); true`);
+    await setIconStyle("normal");
+    await until(() => evaluate(workerSession, 'globalThis.toolbarIcon16 === chrome.runtime.getURL("icons/icon16.png")'),
+      "puede restaurar el icono normal desde Ajustes");
+    await setIconStyle("gorro-hacker");
+    await until(() => evaluate(settings, `!${seasonalIcon}.disabled &&
+      chrome.storage.local.get("seasonalIconStyle").then(p => p.seasonalIconStyle === "gorro-hacker")`),
+      "conserva la preferencia de gorro hacker");
+    const expectedIcon = await evaluate(settings, `import(chrome.runtime.getURL("background/seasonal-icons.js"))
+      .then(module => chrome.runtime.getURL(module.iconPaths(new Date(), "gorro-hacker")[16]))`);
+    await until(() => evaluate(workerSession, "globalThis.toolbarIconUpdates >= 2 && globalThis.toolbarIcon16 === " +
+      JSON.stringify(expectedIcon)), "Chromium carga el icono que corresponde a la fecha y el estilo");
+    await evaluate(workerSession, 'globalThis.restoreToolbarIconTest(); true');
+    console.log(product, "programa y cambia el icono estacional desde Ajustes");
     const visual = await openPopup(id, siteUrl);
     const toggleVisual = () => evaluate(visual, `(() => {
       document.querySelector("#troubleshooting").open = true;
@@ -825,6 +914,11 @@ async function verify() {
 
   await send('Page.reload', {}, settings);
   await until(() => evaluate(settings, 'document.querySelectorAll("#pausedSites button").length === 2'), 'ambos sitios en Ajustes');
+  const scriptletExclusions = () => evaluate(settings, 'chrome.scripting.getRegisteredContentScripts({ids: ["capiguard-scriptlets-base"]}).then(([script]) => script ? (script.excludeMatches ?? []) : null)');
+  await until(async () => {
+    const excluded = await scriptletExclusions();
+    return excluded?.includes('*://' + fixtureHost + '/*') && excluded.includes('*://localhost/*');
+  }, 'los sitios en pausa quedan fuera de los scriptlets');
   const dates = ["rules/easylist.lock.json", "reputation/source.json", "rules/adguard-es-pt/source.json"];
   const [easy, phish, regional] = await Promise.all(dates.map(path => readFile(resolve(unpacked, path), 'utf8').then(JSON.parse)));
   const date = new Intl.DateTimeFormat('es', {dateStyle: 'medium', timeZone: 'UTC'});
@@ -834,10 +928,12 @@ async function verify() {
   const firstResumeLabel = JSON.stringify('Reanudar ' + fixtureHost);
   await evaluate(settings, 'document.querySelector("#pauseDetails").open = true; [...document.querySelectorAll("#pausedSites button")].find(button => button.ariaLabel === ' + firstResumeLabel + ').click()');
   await until(() => evaluate(settings, 'document.querySelectorAll("#pausedSites button").length === 1 && document.querySelector("#pausedSites button").ariaLabel === "Reanudar localhost"'), 'reanudar conserva la otra pausa');
+  await until(async () => !(await scriptletExclusions())?.includes('*://' + fixtureHost + '/*'), 'reanudar devuelve los scriptlets al sitio');
   console.log(product, 'distingue cero de sin datos, muestra las fechas instaladas y reanuda un dominio');
 
   await evaluate(settings, 'document.querySelector("#globalProtection").click()');
   await until(() => evaluate(settings, 'chrome.declarativeNetRequest.getEnabledRulesets().then(rules => rules.length === 0)'), 'global protection disables rules');
+  await until(async () => (await scriptletExclusions()) === null, 'sin protección global no hay scriptlets registrados');
   await send('Page.navigate', {url: secondUrl}, tab);
   await until(() => evaluate(tab, 'location.href === ' + JSON.stringify(secondUrl)), 'sitio con pausa global');
   const disabledPopup = await openPopup(id, secondUrl);
@@ -865,7 +961,9 @@ async function verify() {
   const assetHits = hits.get(regionalAsset);
   await send('Page.reload', {}, tab);
   await until(() => evaluate(tab, 'document.readyState === "complete" && !window.regionalAdLoaded && ' + regionalDisplay + ' === "none"'), 'el filtro regional bloquea la solicitud y oculta el anuncio');
-  const regionalProbe = 'http://' + regionalAsset + ':' + port + '/regional-ad.js?probe';
+  assert.ok(await evaluate(settings, 'chrome.scripting.getRegisteredContentScripts({ids: ["capiguard-scriptlets-regional"]}).then(([script]) => script?.world === "MAIN" && script.matches.length > 100)'),
+    'el filtro regional registra sus scriptlets');
+  const regionalProbe = 'http://' + regionalAsset + ':' + port + '/regional-check.js?probe';
   const blockedAfterLoad = await evaluate(tab, `new Promise(resolve => {
     const script = document.createElement('script');
     script.src = ${JSON.stringify(regionalProbe)};
@@ -1301,6 +1399,149 @@ async function verify() {
   await until(() => evaluate(tab, 'getComputedStyle(document.querySelector("#rules-banner")).display !== "none"'), "deshacer restaura el elemento");
   assert.deepEqual(await readScripts(customUrl), [true, true], "el script vuelve a cargar al deshacer y recargar");
   console.log(product, "aplica la regla de script, conserva los otros sitios y deshace el bloqueo");
+
+  // Scriptlets and redirects.
+  const registered = await evaluate(workerSession, 'chrome.scripting.getRegisteredContentScripts()');
+  const base = registered.find(script => script.id === 'capiguard-scriptlets-base');
+  assert.ok(base && base.world === 'MAIN' && base.runAt === 'document_start', 'registra los scriptlets base en el mundo de la página');
+  assert.ok(base.matches.length > 0 && base.matches.every(match => /^\*:\/\/(?:\*\.)?[a-z0-9.-]+\/\*$/.test(match)),
+    'los scriptlets solo se registran para dominios concretos');
+  assert.ok(!registered.some(script => script.id === 'capiguard-scriptlets-regional'), 'sin filtro regional no hay scriptlets regionales');
+
+  const scriptletUrl = 'http://' + fixtureHost + ':' + port + '/scriptlets';
+  await send('Page.navigate', {url: scriptletUrl}, tab);
+  await until(() => evaluate(tab, 'document.readyState === "complete" && window.redirectLoaded !== undefined'), 'página de scriptlets');
+  assert.deepEqual(await evaluate(tab, '[window.redirectLoaded, window.redirectProof ?? null]'), [true, null],
+    'la redirección sirve noop.js en lugar del script');
+  assert.equal(hits.get(redirectHost), undefined, 'la solicitud redirigida no llega al servidor');
+
+  const engine = await readFile(resolve(unpacked, 'content/scriptlets.js'), 'utf8');
+  const rules = [
+    ['set-constant', ['capiTest.flag', 'true'], [fixtureHost], []],
+    ['set-constant', ['Object.prototype.capiSlot', ''], [fixtureHost], []],
+    ['abort-on-property-read', ['capiAbort'], [fixtureHost], []],
+    ['prevent-fetch', ['/blocked-fetch'], [fixtureHost], []],
+    ['prevent-window-open', [], [fixtureHost], []],
+    ['json-prune', ['ads'], [fixtureHost], []],
+    ['prevent-setTimeout', ['capiTimer'], [fixtureHost], []],
+    ['abort-current-inline-script', ['capiInline', 'marker'], [fixtureHost], []],
+    ['abort-current-inline-script', ['capiNegation', '!marker'], [fixtureHost], []],
+    ['remove-attr', ['data-ad'], [fixtureHost], []],
+    ['set-constant', ['capiOther', 'true'], ['other.example'], []],
+    ['set-constant', ['capiExcluded', 'true'], ['capiguard-smoke.test'], [fixtureHost]],
+  ];
+  await evaluate(tab, `Object.defineProperty(window, "__capiguardScriptletQueue", { value: [${JSON.stringify(rules)}], configurable: true }); ${engine}; true`);
+  const results = await evaluate(tab, `(async () => {
+    window.capiTest = {};
+    window.capiTest.flag = false;
+    let aborted = false;
+    try { void window.capiAbort; } catch { aborted = true; }
+    const fetched = await fetch("/blocked-fetch").then(response => response.text());
+    const opened = window.open("https://example.com/popup");
+    const pruned = JSON.parse('{"ads":1,"keep":2}');
+    setTimeout(() => { window.capiTimer = 1; }, 0);
+    await new Promise(resolve => setTimeout(resolve, 50));
+    const inline = text => { const script = document.createElement("script"); script.textContent = text; document.body.append(script); };
+    window.capiInline = 1;
+    window.capiNegation = 1;
+    inline("/*marker*/ window.inlineRead = window.capiInline;");
+    inline("window.negationRead = window.capiNegation;");
+    await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 50)));
+    return {
+      constant: window.capiTest.flag, prototype: ({}).capiSlot, aborted, fetched, popup: Boolean(opened) && opened.closed === false,
+      pruned, timer: window.capiTimer ?? null, inline: window.inlineRead ?? null, negation: window.negationRead ?? null,
+      attribute: document.querySelector("#attr-target").hasAttribute("data-ad"),
+      other: window.capiOther ?? null, excluded: window.capiExcluded ?? null,
+    };
+  })()`);
+  assert.deepEqual(results, {
+    constant: true, prototype: '', aborted: true, fetched: '{}', popup: true, pruned: {keep: 2}, timer: null, inline: null,
+    negation: 1, attribute: false, other: null, excluded: null,
+  }, 'el motor aplica cada scriptlet solo en su dominio');
+  assert.equal(scriptletFetches, 0, 'prevent-fetch no envía la solicitud');
+  const targets = (await send('Target.getTargets')).targetInfos;
+  assert.ok(!targets.some(target => target.url === 'https://example.com/popup'), 'prevent-window-open no abre la ventana');
+  console.log(product, "registra scriptlets por dominio, redirige a recursos neutros y aplica el motor");
+
+  await evaluate(workerSession, `(() => {
+    const RealDate = Date;
+    globalThis.restoreRibbonClock = () => { globalThis.Date = RealDate; };
+    globalThis.setRibbonMonth = month => {
+      globalThis.Date = class extends RealDate {
+        constructor(...args) {
+          super(...(args.length ? args : [2026, month, 16, 12]));
+        }
+      };
+    };
+    globalThis.setRibbonMonth(11);
+    return chrome.storage.session.remove("seasonal:christmasRibbonSeen");
+  })()`);
+  const {targetId: festiveSettingsId} = await send("Target.createTarget", {url: "chrome-extension://" + id + "/options/options.html"});
+  const festiveSettings = await attach(festiveSettingsId);
+  const ribbon = 'document.querySelector("#seasonalRibbon")';
+  const scene = ribbon + '.querySelector("img")';
+  const ribbonReady = '!' + ribbon + '.hidden && ' + scene + '.naturalWidth > 0';
+  const animated = ribbon + '.querySelector(".seasonal-scene").classList.contains("is-animated")';
+  const motion = 'getComputedStyle(document.querySelector(".reindeer-legs")).animation';
+  const running = motion + 'Name === "seasonal-reindeer-stride" && ' + motion + 'IterationCount === "infinite"';
+  await until(() => evaluate(festiveSettings, ribbonReady), "Ajustes muestra la cinta antes de abrir el panel");
+  assert.equal(await evaluate(festiveSettings, animated), false, "Ajustes no usa la entrada del panel");
+  await send("Page.navigate", { url: siteUrl }, tab);
+  await until(() => evaluate(tab, 'location.href === ' + JSON.stringify(siteUrl) + ' && !!document.querySelector("#test-ad")'),
+    "la pestaña de prueba terminó de navegar antes de abrir el panel");
+  const festivePopup = await openPopup(id, siteUrl);
+  await until(() => evaluate(festivePopup, ribbonReady + " && " + animated), "el trineo se anima en la primera apertura");
+  await evaluate(festivePopup, 'document.querySelector("#reloadPage").click(); true');
+  const festiveWindow = await until(async () => {
+    const {targetInfos} = await send("Target.getTargets");
+    return targetInfos.find(target => target.type === "page" &&
+      target.url.startsWith("chrome-extension://" + id + "/popup/popup.html?tab="));
+  }, "la recarga abre el panel flotante con la cinta");
+  const floatSession = await attach(festiveWindow.targetId);
+  await until(() => evaluate(floatSession, ribbonReady + " && " + running), "los renos galopan en la ventana flotante");
+  assert.equal(await evaluate(floatSession, animated), false, "la entrada no se repite en la ventana flotante");
+  assert.equal(await evaluate(floatSession, ribbon + ".querySelectorAll('button').length"), 0, "la cinta flotante no tiene control de pausa");
+  await send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-motion", value: "reduce"}]}, floatSession);
+  await until(() => evaluate(floatSession, motion + 'Name === "none"'), "la ventana flotante respeta el movimiento reducido");
+
+  const motionButton = 'document.querySelector("#seasonalMotion")';
+  await evaluate(festiveSettings, motionButton + '.click(); true');
+  assert.equal(await evaluate(festiveSettings, motion + 'Name'), "none", "el botón pausa el galope");
+  await evaluate(festiveSettings, motionButton + '.click(); true');
+  assert.equal(await evaluate(festiveSettings, running), true, "el botón reanuda el galope");
+  await evaluate(festiveSettings, motionButton + '.click(); true');
+  await send("Target.closeTarget", {targetId: festiveSettingsId});
+  const {targetId: reopenedSettingsId} = await send("Target.createTarget", {url: "chrome-extension://" + id + "/options/options.html"});
+  const reopenedSettings = await attach(reopenedSettingsId);
+  await until(() => evaluate(reopenedSettings, ribbonReady + " && " + running), "los renos vuelven a correr al reabrir Ajustes");
+  await send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-motion", value: "reduce"}]}, reopenedSettings);
+  await evaluate(workerSession, 'chrome.storage.session.remove("seasonal:christmasRibbonSeen")');
+  await send("Page.reload", {}, reopenedSettings);
+  await until(() => evaluate(reopenedSettings, ribbonReady + ' && matchMedia("(prefers-reduced-motion: reduce)").matches'),
+    "el trineo se muestra con movimiento reducido");
+  assert.equal(await evaluate(reopenedSettings, motion + 'Name'), "none", "el galope respeta el movimiento reducido");
+  assert.equal(await evaluate(reopenedSettings, 'getComputedStyle(' + motionButton + ').display'), "none");
+  await evaluate(reopenedSettings, 'chrome.storage.local.set({seasonalIconStyle: "normal"})');
+  await until(() => evaluate(reopenedSettings, ribbon + ".hidden"), "el icono normal todo el año oculta la cinta");
+  await evaluate(workerSession, `(() => {
+    const setIcon = chrome.action.setIcon.bind(chrome.action);
+    chrome.action.setIcon = async details => {
+      await setIcon(details);
+      globalThis.installedToolbarIcon = details.path[32];
+    };
+    return true;
+  })()`);
+  await evaluate(reopenedSettings, 'chrome.storage.local.set({seasonalIconStyle: "casco-guerrero"})');
+  await until(() => evaluate(reopenedSettings, ribbonReady), "el estilo estacional restaura la cinta");
+  await until(() => evaluate(workerSession, 'globalThis.installedToolbarIcon?.endsWith("/casco-guerrero/navidad/icon32.png")'),
+    "el navegador acepta el icono navideño en la barra");
+  console.log(product, "aplica el icono navideño en la barra");
+  await evaluate(workerSession, "globalThis.setRibbonMonth(6); true");
+  await send("Page.reload", {}, reopenedSettings);
+  await until(() => evaluate(reopenedSettings, ribbon + '?.hidden && chrome.runtime.sendMessage({action: "ui:seasonalRibbon"}).then(s => s?.ok && !s.visible)'),
+    "la cinta permanece oculta fuera de Navidad");
+  await evaluate(workerSession, "globalThis.restoreRibbonClock(); true");
+  console.log(product, "la cinta navideña entra una vez y los renos galopan tanto en el panel como en Ajustes");
 }
 
 try {

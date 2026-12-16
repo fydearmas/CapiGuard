@@ -1,4 +1,4 @@
-# CapiGuard 1.4.6
+# CapiGuard 1.5.0
 
 ![CapiGuard](icons/icon128.png)
 
@@ -6,13 +6,15 @@
 
 Extensión de escritorio para **Chrome y Microsoft Edge** con soporte para las reglas de Manifest V3 de Chromium 145 o posterior. Bloquea anuncios y rastreadores, muestra la actividad de la página y advierte sobre sitios que coinciden con la lista local de reputación.
 
-CapiGuard 1.4.6 permite recargar la página y ver la actividad en una ventana de CapiGuard que permanece abierta. En **Actividad** puedes ocultar un elemento hasta la próxima recarga o guardarlo para ese dominio con confirmación y restauración individual. El diagnóstico local explica los recuentos por lista y las señales detectadas.
+CapiGuard permite recargar la página y ver la actividad en una ventana de CapiGuard que permanece abierta. En **Actividad** puedes ocultar un elemento hasta la próxima recarga o guardarlo para ese dominio con confirmación y restauración individual. El diagnóstico local explica los recuentos por lista y las señales detectadas.
 
 Si falta un botón o algún elemento de un sitio, abre **Este sitio no funciona → Desactivar solo el filtro visual en este sitio**. El bloqueo de red y los avisos de phishing siguen activos.
 
 Añade reglas de scripts por origen y ruta exacta, con opción de deshacer cada bloqueo.
 
-EasyList, EasyPrivacy y PhishDestroy incluyen revisiones del 10 de diciembre de 2026. AdGuard Español/Portugués incluye la del 8 de diciembre y la selección de AdGuard Tracking Protection incluye la del 11. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
+La 1.5.0 compila también los filtros de ruta genérica de las listas y aplica, solo en los sitios que tienen reglas, scriptlets propios que neutralizan scripts de anuncios y avisos antibloqueo. Cuando una lista lo indica, responde con un recurso vacío en lugar de bloquear para que la página no se rompa. Todo se ejecuta en el dispositivo y se desactiva al pausar el sitio.
+
+EasyList, EasyPrivacy, PhishDestroy y la selección de AdGuard Tracking Protection incluyen revisiones del 16 de diciembre de 2026. AdGuard Español/Portugués incluye la del 15. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
 
 ## Instalar
 
@@ -20,7 +22,7 @@ EasyList, EasyPrivacy y PhishDestroy incluyen revisiones del 10 de diciembre de 
 
 Las versiones distribuidas en tiendas se instalan desde la ficha de cada navegador. Para una instalación descomprimida de desarrollo:
 
-1. Extrae **capiguard-v1.4.6.zip** en una carpeta fija.
+1. Extrae **capiguard-v1.5.0.zip** en una carpeta fija.
 2. Abre la página de extensiones de Chrome en **chrome://extensions/**.
 3. Activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta que contiene **manifest.json**.
 4. Abre una página nueva o recarga la pestaña donde quieras usar el filtro visual. Fija el icono de CapiGuard si quieres abrir el panel desde la barra.

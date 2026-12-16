@@ -6,13 +6,15 @@
 
 Extensão para **Chrome e Microsoft Edge** em computadores com Chromium 145 ou posterior. O CapiGuard bloqueia anúncios e rastreadores, mostra a atividade da página atual e alerta sobre destinos que constam na lista local de phishing.
 
-O CapiGuard 1.4.6 recarrega a página mantendo a atividade visível em uma janela. Em **Atividade**, oculte um elemento até a próxima recarga ou salve-o para o domínio com confirmação e restauração individual. O diagnóstico local mostra contagens por lista e sinais detectados.
+O CapiGuard recarrega a página mantendo a atividade visível em uma janela. Em **Atividade**, oculte um elemento até a próxima recarga ou salve-o para o domínio com confirmação e restauração individual. O diagnóstico local mostra contagens por lista e sinais detectados.
 
 Se algum botão ou elemento sumir, abra **Este site não funciona → Desativar apenas o filtro visual neste site**. O bloqueio de rede e os avisos de phishing continuam ativos.
 
 Adiciona regras de scripts por origem e caminho exato, com opção de desfazer cada bloqueio.
 
-EasyList, EasyPrivacy e PhishDestroy incluem revisões de 10 de dezembro de 2026. O AdGuard Espanhol/Português inclui a revisão de 8 de dezembro e a seleção do AdGuard Tracking Protection inclui a de 11 de dezembro. Confira as [fontes dos filtros](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
+A 1.5.0 também compila os filtros de caminho genérico das listas e aplica, apenas nos sites que têm regras, scriptlets próprios que neutralizam scripts de anúncios e avisos antibloqueio. Quando uma lista indica, responde com um recurso vazio em vez de bloquear para que a página não quebre. Tudo é executado no dispositivo e para ao pausar o site.
+
+EasyList, EasyPrivacy, PhishDestroy e a seleção do AdGuard Tracking Protection usam revisões de 16 de dezembro de 2026. O AdGuard Espanhol/Português usa a revisão de 15 de dezembro. Confira as [fontes dos filtros](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
 
 ## Instalação
 

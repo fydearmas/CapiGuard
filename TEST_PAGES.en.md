@@ -106,6 +106,13 @@ The browser test checks Escape cancellation, selection without following the und
 2. Reload twice with Activity open. Each reload starts at zero and displays the new document's counts. When the automatic quota is reached, check that the last count stays visible and is labelled accordingly.
 3. Insert a batch of 100 elements into a dynamic page. Check that visual matches increase and the page's regular button still works.
 
+## CapiGuard 1.5.0
+
+1. In Moderate, open the home page and an article on [Marca](https://www.marca.com/), [El País](https://elpais.com/) and [g1](https://g1.globo.com/). Under **Network**, check that first-party measurement paths are blocked and that images, menus, video and comments keep working.
+2. Open the diagnostic and check that the first line shows the version and the installation ID.
+3. With a generic path rule blocking a resource, open **This site isn’t working → Pause on this site** and check that the resource loads again.
+4. Turn on the regional filter and open [20minutos](https://www.20minutos.es/), [El Mundo](https://www.elmundo.es/) and [Telecinco](https://www.telecinco.es/). Check that the page, video and menus work, and that **This site isn’t working → Pause on this site** withdraws the scriptlets after reloading.
+
 ## Comparison by protection level and additional tests
 
 In d3ward, open the same site in a clean profile per browser. Record Moderate, Medium and Strict with visual filtering on, then repeat with only visual filtering off. Keep the regional setting fixed and log network, script and selector results separately. Confirm specific requests in **Network**. Check sign-in, video and checkout before broadening a rule.

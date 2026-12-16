@@ -23,6 +23,19 @@ const allowIdStart = 1000000;
 // Keep explicit list blocks above temporary exceptions to the generic third-party block.
 const listBlockPriority = 3;
 const originPattern = "^https?://[^/?#]+";
+// Redirects run one step above list blocks so the neutral resource replaces the blocked one.
+const redirectPriority = listBlockPriority + 1;
+// Bundled replacement resources, keyed by the names used in uBO and AdGuard filters.
+export const redirectResources = {
+  "noopjs": "/redirects/noop.js", "noop.js": "/redirects/noop.js",
+  "nooptext": "/redirects/noop.txt", "noop.txt": "/redirects/noop.txt",
+  "noopjson": "/redirects/noop.json", "noop.json": "/redirects/noop.json",
+  "googlesyndication-adsbygoogle": "/redirects/googlesyndication-adsbygoogle.js",
+  "googlesyndication_adsbygoogle.js": "/redirects/googlesyndication-adsbygoogle.js",
+  "googletagservices-gpt": "/redirects/googletagservices-gpt.js",
+  "googletagservices_gpt.js": "/redirects/googletagservices-gpt.js",
+  "chartbeat.js": "/redirects/chartbeat.js",
+};
 
 // Compile only reviewed EasyPrivacy paths. Anchor them to the URL path so the
 // same text in a query parameter cannot block an otherwise unrelated request.
@@ -56,21 +69,43 @@ function splitDomains(values) {
   return { included: [...included].sort(), excluded: [...excluded].sort() };
 }
 
+// A generic URL fragment needs enough literal text to stay specific to ad and tracking paths.
+const minimumGenericLiteral = 5;
+
+function genericPattern(pattern) {
+  // Accept ABP fragments that DNR evaluates with the same semantics: wildcards, separators and
+  // optional start and end anchors. Regular expressions stay out because Chromium caps regex rules.
+  if (pattern.startsWith("/") && pattern.endsWith("/") && pattern.length > 2) return null;
+  const body = pattern.replace(/^\|(?!\|)/, "").replace(/\|$/, "");
+  if (!body || /[|]/.test(body) || body.includes("##") || body.includes("#@#") || /[^\x21-\x7e]/.test(body)) return null;
+  return body.replace(/[*^]/g, "").length >= minimumGenericLiteral ? pattern : null;
+}
+
 function networkRule(source) {
   const allow = source.startsWith("@@");
   const line = allow ? source.slice(2) : source;
   const [pattern, suffix = "", ...extra] = line.split("$");
-  if (extra.length || !pattern.startsWith("||") || pattern.length > 512) return null;
-  const [, rawDomain, path] = pattern.match(/^\|\|([^/^]+)([\s\S]*)$/) || [];
-  const domain = rawDomain && hostname(rawDomain);
-  if (!domain || !/^(?:\/|\^)/.test(path)) return null;
-  // DNR interprets wildcards and separator anchors. Require an ASCII URL filter.
-  if (path.includes("##") || path.includes("#@#") || /[^\x21-\x7e]/.test(path) ||
-      /[|]/.test(path.slice(0, -1))) return null;
+  if (extra.length || pattern.length > 512) return null;
+  let domain = null;
+  let path = null;
+  let generic = null;
+  if (pattern.startsWith("||")) {
+    const [, rawDomain, rawPath] = pattern.match(/^\|\|([^/^]+)([\s\S]*)$/) || [];
+    domain = rawDomain && hostname(rawDomain);
+    path = rawPath;
+    if (!domain || !/^(?:\/|\^)/.test(path)) return null;
+    // DNR interprets wildcards and separator anchors. Require an ASCII URL filter.
+    if (path.includes("##") || path.includes("#@#") || /[^\x21-\x7e]/.test(path) ||
+        /[|]/.test(path.slice(0, -1))) return null;
+  } else {
+    generic = genericPattern(pattern);
+    if (!generic) return null;
+  }
 
   const positives = new Set();
   const negatives = new Set();
   const condition = {};
+  let redirect = null;
   for (const option of suffix ? suffix.split(",") : []) {
     const negative = option.startsWith("~");
     const type = negative ? option.slice(1) : option;
@@ -79,6 +114,10 @@ function networkRule(source) {
     } else if (option === "third-party" || option === "~third-party") {
       if (condition.domainType) return null;
       condition.domainType = negative ? "firstParty" : "thirdParty";
+    } else if (option.startsWith("redirect=") && !allow && !redirect) {
+      // A redirect needs a bundled resource. Without one the filter keeps its old fate: it is skipped.
+      redirect = redirectResources[option.slice("redirect=".length).split(":")[0]];
+      if (!redirect) return null;
     } else if (option.startsWith("domain=")) {
       if (condition.initiatorDomains || condition.excludedInitiatorDomains) return null;
       const domains = splitDomains(option.slice("domain=".length));
@@ -100,19 +139,31 @@ function networkRule(source) {
     (!positives.size || positives.has(type)) && !negatives.has(type)
   );
   if (!condition.resourceTypes.length) return null;
+  // Redirect only the request types the filter names, so a script is never answered with an image.
+  if (redirect && (!positives.size || condition.resourceTypes.includes("main_frame"))) return null;
+  const blockAction = redirect ? "redirect:" + redirect : "block";
 
+  if (generic) {
+    // Generic fragments never block or allow a top-level navigation on their own.
+    if (navigationException) return null;
+    condition.urlFilter = generic;
+    return { action: allow ? "allow" : blockAction, condition, domain: null };
+  }
   const wholeDomain = path === "^";
-  if (wholeDomain && !allow && !condition.domainType && !condition.initiatorDomains) {
+  if (wholeDomain && !allow && !redirect && !condition.domainType && !condition.initiatorDomains) {
     condition.domainType = "thirdParty";
   }
   if (!wholeDomain) condition.urlFilter = `||${domain}${path}`;
-  const action = navigationException ? "allowAllRequests" : allow ? "allow" : "block";
+  const action = navigationException ? "allowAllRequests" : allow ? "allow" : blockAction;
   return { action, condition, domain: wholeDomain ? domain : null };
 }
 
 export function compileNetwork(lines, { includePrivacyPaths = false } = {}) {
   const groups = new Map();
+  // The reviewed path rules below replace their upstream lines with an anchored version.
+  const reviewed = new Set(includePrivacyPaths ? privacyPathRules.map(([source]) => source) : []);
   for (const line of lines) {
+    if (reviewed.has(line)) continue;
     const rule = networkRule(line);
     if (!rule) continue;
     const key = JSON.stringify([rule.action, rule.condition]);
@@ -125,11 +176,12 @@ export function compileNetwork(lines, { includePrivacyPaths = false } = {}) {
   let allowId = allowIdStart;
   for (const [key, domains] of [...groups.entries()].sort(([a], [b]) => a < b ? -1 : a === b ? 0 : 1)) {
     const [type, condition] = JSON.parse(key);
-    const block = type === "block";
+    const extensionPath = type.startsWith("redirect:") ? type.slice("redirect:".length) : null;
+    const block = type === "block" || extensionPath !== null;
     const append = (condition) => compiled.push({
       id: block ? blockId++ : allowId++,
-      priority: block ? listBlockPriority : 10,
-      action: { type },
+      priority: extensionPath ? redirectPriority : block ? listBlockPriority : 10,
+      action: extensionPath ? { type: "redirect", redirect: { extensionPath } } : { type },
       condition,
     });
 

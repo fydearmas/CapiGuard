@@ -1,16 +1,18 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.4.6",
+  "version": "1.5.0",
   "description": "__MSG_extensionDescription__",
   "author": "Frank Yasel de Armas Mora",
   "homepage_url": "https://frankdearmas.dev/",
   "permissions": [
+    "alarms",
     "cookies",
     "storage",
     "activeTab",
     "webNavigation",
-    "declarativeNetRequest"
+    "declarativeNetRequest",
+    "scripting"
   ],
   "host_permissions": [
     "http://*/*",
@@ -29,7 +31,13 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "reputation/warning.html"
+        "reputation/warning.html",
+        "redirects/noop.js",
+        "redirects/noop.txt",
+        "redirects/noop.json",
+        "redirects/googlesyndication-adsbygoogle.js",
+        "redirects/googletagservices-gpt.js",
+        "redirects/chartbeat.js"
       ],
       "matches": [
         "http://*/*",

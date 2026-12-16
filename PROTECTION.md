@@ -1,4 +1,4 @@
-# Privacidad y permisos de CapiGuard 1.4.6
+# Privacidad y permisos de CapiGuard 1.5.0
 
 **Español** · [English](PROTECTION.en.md) · [Português (Brasil)](PROTECTION.pt-BR.md)
 
@@ -17,6 +17,8 @@ CapiGuard funciona sin cuenta y no solicita contraseñas, PIN ni claves de API. 
 - **Pestaña activa.** Permite consultar coincidencias de reglas cuando interactúas con el icono.
 - **Navegación y almacenamiento.** Distinguen documentos de una misma pestaña, guardan preferencias y conservan temporalmente la actividad de cada documento.
 - **Reglas declarativas.** Chrome procesa los bloqueos y las excepciones. El filtro de red usa las listas empaquetadas, incluido el filtro regional si lo activas.
+- **Scripts en la página.** Registra los scriptlets empaquetados solo en los sitios que tienen reglas. Neutralizan scripts de anuncios y antibloqueo en el propio dispositivo y no envían datos.
+- **Alarmas.** Programa la actualización del icono de la barra al cambiar la fecha local.
 
 ## Procesamiento local
 

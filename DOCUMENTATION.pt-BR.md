@@ -28,14 +28,18 @@ As regras de script armazenam localmente a origem e o caminho. Bloqueiam apenas 
 
 ## Regras e atualizações
 
-Revisões incluídas no CapiGuard 1.4.6. Os metadados nos links registram a revisão completa, a fonte e seu SHA-256.
+Revisões incluídas no CapiGuard 1.5.0. Os metadados nos links registram a revisão completa, a fonte e seu SHA-256.
 
 | Fonte | Revisão | Data da fonte (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`6dd3da5bfc71`](rules/easylist.lock.json) | 2026-12-10 |
-| PhishDestroy | [`0c71114d1280`](reputation/source.json) | 2026-12-10 |
-| AdGuard Tracking Protection | [`2.1.17.65`](rules/adguard-tracking/source.json) | 2026-12-11 |
-| AdGuard Espanhol/Português | [`2.0.36.66`](rules/adguard-es-pt/source.json) | 2026-12-08 |
+| EasyList + EasyPrivacy | [`ded79bf35a9d`](rules/easylist.lock.json) | 2026-12-16 |
+| PhishDestroy | [`900ec571fede`](reputation/source.json) | 2026-12-16 |
+| AdGuard Tracking Protection | [`2.1.18.5`](rules/adguard-tracking/source.json) | 2026-12-16 |
+| AdGuard Espanhol/Português | [`2.0.36.74`](rules/adguard-es-pt/source.json) | 2026-12-15 |
+
+Além dos filtros por domínio, o CapiGuard compila os filtros de caminho genérico do EasyList, do EasyPrivacy e do filtro regional, por exemplo `/prebid.` ou `/hit.xiti?`. Esses fragmentos se aplicam a recursos de qualquer site, nunca à navegação principal, e exigem pelo menos cinco caracteres literais. As expressões regulares das listas não são incluídas.
+
+As regras `$redirect` das listas respondem com recursos neutros incluídos no pacote (`redirects/`) quando o filtro indica o tipo de recurso. Os scriptlets das listas são compilados apenas se estiverem limitados a sites específicos e usarem funções implementadas por `content/scriptlets.js`. Ficam de fora as funções `trusted-*`, os scriptlets genéricos e os domínios curinga. O service worker os registra no mundo da página somente para esses domínios e os retira ao desativar a proteção, pausar o site ou iniciar uma pausa de diagnóstico.
 
 Adiciona dois destinos de publicidade do Google para solicitações de terceiros em todos os níveis e 14 destinos do AdGuard Tracking Protection para XHR e ping em Média e Severa.
 

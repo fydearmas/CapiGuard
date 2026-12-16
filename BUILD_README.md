@@ -2,7 +2,7 @@
 
 **Español** · [English](BUILD_README.en.md) · [Português (Brasil)](BUILD_README.pt-BR.md)
 
-Desde la raíz del repositorio, con Node.js y Python 3.10 o posterior:
+Desde la raíz del repositorio, con Node.js 24.24.0, la misma versión que usa CI, y Python 3.10 o posterior:
 
 ~~~sh
 npm run build
@@ -10,7 +10,7 @@ npm run build
 
 El comando empaqueta una copia del código y las listas compiladas. Genera el ZIP de la extensión y un archivo de sumas SHA-256 en **dist/**. Se pueden comparar ejecuciones consecutivas del build sin modificar los archivos fuente.
 
-El ZIP se llama `capiguard-v<versión>.zip` y la suma `capiguard-v<versión>-SHA256SUMS.txt`. Para la 1.4.6, consulta las [revisiones incluidas](DOCUMENTATION.md#reglas-y-actualizaciones).
+El ZIP se llama `capiguard-v<versión>.zip` y la suma `capiguard-v<versión>-SHA256SUMS.txt`. Para la 1.5.0, consulta las [revisiones incluidas](DOCUMENTATION.md#reglas-y-actualizaciones).
 
 Para una instalación de desarrollo, extrae el ZIP y carga la carpeta en el navegador. Las tiendas reciben el ZIP completo. Conserva la suma SHA-256 junto con el ZIP. Las guías y el historial de cambios se consultan en el repositorio. El ZIP de la extensión incluye las licencias y los avisos de procedencia. El filtro regional incluye la copia de su fuente utilizada y los scripts para reproducirlo.
 
@@ -20,7 +20,7 @@ Para una instalación de desarrollo, extrae el ZIP y carga la carpeta en el nave
 npm test
 ~~~
 
-`npm test` ejecuta las pruebas unitarias y comprueba que el filtro regional se puede reproducir con la fuente incluida. En Linux, `bash scripts/verify-extension.sh` también empaqueta el ZIP y ejecuta las pruebas de navegador en perfiles temporales de Chrome y Edge. Estas cubren la pausa y la recarga, el último recuento disponible, el bloqueo de rutas de medición, la gestión de cookies y el aviso de phishing simulado. También comprueban los tres niveles, la limpieza de enlaces, el alcance de las excepciones de Severa y los catálogos en español, inglés y portugués de Brasil y el cambio de idioma desde Ajustes.
+`npm test` ejecuta las pruebas unitarias y comprueba que el filtro regional se puede reproducir con la fuente incluida. En Linux, `bash scripts/verify-extension.sh` también empaqueta el ZIP y ejecuta las pruebas de navegador en perfiles temporales de Chrome y Edge. Estas cubren la pausa y la recarga, el último recuento disponible, el bloqueo de rutas de medición, la gestión de cookies y el aviso de phishing simulado, el registro de scriptlets por dominio, cada función del motor y las redirecciones a recursos neutros. También comprueban los tres niveles, la limpieza de enlaces, el alcance de las excepciones de Severa y los catálogos en español, inglés y portugués de Brasil y el cambio de idioma desde Ajustes.
 
 La [matriz de páginas de prueba](TEST_PAGES.md) incluye casos públicos y comprobaciones locales reproducibles para Chrome y Edge.
 

@@ -1,5 +1,9 @@
 import { LocalizedError } from "../utils/i18n.js";
 import { isTierRule, overriddenLevel, scopedTierRules } from "./level-rules.js";
+import { syncScriptlets } from "./scriptlets.js";
+
+// Scriptlets follow protection, pauses and the regional filter. A failure must not undo the rule change.
+const refreshScriptlets = () => syncScriptlets().catch(() => {});
 
 const FILTERS = ["tracker_rules", "easylist", "easyprivacy", "reputation"];
 export const REGIONAL_FILTER = "adguard_es_pt";
@@ -31,6 +35,7 @@ async function initialize() {
     "geminiApiKey", "enableAI", "blockedTrackers", "detectedTrackers", "networkBlocks", "showPrivacyScore"
   ]);
   await applySettings(previous).catch(() => {});
+  await refreshScriptlets();
   return previous.classifyCookies !== false;
 }
 
@@ -196,6 +201,8 @@ async function saveRuleSettings(change) {
   } catch (error) {
     await applySettings(previous);
     throw error;
+  } finally {
+    await refreshScriptlets();
   }
 }
 
@@ -287,6 +294,7 @@ export async function changeVisitPause(tabId, host, paused) {
     condition: { tabIds: [tabId], topDomains: [normalizeHost(host)], excludedResourceTypes: ["main_frame"] }
   }] : [];
   if (current || paused) await dnr.updateSessionRules({ removeRuleIds: current ? [current.id] : [], addRules });
+  await refreshScriptlets();
 }
 
 function destinationDomain(value) {
@@ -326,7 +334,10 @@ export async function endVisitPause(tabId, host) {
   const removeRuleIds = rules.filter(({ priority, condition }) =>
     [VISIT_PAUSE_PRIORITY, RESOURCE_EXCEPTION_PRIORITY].includes(priority) &&
     condition.tabIds[0] === tabId && condition.topDomains[0] !== currentHost).map(({ id }) => id);
-  if (removeRuleIds.length) await dnr.updateSessionRules({ removeRuleIds });
+  if (removeRuleIds.length) {
+    await dnr.updateSessionRules({ removeRuleIds });
+    await refreshScriptlets();
+  }
 }
 
 export async function changeSitePause(host, paused) {
@@ -364,4 +375,5 @@ async function writePausedSites(domains) {
   if (existing.length || addRules.length) {
     await dnr.updateDynamicRules({ removeRuleIds: existing.map(({ id }) => id), addRules });
   }
+  await refreshScriptlets();
 }

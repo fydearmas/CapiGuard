@@ -5,8 +5,8 @@
 ## EasyList y EasyPrivacy
 
 Las reglas de red de `easylist.json` y `easyprivacy.json` y los selectores de
-`cosmetic-selectors.js` son adaptaciones de **The EasyList authors**
-([easylist.to](https://easylist.to/)). Estos tres archivos se redistribuyen bajo
+`cosmetic-selectors.js` y los argumentos de scriptlets de `scriptlets-base.js` son adaptaciones de
+**The EasyList authors** ([easylist.to](https://easylist.to/)). Estos cuatro archivos se redistribuyen bajo
 [Creative Commons Attribution-ShareAlike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/).
 El [aviso de licencia de EasyList](https://easylist.to/pages/licence.html)
 permite elegir esa licencia para las adaptaciones.

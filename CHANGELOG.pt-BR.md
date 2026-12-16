@@ -2,6 +2,18 @@
 
 [Español](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Português (Brasil)**
 
+## 1.5.0 · 12 de dezembro de 2026
+
+- Compila os filtros de caminho genérico do EasyList e do EasyPrivacy, como `/prebid.` ou `/hit.xiti?`, além dos filtros por domínio. O EasyList passa de 2.692 para 4.106 regras e o EasyPrivacy de 5.928 para 9.455. O filtro regional passa a ter 989 regras de rede.
+- Bloqueia rastreadores e scripts de publicidade servidos pelo próprio site ou por caminhos de terceiros, como contadores de visitas, pixels de medição e carregadores de leilão.
+- Os fragmentos genéricos não bloqueiam nem liberam navegações principais, exigem pelo menos cinco caracteres literais e mantêm as exceções das listas. Os caminhos revisados do EasyPrivacy mantêm sua regra ancorada.
+- O diagnóstico local mostra o ID da instalação para distinguir cópias descompactadas de pastas diferentes.
+- Adiciona recursos de substituição próprios (`noop.js`, AdSense, Google Publisher Tag e Chartbeat). As regras `$redirect` das listas respondem com eles em vez de bloquear, para que o site não detecte o bloqueio nem quebre.
+- Adiciona um motor próprio de scriptlets que aplica na página 404 regras por site do EasyPrivacy e do filtro regional: constantes, interrupção de scripts antibloqueio, `fetch`, XHR, janelas pop-up, temporizadores, poda de JSON e atributos. É registrado apenas para os domínios com regras e retirado com a proteção desativada, o site em pausa ou uma pausa de diagnóstico. Requer a permissão `scripting`.
+- Atualiza EasyList, EasyPrivacy, PhishDestroy e a seleção do AdGuard Tracking Protection para as revisões de 16 de dezembro. O filtro regional AdGuard Espanhol/Português usa a revisão de 15 de dezembro.
+- Muda automaticamente o ícone da barra no Natal, Ano-Novo, Carnaval e Halloween. Nas Configurações, escolha capacete de guerreiro, capuz hacker ou o ícone padrão o ano todo.
+- Mostra uma faixa de Natal no painel e nas Configurações. O trenó entra uma vez por sessão no painel. As renas galopam enquanto o painel ou as Configurações estão abertos. Você pode pausar o efeito nas Configurações. As duas telas respeitam a preferência de movimento reduzido.
+
 ## 1.4.6 · 11 de dezembro de 2026
 
 - Permite desativar e reativar apenas o filtro visual para um domínio em **Este site não funciona**.
@@ -60,5 +72,14 @@
 | Regras de rede de EasyPrivacy | 62 | 12 |
 | Filtros visuais | 39 | 7 |
 | PhishDestroy | 1209 | 1846 |
+
+## Planos
+
+Cada versão menor introduz uma única mudança de risco para que qualquer quebra possa ser localizada. As versões de correção 1.5.x apenas atualizam as listas, idealmente toda semana.
+
+- **1.6.0 · Listas atualizadas, relatos, aprendizado local e vídeo:** atualização diária das listas sem esperar a loja (apenas dados de filtros, nunca código, validados antes do uso, sem dados de navegação na solicitação, com as regras do pacote como reserva); um botão **Relatar este site** em que o usuário revisa e envia voluntariamente o domínio, o nível e as regras aplicadas, alimentando uma lista própria de correções rápidas; detecção de rastreadores por comportamento no próprio dispositivo (um domínio de terceiros que segue o usuário em vários sites é bloqueado mesmo sem estar em nenhuma lista, sem telemetria), mais recursos de substituição (IMA3, mídia vazia), `$popup` e scriptlets para os anúncios do YouTube e da Twitch.
+- **1.7.0 · Filtragem visual avançada:** filtros cosméticos procedurais por domínio com exceções, além dos seletores de atributos e pseudoclasses ignorados hoje.
+- **2.0.0 · Cookies e comparativo:** rejeição automática dos avisos de cookies e um banco de testes próprio nos sites mais visitados frente ao uBlock Origin Lite e ao AdGuard.
+- **Descartado:** modelos de IA na extensão e aprendizado compartilhado entre usuários, que exigiriam telemetria.
 
 [Histórico completo de versões em espanhol](CHANGELOG.md)

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { compileCosmetic, compileNetwork, renderJSON } from "./filter-compiler.mjs";
+import { compileScriptlets, renderScriptletData } from "./scriptlet-compiler.mjs";
 
 const regionalDir = new URL("../rules/adguard-es-pt/", import.meta.url);
 export const regionalUrl = "https://filters.adtidy.org/extension/chromium/filters/9.txt";
@@ -43,7 +44,11 @@ function compileRegional(text) {
   if (network.length === 0 || network.length > 2500 || Object.keys(domains).length === 0) {
     throw new Error("El tamaño del filtro regional está fuera del rango previsto.");
   }
-  return { "network.json": renderJSON(network), "cosmetic.json": JSON.stringify({ domains, exceptions, skipAll }) + "\n" };
+  const banner = "// Derived from the AdGuard Spanish/Portuguese filter, GPL-3.0. See LICENSE.txt.\n";
+  return {
+    "network.json": renderJSON(network), "cosmetic.json": JSON.stringify({ domains, exceptions, skipAll }) + "\n",
+    "scriptlets.js": renderScriptletData(compileScriptlets(lines), banner),
+  };
 }
 
 function main() {

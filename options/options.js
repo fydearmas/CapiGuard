@@ -1,9 +1,18 @@
+import { mountSeasonalRibbon } from "../utils/seasonal-ribbon.js";
 import { loadLanguage, localizePage, message } from "../utils/i18n.js";
+
+import { normalizeIconStyle, seasonalIconSetting } from "../background/seasonal-icons.js";
 
 const savedLanguage = await loadLanguage();
 localizePage();
+mountSeasonalRibbon();
 
 const byId = (id) => document.getElementById(id);
+const seasonalMotion = byId("seasonalMotion");
+seasonalMotion.addEventListener("click", () => {
+  const paused = byId("seasonalRibbon").toggleAttribute("data-motion-paused");
+  seasonalMotion.textContent = message(paused ? "seasonalResumeMotion" : "seasonalPauseMotion");
+});
 const globalProtection = byId("globalProtection");
 const classification = byId("classifyCookies");
 const level = byId("privacyLevel");
@@ -136,6 +145,30 @@ language.addEventListener("change", async () => {
     language.value = savedLanguage;
     language.disabled = false;
     status(byId("languageStatus"), message("languageSaveError"), "warn");
+  }
+});
+
+const seasonalIcon = byId("seasonalIconStyle");
+const seasonalNotice = byId("seasonalIconStatus");
+const showIconError = () => status(seasonalNotice, message("seasonalIconError"), "warn");
+let savedIconStyle;
+chrome.storage.local.get(seasonalIconSetting).then(preferences => {
+  savedIconStyle = normalizeIconStyle(preferences[seasonalIconSetting]);
+  seasonalIcon.value = savedIconStyle;
+  seasonalIcon.disabled = false;
+}).catch(showIconError);
+seasonalIcon.addEventListener("change", async () => {
+  const style = seasonalIcon.value;
+  seasonalIcon.disabled = true;
+  try {
+    await chrome.storage.local.set({ [seasonalIconSetting]: style });
+    savedIconStyle = style;
+    status(seasonalNotice, message("seasonalIconSaved"), "good");
+  } catch {
+    seasonalIcon.value = savedIconStyle;
+    showIconError();
+  } finally {
+    seasonalIcon.disabled = false;
   }
 });
 

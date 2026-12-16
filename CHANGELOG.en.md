@@ -2,6 +2,18 @@
 
 [Español](CHANGELOG.md) · **English** · [Português (Brasil)](CHANGELOG.pt-BR.md)
 
+## 1.5.0 · December 12, 2026
+
+- Compiles EasyList and EasyPrivacy generic path filters, such as `/prebid.` or `/hit.xiti?`, alongside domain filters. EasyList grows from 2,692 to 4,106 rules and EasyPrivacy from 5,928 to 9,455. The regional filter now contains 989 network rules.
+- Blocks trackers and ad scripts served from the site itself or from third-party paths, such as visit counters, measurement pixels and auction loaders.
+- Generic fragments never block or allow top-level navigations, require at least five literal characters and keep the lists' exceptions. Reviewed EasyPrivacy paths keep their anchored rule.
+- The local diagnostic shows the installation ID to tell apart unpacked copies from different folders.
+- Adds bundled replacement resources (`noop.js`, AdSense, Google Publisher Tag and Chartbeat). The lists' `$redirect` rules answer with them instead of blocking, so the site neither detects the block nor breaks.
+- Adds an in-house scriptlet engine that applies 404 site-specific rules from EasyPrivacy and the regional filter on the page: constants, aborting anti-adblock scripts, `fetch`, XHR, pop-ups, timers, JSON pruning and attributes. It is registered only for domains with rules and withdrawn when protection is off, the site is paused or a diagnostic pause is active. Requires the `scripting` permission.
+- Updates EasyList, EasyPrivacy, PhishDestroy, and the AdGuard Tracking Protection selection to December 16 revisions. The regional AdGuard Spanish/Portuguese filter uses its December 15 revision.
+- Changes the toolbar icon automatically for Christmas, New Year, Carnival, and Halloween. Settings offers a warrior helmet, a hacker hood, or the standard icon year-round.
+- Shows a Christmas ribbon in the popup and Settings. The sleigh flies in once per browser session in the popup. The reindeer gallop while the popup or Settings are open. You can pause the effect in Settings. Both views respect the reduced-motion preference.
+
 ## 1.4.6 · December 11, 2026
 
 - Adds an exact-host switch to turn visual filtering off and back on under **This site isn’t working**.
@@ -60,5 +72,14 @@
 | EasyPrivacy network rules | 62 | 12 |
 | Visual filters | 39 | 7 |
 | PhishDestroy | 1209 | 1846 |
+
+## Plans
+
+Each minor version introduces a single risky change so any breakage can be traced. 1.5.x patch versions only refresh the lists, ideally weekly.
+
+- **1.6.0 · Fresh lists, reports, local learning and video:** daily list updates without waiting for the store (filter data only, never code, validated before use, no browsing data in the request, bundled rules as fallback); a **Report this site** button where the user reviews and voluntarily sends the domain, level and applied rules, feeding an in-house quick-fix list; on-device behavioral tracker detection (a third-party domain that follows the user across several sites is blocked even if no list has it, with no telemetry), more replacement resources (IMA3, empty media), `$popup`, and scriptlets for YouTube and Twitch ads.
+- **1.7.0 · Advanced visual filtering:** domain-scoped procedural cosmetic filters with exceptions, plus the attribute selectors and pseudo-classes skipped today.
+- **2.0.0 · Cookies and benchmark:** automatic rejection of cookie banners and an in-house benchmark on top sites against uBlock Origin Lite and AdGuard.
+- **Ruled out:** in-extension AI models and learning shared between users, which would require telemetry.
 
 [Full release history in Spanish](CHANGELOG.md)

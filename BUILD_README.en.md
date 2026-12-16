@@ -2,7 +2,7 @@
 
 [Español](BUILD_README.md) · **English** · [Português (Brasil)](BUILD_README.pt-BR.md)
 
-From the repository root, with Node.js and Python 3.10 or later:
+From the repository root, with Node.js 24.24.0, the same version used by CI, and Python 3.10 or later:
 
 ~~~sh
 npm run build
@@ -10,7 +10,7 @@ npm run build
 
 The command bundles the code and compiled lists. It creates a ZIP and SHA-256 checksum file in **dist/**. Build output is reproducible without modifying the source.
 
-The archive is named `capiguard-v<version>.zip` and the checksum file is named `capiguard-v<version>-SHA256SUMS.txt`. See the [revisions bundled with 1.4.6](DOCUMENTATION.en.md#rules-and-updates).
+The archive is named `capiguard-v<version>.zip` and the checksum file is named `capiguard-v<version>-SHA256SUMS.txt`. See the [revisions bundled with 1.5.0](DOCUMENTATION.en.md#rules-and-updates).
 
 To install a development build, extract the ZIP and load the unpacked directory. Distribute the complete ZIP to the stores and keep the checksum with it. The package includes licenses and attribution. It also contains the regional filter source and the scripts needed to reproduce that adaptation.
 
@@ -20,7 +20,7 @@ To install a development build, extract the ZIP and load the unpacked directory.
 npm test
 ~~~
 
-This runs unit tests and checks that the regional filter can be rebuilt from the included source. On Linux, `bash scripts/verify-extension.sh` also builds the ZIP and tests it in temporary Chrome and Edge profiles. The suite covers pausing and reloading, the last available block count, analytics paths, cookies, simulated phishing, the three protection levels, link cleanup, Strict exceptions, and all three interface languages. It also checks switching languages from Settings.
+This runs unit tests and checks that the regional filter can be rebuilt from the included source. On Linux, `bash scripts/verify-extension.sh` also builds the ZIP and tests it in temporary Chrome and Edge profiles. The suite covers pausing and reloading, the last available block count, analytics paths, cookies, simulated phishing, the three protection levels, link cleanup, Strict exceptions, and all three interface languages. It also checks switching languages from Settings. They also check per-domain scriptlet registration, each engine function and redirects to neutral resources.
 
 See the [test matrix](TEST_PAGES.en.md), [third-party notices](rules/THIRD_PARTY_NOTICES.en.md), [technical documentation](DOCUMENTATION.en.md), and [store submission guide](packaging/store/LISTING.en.md).
 

@@ -5,6 +5,7 @@ import { basename, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { compileNetwork, compileCosmetic, renderJSON } from "./filter-compiler.mjs";
+import { compileScriptlets, renderScriptletData } from "./scriptlet-compiler.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const rulesPath = join(root, "rules");
@@ -75,6 +76,7 @@ try {
     "easylist.json": renderJSON(adRules),
     "easyprivacy.json": renderJSON(privacyRules),
     "cosmetic-selectors.js": banner + "globalThis.capiguardCosmeticRules = " + JSON.stringify(cosmetic) + ";\n",
+    "scriptlets-base.js": renderScriptletData(compileScriptlets([...ads, ...privacy]), banner),
   };
   for (const [file, data] of Object.entries(files)) {
     const destination = join(rulesPath, file);

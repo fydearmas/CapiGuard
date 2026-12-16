@@ -1,3 +1,4 @@
+import { christmasRibbon, refreshSeasonalIcon, seasonalIconAlarm, seasonalIconSetting } from "./seasonal-icons.js";
 import {
   changeResourceException, changeScriptBlock, changeScriptBlocks, changeSitePause, changeVisitPause, clearSitePauses, endVisitPause, isPrivacyLevel, isScriptBlockRule,
   pagePolicy, protectionReady, readProtection, reconcileProtection, REGIONAL_FILTER, resumePausedSite, setGlobalProtection,
@@ -28,6 +29,21 @@ function reconcileOnStart() {
 
 chrome.runtime.onInstalled.addListener(reconcileOnStart);
 chrome.runtime.onStartup.addListener(reconcileOnStart);
+
+function updateToolbarIcon() {
+  void refreshSeasonalIcon().catch(error => console.warn("CapiGuard toolbar icon:", error.message));
+}
+
+chrome.runtime.onInstalled.addListener(updateToolbarIcon);
+chrome.runtime.onStartup.addListener(updateToolbarIcon);
+chrome.alarms.onAlarm.addListener(alarm => {
+  if (alarm.name === seasonalIconAlarm) updateToolbarIcon();
+});
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes[seasonalIconSetting]) updateToolbarIcon();
+});
+updateToolbarIcon();
+
 
 function webUrl(value) {
   try {
@@ -443,6 +459,8 @@ async function handle(message, sender) {
   if (!popup && sender.url !== OPTIONS) return { ok: false };
   const pinned = popup?.searchParams.has("tab") ? Number(popup.searchParams.get("tab")) : undefined;
   switch (message.action) {
+    case "ui:seasonalRibbon":
+      return { ok: true, ...await christmasRibbon(Boolean(popup)) };
     case "settings:get":
       return { ok: true, protection: await readProtection() };
     case "settings:global":

@@ -85,3 +85,88 @@ select, input[type="text"], textarea {
   background: var(--background);
   font: inherit;
 }
+
+.seasonal-ribbon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem;
+  min-height: 46px;
+  padding: .2rem .7rem;
+  overflow: hidden;
+  border: 1px solid #52736a;
+  border-radius: .65rem;
+  background: linear-gradient(100deg, #203b34, #142924);
+  color: #fff6e8;
+}
+.seasonal-ribbon p {
+  position: relative;
+  z-index: 1;
+  font-size: .83rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.seasonal-scene {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(48%, 150px);
+  aspect-ratio: 640 / 213;
+}
+.seasonal-scene img { display: block; width: 100%; height: auto; }
+.reindeer-legs { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .seasonal-ribbon:not([data-motion-paused]) .seasonal-scene.is-animated {
+    animation: seasonal-sleigh-arrival 1.9s ease-out both, seasonal-sleigh-bob .68s ease-in-out infinite;
+  }
+
+  /* Split the existing illustration just below each reindeer's torso. */
+  .seasonal-ribbon:not([data-motion-paused]) .seasonal-scene {
+    animation: seasonal-sleigh-bob .68s ease-in-out infinite;
+  }
+  .seasonal-ribbon:not([data-motion-paused]) .seasonal-scene img {
+    clip-path: polygon(0 0, 100% 0, 100% 79%, 47.5% 79%, 47.5% 100%, 0 100%);
+  }
+  .seasonal-ribbon:not([data-motion-paused]) .reindeer-legs {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: url("../icons/seasonal/santa-sleigh.png") center / 100% 100% no-repeat;
+    clip-path: inset(77% var(--clip-right) 0 var(--clip-left));
+    transform-origin: var(--hip) 79%;
+    animation: seasonal-reindeer-stride .68s ease-in-out infinite;
+    animation-delay: var(--stride-delay);
+  }
+  .rear-legs.following { --clip-left: 48%; --clip-right: 40%; --hip: 55%; --stride-delay: 0s; }
+  .front-legs.following { --clip-left: 60%; --clip-right: 31.5%; --hip: 63%; --stride-delay: -.34s; }
+  .rear-legs.lead { --clip-left: 68%; --clip-right: 20%; --hip: 75%; --stride-delay: -.17s; }
+  .front-legs.lead { --clip-left: 80%; --clip-right: 7%; --hip: 84%; --stride-delay: -.51s; }
+
+  .seasonal-ribbon:not([data-motion-paused])::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, #e3f3ee75 1px, transparent 1.8px),
+                      radial-gradient(circle, #fff6e899 1px, transparent 2px);
+    background-size: 79px 43px, 103px 61px;
+    animation: seasonal-snow-drift 2.7s linear infinite;
+  }
+}
+@keyframes seasonal-sleigh-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes seasonal-reindeer-stride {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+@keyframes seasonal-snow-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: -79px 43px, -103px 61px; }
+}
+@keyframes seasonal-sleigh-arrival {
+  from { translate: -150%; opacity: 0; }
+  22% { opacity: 1; }
+  to { translate: 0; opacity: 1; }
+}

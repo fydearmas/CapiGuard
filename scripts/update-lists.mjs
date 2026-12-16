@@ -21,6 +21,8 @@ const feeds = [
   { name: "PhishDestroy", path: "rules/reputation.json", read: networkRules },
   { name: "AdGuard Español/Portugués (red)", path: regionalDir + "/network.json", read: networkRules },
   { name: "AdGuard Español/Portugués (visual)", path: regionalDir + "/cosmetic.json", read: (source) => cosmeticEntries(JSON.parse(source)) },
+  { name: "EasyList y EasyPrivacy (scriptlets)", path: "rules/scriptlets-base.js", read: scriptletRules },
+  { name: "AdGuard Español/Portugués (scriptlets)", path: regionalDir + "/scriptlets.js", read: scriptletRules },
 ];
 const maxFeedBytes = 20 * 1024 * 1024;
 const shaPattern = /^[0-9a-f]{40}$/;
@@ -92,6 +94,12 @@ function cosmeticEntries({ generic = [], domains, exceptions, skipGeneric = [], 
   ]);
 }
 
+function scriptletRules(source) {
+  const assignment = source.match(/^  queue\.push\((.+)\);$/m);
+  if (!assignment) throw new Error("Formato inesperado de los scriptlets.");
+  return new Set(JSON.parse(assignment[1]).map(rule => JSON.stringify(rule)));
+}
+
 function listDiff(feed, before, after) {
   const oldRules = feed.read(before);
   const newRules = feed.read(after);
@@ -134,7 +142,8 @@ async function prepareLists(stage) {
   ];
   const changed = [];
   if (regionalChange > 0 || easy.commit !== easyCurrent.commit) {
-    await copyFile(join(root, "scripts/filter-compiler.mjs"), join(stage, "scripts/filter-compiler.mjs"));
+    await Promise.all(["filter-compiler.mjs", "scriptlet-compiler.mjs"].map(file =>
+      copyFile(join(root, "scripts", file), join(stage, "scripts", file))));
   }
   if (regionalChange > 0) {
     await mkdir(join(stage, regionalDir));
@@ -154,7 +163,7 @@ async function prepareLists(stage) {
     }, null, 2) + "\n");
     await copyFile(join(root, "scripts/compile-filters.mjs"), join(stage, "scripts/compile-filters.mjs"));
     execFileSync(process.execPath, [join(stage, "scripts/compile-filters.mjs"), archivePath], { stdio: "inherit" });
-    changed.push(easyLock, ...feeds.slice(0, 3).map(({ path }) => path));
+    changed.push(easyLock, "rules/easylist.json", "rules/easyprivacy.json", "rules/cosmetic-selectors.js", "rules/scriptlets-base.js");
   }
   if (phish.commit !== phishCurrent.revision) {
     const url = "https://raw.githubusercontent.com/phishdestroy/destroylist/" + phish.commit + "/" + phishFeed;

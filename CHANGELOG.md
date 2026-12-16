@@ -6,6 +6,18 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
 
+## [1.5.0] - 2026-12-12
+
+- Compila los filtros de ruta genérica de EasyList y EasyPrivacy, como `/prebid.` o `/hit.xiti?`, además de los filtros por dominio. EasyList pasa de 2.692 a 4.106 reglas y EasyPrivacy de 5.928 a 9.455. El filtro regional pasa a 989 reglas de red.
+- Bloquea rastreadores y scripts publicitarios servidos desde el propio sitio o desde rutas de terceros, como contadores de visitas, píxeles de medición y cargadores de subastas.
+- Los fragmentos genéricos no bloquean ni permiten navegaciones principales, exigen al menos cinco caracteres literales y conservan las excepciones de las listas. Las rutas revisadas de EasyPrivacy mantienen su regla anclada.
+- El diagnóstico local muestra el ID de la instalación para distinguir copias desempaquetadas de carpetas distintas.
+- Añade recursos de sustitución propios (`noop.js`, AdSense, Google Publisher Tag y Chartbeat). Las reglas `$redirect` de las listas responden con ellos en lugar de bloquear, para que el sitio no detecte el bloqueo ni se rompa.
+- Añade un motor propio de scriptlets que aplica en la página 404 reglas por sitio de EasyPrivacy y del filtro regional: constantes, interrupción de scripts antibloqueo, `fetch`, XHR, ventanas emergentes, temporizadores, poda de JSON y atributos. Solo se registra para los dominios con reglas y se retira con la protección desactivada, el sitio en pausa o una pausa de diagnóstico. Requiere el permiso `scripting`.
+- Actualiza EasyList, EasyPrivacy, PhishDestroy y la selección de AdGuard Tracking Protection al 16 de diciembre. El filtro regional AdGuard Español/Portugués pasa a la revisión del 15 de diciembre.
+- Cambia automáticamente el icono de la barra en Navidad, Año Nuevo, Carnaval y Halloween. En Ajustes puedes elegir casco de guerrero, gorro hacker o el icono normal todo el año.
+- Muestra una cinta navideña en el panel y en Ajustes. El trineo entra una vez por sesión en el panel. Los renos galopan mientras el panel o Ajustes están abiertos. En Ajustes puedes pausar el efecto. Ambas vistas respetan la preferencia de movimiento reducido.
+
 ## [1.4.6] - 2026-12-11
 
 - Permite desactivar y reactivar solo el filtro visual para un dominio desde **Este sitio no funciona**.
@@ -350,25 +362,31 @@ Ninguno reportado en esta versión.
 
 ---
 
-## [Próximas Versiones]
+## Planes
 
-### Planificado para v1.1.0
+Cada versión menor introduce un solo cambio de riesgo para poder localizar cualquier rotura. Las versiones de parche 1.5.x solo actualizan las listas, idealmente cada semana.
 
-- [ ] Gráficos de estadísticas
-- [ ] Historial de bloqueos
-- [ ] Exportar/importar configuración
-- [ ] Lista blanca de sitios
+### 1.6.0 · Listas al día, reportes, aprendizaje local y vídeo
 
-### Planificado para v1.2.0
+- [ ] Actualización diaria de las listas sin esperar a la tienda. Solo se descargan datos de filtros, nunca código, y se comprueban antes de aplicarlos. La petición no incluye datos de navegación. Las reglas empaquetadas siguen como respaldo.
+- [ ] Botón **Reportar este sitio** en **Este sitio no funciona**. El usuario revisa y envía voluntariamente el dominio, el nivel y las reglas que se aplicaron, sin historial ni cookies. Los informes alimentan una lista propia de arreglos rápidos.
+- [ ] Detección de rastreadores por comportamiento en el propio dispositivo: un dominio de terceros que sigue al usuario en varios sitios se bloquea aunque no figure en ninguna lista. Sin telemetría ni servidores.
+- [ ] Más recursos de sustitución (IMA3 para reproductores de vídeo y medios vacíos) y soporte de `$popup`.
+- [ ] Scriptlets específicos para los anuncios de YouTube y Twitch. Twitch inserta el anuncio en el propio directo, así que el bloqueo de red no basta.
 
-- [ ] Detección de trackers desconocidos
-- [ ] Recomendaciones personalizadas
+### 1.7.0 · Filtrado visual avanzado
 
-### Planificado para v2.0.0
+- [ ] Filtros cosméticos procedurales por dominio (`:has-text`, `:upward`, `:remove`) con sus excepciones.
+- [ ] Selectores de atributos y pseudoclases que hoy se descartan.
 
-- [ ] Bloqueo automático de cookies
-- [ ] Modo incógnito mejorado
-- [ ] Sincronización entre dispositivos
+### 2.0.0 · Cookies y comparativa
+
+- [ ] Rechazo automático de los avisos de cookies.
+- [ ] Banco de pruebas propio sobre los sitios más visitados frente a uBlock Origin Lite y AdGuard.
+
+### Descartado
+
+- Modelos de IA dentro de la extensión y aprendizaje compartido entre usuarios: exigirían telemetría y contradicen el procesamiento local.
 
 ---
 

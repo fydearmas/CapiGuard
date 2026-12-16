@@ -1,4 +1,4 @@
-# Privacidade e permissões do CapiGuard 1.4.6
+# Privacidade e permissões do CapiGuard 1.5.0
 
 [Español](PROTECTION.md) · [English](PROTECTION.en.md) · **Português (Brasil)**
 
@@ -17,6 +17,8 @@ O CapiGuard funciona sem conta e não solicita senhas, PINs nem chaves de API. A
 - **Aba ativa.** Consulta as regras que se aplicaram à página quando você interage com o ícone da extensão.
 - **Navegação e armazenamento.** Distinguem documentos de uma mesma aba, salvam preferências e mantêm temporariamente a atividade de cada documento.
 - **Regras declarativas.** O navegador processa bloqueios e exceções com as listas incluídas, inclusive o filtro regional se estiver ativado.
+- **Scripts na página.** Registra os scriptlets do pacote apenas nos sites que têm regras. Eles neutralizam scripts de anúncios e antibloqueio no próprio dispositivo e não enviam dados.
+- **Alarmes.** Programa a atualização do ícone da barra quando a data local muda.
 
 ## Processamento local
 

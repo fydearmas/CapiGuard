@@ -437,6 +437,36 @@
   "pauseLimit": {
     "message": "Alcanzaste el límite de sitios en pausa."
   },
+  "seasonalChristmasGreeting": {
+    "message": "¡Felices fiestas de parte de CapiGuard!"
+  },
+  "seasonalPauseMotion": {
+    "message": "Pausar animación"
+  },
+  "seasonalResumeMotion": {
+    "message": "Reanudar animación"
+  },
+  "seasonalIconLabel": {
+    "message": "Icono de la barra"
+  },
+  "seasonalIconWarrior": {
+    "message": "Temporada con casco de guerrero"
+  },
+  "seasonalIconHacker": {
+    "message": "Temporada con gorro hacker"
+  },
+  "seasonalIconNormal": {
+    "message": "Icono normal todo el año"
+  },
+  "seasonalIconHelp": {
+    "message": "El icono de temporada usa la fecha local y vuelve al normal el resto del año."
+  },
+  "seasonalIconSaved": {
+    "message": "Preferencia del icono guardada."
+  },
+  "seasonalIconError": {
+    "message": "No se pudo cargar o guardar la preferencia del icono."
+  },
   "languageLabel": {
     "message": "Idioma de la interfaz"
   },
