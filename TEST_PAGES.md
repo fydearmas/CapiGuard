@@ -115,6 +115,15 @@ La prueba de navegador comprueba la cancelación con Esc, la selección sin acti
 3. Con una regla de ruta genérica bloqueando un recurso, abre **Este sitio no funciona → Pausar en este sitio** y comprueba que el recurso vuelve a cargar.
 4. Activa el filtro regional y abre [20minutos](https://www.20minutos.es/), [El Mundo](https://www.elmundo.es/) y [Telecinco](https://www.telecinco.es/). Comprueba que la página, el vídeo y los menús funcionan, y que **Este sitio no funciona → Pausar en este sitio** retira los scriptlets tras recargar.
 
+### Cinta e iconos de temporada
+
+Usa un perfil limpio y desechable de Chrome y Edge. En diciembre, del 1 al 30 según la fecha local, prueba los tres idiomas. Para repetir fuera de temporada, ejecuta la suite de navegador, que simula diciembre y julio dentro del proceso de prueba.
+
+1. Abre **Ajustes** y elige **Temporada con casco de guerrero**. Comprueba que el icono navideño aparece en la barra y que los renos galopan en la cinta. Cambia a **Temporada con gorro hacker** y comprueba que cambia el icono.
+2. Abre el panel desde la barra. El trineo debe hacer su entrada aunque hayas abierto Ajustes antes. Cierra y vuelve a abrir el panel y después usa **Recargar página** para abrir la ventana flotante. La entrada ocurre una vez por sesión. Los renos deben seguir galopando en ambas aperturas y la cinta no debe tener botón de pausa.
+3. En Ajustes, pulsa **Pausar animación** y **Reanudar animación**. Cierra Ajustes mientras está en pausa y vuelve a abrirlo. El galope debe comenzar de nuevo. Activa la preferencia de movimiento reducido y confirma que la cinta queda estática tanto en el panel como en Ajustes.
+4. Selecciona **Icono normal todo el año** y comprueba que vuelve el icono habitual y se oculta la cinta. Con uno de los estilos estacionales fuera de diciembre, la cinta navideña también debe quedar oculta.
+
 ## Comparación por nivel y pruebas adicionales
 
 En d3ward, abre el mismo sitio en un perfil limpio por navegador. Registra Moderada, Media y Severa con el filtro visual activo, después repite con solo el filtro visual desactivado. Mantén el mismo ajuste regional y registra por separado los resultados de red, scripts y selectores. Confirma destinos concretos en **Red**. Revisa login, vídeo y compras antes de ampliar una regla.

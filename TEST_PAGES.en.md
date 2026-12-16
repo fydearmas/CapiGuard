@@ -113,6 +113,15 @@ The browser test checks Escape cancellation, selection without following the und
 3. With a generic path rule blocking a resource, open **This site isn’t working → Pause on this site** and check that the resource loads again.
 4. Turn on the regional filter and open [20minutos](https://www.20minutos.es/), [El Mundo](https://www.elmundo.es/) and [Telecinco](https://www.telecinco.es/). Check that the page, video and menus work, and that **This site isn’t working → Pause on this site** withdraws the scriptlets after reloading.
 
+### Christmas banner and seasonal icons
+
+Use a clean, disposable profile in Chrome and Edge. Test all three languages from December 1 through 30 in local time. To repeat outside the season, run the browser suite, which simulates December and July inside the test process.
+
+1. In **Settings**, select **Seasonal warrior helmet**. Check that the Christmas toolbar icon appears and the reindeer gallop in the banner. Switch to **Seasonal hacker hood** and verify that the icon changes.
+2. Open the popup from the toolbar. The sleigh should make its entrance even if you opened Settings first. Close and reopen the popup, then use **Reload page** to open the floating window. The entrance plays once per session. The reindeer should keep galloping in both views and the banner should have no pause button.
+3. In Settings, test **Pause animation** and **Resume animation**. Close Settings while paused and reopen it. The reindeer should start galloping again. Turn on reduced motion and verify that the banner stays still in both views.
+4. Choose **Standard icon year-round** and check that the default toolbar icon returns and the banner is hidden. The Christmas banner should also stay hidden with either seasonal style outside December.
+
 ## Comparison by protection level and additional tests
 
 In d3ward, open the same site in a clean profile per browser. Record Moderate, Medium and Strict with visual filtering on, then repeat with only visual filtering off. Keep the regional setting fixed and log network, script and selector results separately. Confirm specific requests in **Network**. Check sign-in, video and checkout before broadening a rule.

@@ -22,6 +22,8 @@ npm test
 
 This runs unit tests and checks that the regional filter can be rebuilt from the included source. On Linux, `bash scripts/verify-extension.sh` also builds the ZIP and tests it in temporary Chrome and Edge profiles. The suite covers pausing and reloading, the last available block count, analytics paths, cookies, simulated phishing, the three protection levels, link cleanup, Strict exceptions, and all three interface languages. It also checks switching languages from Settings. They also check per-domain scriptlet registration, each engine function and redirects to neutral resources.
 
+The suite also checks the Christmas icon, galloping in both views, the one-time popup entrance, pausing in Settings, and reduced motion. See the [manual cases](TEST_PAGES.en.md#christmas-banner-and-seasonal-icons).
+
 See the [test matrix](TEST_PAGES.en.md), [third-party notices](rules/THIRD_PARTY_NOTICES.en.md), [technical documentation](DOCUMENTATION.en.md), and [store submission guide](packaging/store/LISTING.en.md).
 
 The browser suite also verifies per-site levels, mixed-query cleaning, payment and sign-in paths, and reports with the domain omitted by default.

@@ -14,6 +14,8 @@ Adds script rules by origin and exact path, with an undo control for each block.
 
 Version 1.5.0 also compiles the lists' generic path filters and, only on sites that have rules, applies in-house scriptlets that neutralize ad scripts and anti-adblock notices. When a list says so, it answers with an empty resource instead of blocking so the page does not break. Everything runs on the device and stops when the site is paused.
 
+The toolbar icon changes with the season. At Christmas, an animated sleigh appears in the popup and Settings. You can pause the animation in Settings or choose the standard icon year-round.
+
 EasyList, EasyPrivacy, PhishDestroy, and the AdGuard Tracking Protection selection use December 16, 2026 revisions. AdGuard Spanish/Portuguese uses the December 15 revision. See the [filter sources](DOCUMENTATION.en.md#rules-and-updates).
 
 ## Install

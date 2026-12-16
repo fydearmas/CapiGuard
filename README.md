@@ -14,6 +14,8 @@ Añade reglas de scripts por origen y ruta exacta, con opción de deshacer cada 
 
 La 1.5.0 compila también los filtros de ruta genérica de las listas y aplica, solo en los sitios que tienen reglas, scriptlets propios que neutralizan scripts de anuncios y avisos antibloqueo. Cuando una lista lo indica, responde con un recurso vacío en lugar de bloquear para que la página no se rompa. Todo se ejecuta en el dispositivo y se desactiva al pausar el sitio.
 
+El icono de la barra cambia con la temporada y en Navidad verás un trineo animado en el panel y en Ajustes. Puedes pausar la animación en Ajustes o elegir el icono habitual para todo el año.
+
 EasyList, EasyPrivacy, PhishDestroy y la selección de AdGuard Tracking Protection incluyen revisiones del 16 de diciembre de 2026. AdGuard Español/Portugués incluye la del 15. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
 
 ## Instalar

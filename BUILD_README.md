@@ -22,6 +22,8 @@ npm test
 
 `npm test` ejecuta las pruebas unitarias y comprueba que el filtro regional se puede reproducir con la fuente incluida. En Linux, `bash scripts/verify-extension.sh` también empaqueta el ZIP y ejecuta las pruebas de navegador en perfiles temporales de Chrome y Edge. Estas cubren la pausa y la recarga, el último recuento disponible, el bloqueo de rutas de medición, la gestión de cookies y el aviso de phishing simulado, el registro de scriptlets por dominio, cada función del motor y las redirecciones a recursos neutros. También comprueban los tres niveles, la limpieza de enlaces, el alcance de las excepciones de Severa y los catálogos en español, inglés y portugués de Brasil y el cambio de idioma desde Ajustes.
 
+La suite también verifica el icono de Navidad, el galope en ambas ventanas, la entrada única en el panel, la pausa en Ajustes y la preferencia de movimiento reducido. Los casos [están en la guía manual](TEST_PAGES.md#cinta-e-iconos-de-temporada).
+
 La [matriz de páginas de prueba](TEST_PAGES.md) incluye casos públicos y comprobaciones locales reproducibles para Chrome y Edge.
 
 Consulta [los avisos de terceros](rules/THIRD_PARTY_NOTICES.md) y [la documentación técnica](DOCUMENTATION.md) para regenerar o actualizar los datos.

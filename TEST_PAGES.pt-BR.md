@@ -113,6 +113,15 @@ O teste de navegador verifica o cancelamento com Esc, a seleção sem seguir o l
 3. Com uma regra de caminho genérico bloqueando um recurso, abra **Este site não funciona → Pausar neste site** e confira que o recurso volta a carregar.
 4. Ative o filtro regional e abra [20minutos](https://www.20minutos.es/), [El Mundo](https://www.elmundo.es/) e [Telecinco](https://www.telecinco.es/). Confira que a página, o vídeo e os menus funcionam e que **Este site não funciona → Pausar neste site** retira os scriptlets após recarregar.
 
+### Faixa de Natal e ícones sazonais
+
+Use um perfil limpo e descartável no Chrome e no Edge. Teste os três idiomas de 1 a 30 de dezembro pelo horário local. Para repetir fora da temporada, execute a suíte de navegador que simula dezembro e julho no processo de teste.
+
+1. Em **Configurações**, escolha **Sazonal com capacete de guerreiro**. Confira o ícone de Natal na barra e as renas galopando na faixa. Alterne para **Sazonal com capuz hacker** e confira se o ícone muda.
+2. Abra o painel pela barra. O trenó deve entrar mesmo que você tenha aberto Configurações antes. Feche e reabra o painel, depois use **Recarregar página** para abrir a janela flutuante. A entrada ocorre uma vez por sessão. As renas devem continuar galopando nas duas janelas e a faixa não deve ter botão de pausa.
+3. Em Configurações, teste **Pausar animação** e **Retomar animação**. Feche Configurações durante a pausa e abra de novo. As renas devem voltar a galopar. Ative a preferência de movimento reduzido e confirme que a faixa fica estática nas duas janelas.
+4. Selecione **Ícone padrão o ano todo**. Confira que o ícone padrão volta e a faixa some. Com um estilo sazonal fora de dezembro, a faixa de Natal também deve ficar oculta.
+
 ## Comparação por nível e testes adicionais
 
 No d3ward, abra o mesmo site em um perfil limpo por navegador. Registre Moderada, Média e Severa com o filtro visual ativo e depois repita com apenas o filtro visual desativado. Mantenha a opção regional e registre separadamente rede, scripts e seletores. Confirme solicitações em **Rede**. Teste login, vídeo e compras antes de ampliar uma regra.

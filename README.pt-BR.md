@@ -14,6 +14,8 @@ Adiciona regras de scripts por origem e caminho exato, com opção de desfazer c
 
 A 1.5.0 também compila os filtros de caminho genérico das listas e aplica, apenas nos sites que têm regras, scriptlets próprios que neutralizam scripts de anúncios e avisos antibloqueio. Quando uma lista indica, responde com um recurso vazio em vez de bloquear para que a página não quebre. Tudo é executado no dispositivo e para ao pausar o site.
 
+O ícone da barra muda com a temporada. No Natal, um trenó animado aparece no painel e nas Configurações. Você pode pausar a animação nas Configurações ou usar o ícone padrão o ano todo.
+
 EasyList, EasyPrivacy, PhishDestroy e a seleção do AdGuard Tracking Protection usam revisões de 16 de dezembro de 2026. O AdGuard Espanhol/Português usa a revisão de 15 de dezembro. Confira as [fontes dos filtros](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
 
 ## Instalação

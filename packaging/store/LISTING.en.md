@@ -16,7 +16,9 @@ Update the existing listings using `dist/capiguard-v1.5.0.zip`. Verify the archi
 | Privacy policy | [Public policy and language links](https://github.com/fydearmas/CapiGuard/blob/main/PROTECTION.md) |
 | Regional filter | [Source and license](https://github.com/fydearmas/CapiGuard/tree/main/rules/adguard-es-pt) |
 
-Use the matching [Spanish](settings-es.png), [English](settings-en.png), or [Brazilian Portuguese](settings-pt-BR.png) Settings screenshot at 1280 × 800. The icon is [icon128.png](../../icons/icon128.png). [The promo tile](tile-440x280.png) is optional.
+Use the matching [Spanish](settings-es.png), [English](settings-en.png), or [Brazilian Portuguese](settings-pt-BR.png) Settings screenshot at 1280 × 800. The icon is [icon128.png](../../icons/seasonal/casco-guerrero/navidad/icon128.png). [The promo tile](tile-440x280.png) is optional.
+
+These screenshots show the Christmas banner in version 1.5.0. In December, use the [official 128 × 128 Christmas icon](../../icons/seasonal/casco-guerrero/navidad/icon128.png) for all three listing languages.
 
 [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/879ab13b-c40b-44f5-b219-31e9b5bbbade/ndpnnfnhkddkjjjoekljpjiomlppbcmh/edit) · [Microsoft Partner Center](https://partner.microsoft.com/en-us/dashboard/microsoftedge/f2224d70-5d0c-4332-8778-24f21c9ce910/packages/dashboard)
 
@@ -26,7 +28,7 @@ The short descriptions come from the manifest. Copy the matching long descriptio
 
 Suggested single purpose for the privacy form: protect browsing privacy through local ad and tracker blocking, cookie management for the active site, and warnings about reported phishing destinations.
 
-Adds an exact-host switch to turn visual filtering off and back on under **This site isn’t working**. Separates reload activity updates from cookie inventory and shares the automatic count budget across windows. Batches document changes, labels visual matches, and retries activity reports that are not acknowledged. Adds two Google ad hosts for third-party requests across all levels and 14 AdGuard Tracking Protection hosts for XHR and ping in Medium and Strict. Adds script rules by origin and exact path, with an undo control for each block.
+Version 1.5.0 adds generic path filters and site-specific scriptlets. It can use bundled neutral resources for list redirects. The local diagnostic report shows the installation ID. Seasonal icons and an animated Christmas banner also arrive in this version.
 
 CapiGuard works without an account or AI services. Filtering and cookie management happen on your device. Cookie values are discarded when cookies are read and are never stored, displayed, or sent.
 

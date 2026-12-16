@@ -16,7 +16,9 @@ Atualize as fichas existentes com `dist/capiguard-v1.5.0.zip`. Confira o arquivo
 | Política de privacidade | [Política pública e links dos idiomas](https://github.com/fydearmas/CapiGuard/blob/main/PROTECTION.md) |
 | Filtro regional | [Fonte e licença](https://github.com/fydearmas/CapiGuard/tree/main/rules/adguard-es-pt) |
 
-Use a captura de Configurações de 1280 × 800 em [espanhol](settings-es.png), [inglês](settings-en.png) ou [português do Brasil](settings-pt-BR.png). O ícone está em [icon128.png](../../icons/icon128.png). [A imagem promocional](tile-440x280.png) é opcional.
+Use a captura de Configurações de 1280 × 800 em [espanhol](settings-es.png), [inglês](settings-en.png) ou [português do Brasil](settings-pt-BR.png). O ícone está em [icon128.png](../../icons/seasonal/casco-guerrero/navidad/icon128.png). [A imagem promocional](tile-440x280.png) é opcional.
+
+As capturas mostram a faixa de Natal da versão 1.5.0. Em dezembro, use o [ícone oficial de Natal de 128 × 128](../../icons/seasonal/casco-guerrero/navidad/icon128.png) nos três idiomas da página.
 
 [Painel da Chrome Web Store](https://chrome.google.com/webstore/devconsole/879ab13b-c40b-44f5-b219-31e9b5bbbade/ndpnnfnhkddkjjjoekljpjiomlppbcmh/edit) · [Microsoft Partner Center](https://partner.microsoft.com/en-us/dashboard/microsoftedge/f2224d70-5d0c-4332-8778-24f21c9ce910/packages/dashboard)
 
@@ -26,7 +28,7 @@ As descrições curtas vêm do manifesto. Copie as descrições longas correspon
 
 Finalidade sugerida para o formulário de privacidade: proteger a privacidade na navegação por meio de bloqueio local de anúncios e rastreadores, gestão de cookies do site ativo e alertas de destinos denunciados por phishing.
 
-Permite desativar e reativar apenas o filtro visual para um domínio em **Este site não funciona**. Separa a atividade durante a recarga do inventário de cookies e compartilha a cota de contagem automática entre as janelas. Processa mudanças do documento em lotes, mostra as correspondências visuais e tenta reenviar relatórios de atividade sem confirmação. Adiciona dois destinos de publicidade do Google para solicitações de terceiros em todos os níveis e 14 destinos do AdGuard Tracking Protection para XHR e ping em Média e Severa. Adiciona regras de scripts por origem e caminho exato, com opção de desfazer cada bloqueio.
+A versão 1.5.0 inclui filtros de caminhos genéricos e scriptlets por site. Usa recursos neutros do pacote nas regras de redirecionamento das listas. O diagnóstico local mostra o ID da instalação. Esta versão também traz ícones sazonais e uma faixa animada de Natal.
 
 O CapiGuard funciona sem conta e sem serviços de IA. A filtragem e o gerenciamento de cookies acontecem no dispositivo. Os valores dos cookies são descartados na consulta e não são armazenados, exibidos nem enviados.
 

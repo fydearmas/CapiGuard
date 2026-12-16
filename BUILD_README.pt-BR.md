@@ -22,6 +22,8 @@ npm test
 
 O comando executa os testes unitários e verifica se é possível recompilar o filtro regional com a fonte incluída. No Linux, `bash scripts/verify-extension.sh` também gera o ZIP e testa em perfis temporários do Chrome e do Edge. Os testes cobrem pausa e recarga, última contagem disponível, caminhos de análise, cookies, phishing simulado, os três níveis de proteção, limpeza de links, exceções do modo Rigorosa e os três idiomas da interface. Também verificam a troca de idioma nas Configurações. Também verificam o registro de scriptlets por domínio, cada função do motor e os redirecionamentos para recursos neutros.
 
+A suíte também verifica o ícone de Natal, o galope nas duas janelas, a entrada única no painel, a pausa nas Configurações e o movimento reduzido. Consulte os [casos manuais](TEST_PAGES.pt-BR.md#faixa-de-natal-e-ícones-sazonais).
+
 Consulte a [matriz de testes](TEST_PAGES.pt-BR.md), os [avisos de terceiros](rules/THIRD_PARTY_NOTICES.pt-BR.md), a [documentação técnica](DOCUMENTATION.pt-BR.md) e o [guia de envio às lojas](packaging/store/LISTING.pt-BR.md).
 
 A suíte também verifica níveis por site, limpeza de URLs mistas, rotas de pagamentos e login, e diagnósticos sem o domínio por padrão.

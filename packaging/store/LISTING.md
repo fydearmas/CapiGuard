@@ -21,6 +21,8 @@ La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.5.0.
 
 Las capturas de Ajustes de 1280 × 800 están en [español](settings-es.png), [inglés](settings-en.png) y [portugués de Brasil](settings-pt-BR.png).
 
+Las capturas muestran la cinta navideña de la 1.5.0. En diciembre, usa el [icono navideño oficial de 128 × 128](../../icons/seasonal/casco-guerrero/navidad/icon128.png) como icono de la ficha en los tres idiomas.
+
 ## Texto de la ficha
 
 ### Descripción corta del manifiesto
@@ -37,6 +39,8 @@ CapiGuard bloquea anuncios y rastreadores en Chrome y Microsoft Edge y te avisa 
 
 El panel separa los bloqueos de red, las detecciones y los elementos ocultos. También te permite eliminar las cookies del sitio. Puedes pausar el filtrado por sitio o por pestaña sin perder los avisos de phishing. En «Este sitio no funciona» puedes cambiar el nivel para el dominio. También puedes copiar un enlace limpio o revisar un diagnóstico local antes de compartirlo. Ajustes incluye las fechas de las listas instaladas. El panel, los ajustes y los avisos están disponibles en español, inglés y portugués de Brasil. Puedes elegir el idioma en Ajustes o usar el del navegador. CapiGuard funciona sin cuenta y sin servicios de IA. Todo el filtrado y la gestión de cookies se realizan en tu dispositivo. Los valores de cookies se descartan tras consultarlas y no se guardan, muestran ni envían. El panel agrupa los rastreadores observados por categoría. Recarga la página y sigue los recuentos de la nueva carga en una ventana de CapiGuard que permanece abierta. En Actividad, oculta un elemento temporalmente o guárdalo para ese dominio con vista previa, confirmación y restauración individual.
 
+La 1.5.0 amplía el bloqueo de anuncios y rastreadores servidos desde el propio sitio. En sitios con reglas específicas, neutraliza scripts de anuncios y avisos antibloqueo. También incorpora iconos de temporada y una cinta animada en Navidad.
+
 ### Descripción larga en inglés
 
 CapiGuard blocks ads and trackers in Chrome and Microsoft Edge and warns you when a destination matches the local PhishDestroy phishing list. Your browser applies the lists on your device.
@@ -47,6 +51,8 @@ CapiGuard blocks ads and trackers in Chrome and Microsoft Edge and warns you whe
 
 The popup separates network blocks, tracker detections, and hidden elements. You can also delete the site's cookies. You can pause filtering for a site or tab and still receive phishing warnings. Use troubleshooting to choose a level for the domain. You can copy a clean link or preview a local diagnostic report before sharing it. Settings shows the dates of the installed lists. The popup, settings, and warnings are available in Spanish, English, and Brazilian Portuguese. Choose an interface language in Settings or follow your browser language. CapiGuard works without an account or AI services. Filtering and cookie management happen on your device. Cookie values are discarded when cookies are read and are never stored, displayed, or sent. The popup groups observed trackers by category. Reload the page and follow the new page’s counts in a window that stays open. Under Activity, hide an element temporarily or save it for that domain with preview, confirmation, and individual restore.
 
+Version 1.5.0 expands blocking for ads and trackers served from the site itself. On sites with specific rules, it neutralizes ad scripts and anti-adblock notices. It also adds seasonal icons and an animated Christmas banner.
+
 ### Descripción larga en portugués de Brasil
 
 O CapiGuard bloqueia anúncios e rastreadores no Chrome e no Microsoft Edge e avisa quando um destino consta na lista local de phishing do PhishDestroy. O navegador aplica as listas no seu dispositivo.
@@ -56,6 +62,8 @@ O CapiGuard bloqueia anúncios e rastreadores no Chrome e no Microsoft Edge e av
 - **Rigorosa** também bloqueia recursos de terceiros. Você pode liberar o domínio de um recurso necessário na aba atual.
 
 O painel separa os bloqueios de rede, os rastreadores detectados e os elementos ocultos. Você também pode excluir os cookies do site. É possível pausar a filtragem por site ou aba e continuar recebendo alertas de phishing. Na solução de problemas, escolha o nível do domínio. Você pode copiar um link limpo ou revisar um diagnóstico local antes de compartilhar. As configurações exibem as datas das listas instaladas. O painel, as configurações e os alertas estão disponíveis em espanhol, inglês e português do Brasil. Você pode escolher o idioma nas Configurações ou usar o idioma do navegador. O CapiGuard funciona sem conta e sem serviços de IA. A filtragem e o gerenciamento de cookies acontecem no dispositivo. Os valores dos cookies são descartados na consulta e não são armazenados, exibidos nem enviados. O painel agrupa os rastreadores observados por categoria. Recarregue a página e acompanhe as novas contagens em uma janela que permanece aberta. Em Atividade, oculte um elemento temporariamente ou salve-o para o domínio com prévia, confirmação e restauração individual.
+
+A versão 1.5.0 amplia o bloqueio de anúncios e rastreadores servidos pelo próprio site. Em sites com regras específicas, neutraliza scripts de anúncios e avisos antibloqueio. Também inclui ícones sazonais e uma faixa animada de Natal.
 
 ### Procesamiento de datos
 
@@ -76,7 +84,7 @@ Revisa cada idioma en la vista previa y sustituye los iconos, capturas e imágen
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
 | **Package** | Usa **Upload New Package** en la ficha existente y verifica la versión 1.5.0. |
-| **Store listing** | Selecciona español, inglés y portugués de Brasil en el selector de idiomas. Pega la descripción larga correspondiente, revisa la categoría **Privacy & Security** y comprueba los enlaces. Usa la captura de Ajustes en el idioma correspondiente. El icono requerido está en `icons/icon128.png`. La imagen promocional está en `tile-440x280.png`. |
+| **Store listing** | Selecciona español, inglés y portugués de Brasil en el selector de idiomas. Pega la descripción larga correspondiente, revisa la categoría **Privacy & Security** y comprueba los enlaces. Usa la captura de Ajustes en el idioma correspondiente. El icono requerido está en `icons/seasonal/casco-guerrero/navidad/icon128.png`. La imagen promocional está en `tile-440x280.png`. |
 | **Privacy** | Usa la finalidad única y las justificaciones de abajo. Revisa las declaraciones de datos frente a la política y al acceso local a cookies, actividad y contenido. Indica **No** a código remoto. Comprueba el enlace público de privacidad. |
 | **Test instructions** | Pega el texto breve de Chrome de esta guía. Las pruebas se pueden hacer en páginas públicas. |
 | **Distribution y envío** | Verifica visibilidad pública y regiones. Pulsa **Submit for review** y elige si se publica al aprobarse o si queda en **Ready to publish**. Tras publicar, abre la ficha pública y comprueba la versión. |

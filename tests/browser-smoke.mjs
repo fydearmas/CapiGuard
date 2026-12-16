@@ -525,6 +525,24 @@ async function verify() {
   assert.equal(await evaluate(settings, 'document.querySelector(".brand-note").hidden'), version !== '1.4.2');
   await until(() => evaluate(settings, 'document.images[0].naturalWidth === 48'), 'icono de Ajustes cargado');
   if (mode === 'capture') {
+    const worker = await until(async () => {
+      const {targetInfos} = await send('Target.getTargets');
+      return targetInfos.find(target => target.type === 'service_worker' &&
+        target.url === 'chrome-extension://' + id + '/background/service-worker.js');
+    }, 'service worker para preparar la captura');
+    const captureWorker = await attach(worker.targetId);
+    await evaluate(captureWorker, `(() => {
+      const RealDate = Date;
+      globalThis.Date = class extends RealDate {
+        constructor(...args) {
+          super(...(args.length ? args : [2026, 11, 16, 12]));
+        }
+      };
+      return true;
+    })()`);
+    await send('Page.reload', {}, settings);
+    await until(() => evaluate(settings, '(() => { const ribbon = document.querySelector("#seasonalRibbon"); ' +
+      'return ribbon && !ribbon.hidden && ribbon.querySelector("img").naturalWidth > 0; })()'), 'cinta navideña localizada');
     await send('Emulation.setDeviceMetricsOverride', {width: 1280, height: 800, deviceScaleFactor: 1, mobile: false}, settings);
     await evaluate(settings, 'document.fonts.ready.then(() => true)');
     const {data} = await send('Page.captureScreenshot', {format: 'png', fromSurface: true}, settings);
