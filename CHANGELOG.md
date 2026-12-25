@@ -6,7 +6,7 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
 
-## [1.6.0] - Sin publicar
+## [1.6.0] - 2026-12-25
 
 - Separa el diagnóstico local del reporte público de sitios. El reporte permite elegir qué falló, revisar el texto y añadir el dominio de forma opcional. GitHub se abre sin los datos del reporte.
 - Añade un banco de pruebas repetible para comparar bloqueo, compatibilidad y tiempo de carga con perfiles aislados.
@@ -371,28 +371,25 @@ Ninguno reportado en esta versión.
 
 ## Planes
 
-Cada versión menor introduce un solo cambio de riesgo para poder localizar cualquier rotura. Las versiones de parche 1.5.x solo actualizan las listas, idealmente cada semana.
+La 1.6.0 incorpora reportes voluntarios de sitios y un banco comparativo local. Las próximas pruebas ampliarán la cobertura a sitios reales.
 
 ### Próximas mejoras · Listas al día, aprendizaje local y vídeo
 
-- [ ] Actualización diaria de las listas sin esperar a la tienda. Solo se descargan datos de filtros, nunca código, y se comprueban antes de aplicarlos. La petición no incluye datos de navegación. Las reglas empaquetadas siguen como respaldo.
-- [ ] Detección de rastreadores por comportamiento en el propio dispositivo: un dominio de terceros que sigue al usuario en varios sitios se bloquea aunque no figure en ninguna lista. Sin telemetría ni servidores.
-- [ ] Más recursos de sustitución (IMA3 para reproductores de vídeo y medios vacíos) y soporte de `$popup`.
-- [ ] Scriptlets específicos para los anuncios de YouTube y Twitch. Twitch inserta el anuncio en el propio directo, así que el bloqueo de red no basta.
+- Evaluar la actualización de datos de filtros entre versiones de tienda, con validación y las reglas empaquetadas como respaldo.
+- Evaluar la detección de rastreadores por comportamiento en el dispositivo.
+- Ampliar los recursos de sustitución y probar cambios de filtrado en YouTube y Twitch con controles de reproducción.
 
 ### 1.7.0 · Filtrado visual avanzado
 
-- [ ] Filtros cosméticos procedurales por dominio (`:has-text`, `:upward`, `:remove`) con sus excepciones.
-- [ ] Selectores de atributos y pseudoclases que hoy se descartan.
+- Filtros cosméticos procedurales por dominio con sus excepciones.
+- Compatibilidad con más selectores de atributos y pseudoclases.
 
-### 2.0.0 · Cookies y comparativa
+### 2.0.0 · Cookies y compatibilidad en sitios reales
 
-- [ ] Rechazo automático de los avisos de cookies.
-- [ ] Banco de pruebas propio sobre los sitios más visitados frente a uBlock Origin Lite y AdGuard.
+- Rechazo automático de avisos de cookies.
+- Ampliar el banco comparativo existente con sitios reales, midiendo cobertura, roturas y rendimiento frente a uBlock Origin Lite y AdGuard.
 
-### Descartado
-
-- Modelos de IA dentro de la extensión y aprendizaje compartido entre usuarios: exigirían telemetría y contradicen el procesamiento local.
+El procesamiento sigue siendo local. El aprendizaje compartido y los modelos de IA en la extensión quedan fuera de la hoja de ruta.
 
 ---
 

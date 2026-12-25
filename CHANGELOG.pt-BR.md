@@ -2,7 +2,7 @@
 
 [Español](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Português (Brasil)**
 
-## 1.6.0 · Ainda não publicada
+## 1.6.0 · 25 de dezembro de 2026
 
 - Separa o diagnóstico local do relatório voluntário por site. Escolha o problema, revise o relatório e inclua o domínio se quiser. Abrir o GitHub não envia o relatório.
 - Adiciona um teste comparativo reproduzível de bloqueio, compatibilidade e carregamento em perfis isolados.
@@ -82,11 +82,12 @@
 
 ## Planos
 
-Cada versão menor introduz uma única mudança de risco para que qualquer quebra possa ser localizada. As versões de correção 1.5.x apenas atualizam as listas, idealmente toda semana.
+A versão 1.6.0 traz relatórios voluntários por site e um teste comparativo local. Os próximos testes vão incluir sites reais.
 
-- **1.6.0 · Listas atualizadas, relatos, aprendizado local e vídeo:** atualização diária das listas sem esperar a loja (apenas dados de filtros, nunca código, validados antes do uso, sem dados de navegação na solicitação, com as regras do pacote como reserva); um botão **Relatar este site** em que o usuário revisa e envia voluntariamente o domínio, o nível e as regras aplicadas, alimentando uma lista própria de correções rápidas; detecção de rastreadores por comportamento no próprio dispositivo (um domínio de terceiros que segue o usuário em vários sites é bloqueado mesmo sem estar em nenhuma lista, sem telemetria), mais recursos de substituição (IMA3, mídia vazia), `$popup` e scriptlets para os anúncios do YouTube e da Twitch.
-- **1.7.0 · Filtragem visual avançada:** filtros cosméticos procedurais por domínio com exceções, além dos seletores de atributos e pseudoclasses ignorados hoje.
-- **2.0.0 · Cookies e comparativo:** rejeição automática dos avisos de cookies e um banco de testes próprio nos sites mais visitados frente ao uBlock Origin Lite e ao AdGuard.
-- **Descartado:** modelos de IA na extensão e aprendizado compartilhado entre usuários, que exigiriam telemetria.
+- **Próximas melhorias · Listas, aprendizado local e vídeo.** Avaliar atualizações de filtros entre versões da loja, com validação e as regras do pacote como reserva. Avaliar a detecção de rastreadores por comportamento no dispositivo. Ampliar os recursos de substituição e testar a filtragem no YouTube e na Twitch com verificações de reprodução.
+- **1.7.0 · Filtragem visual avançada.** Adicionar filtros cosméticos procedurais por domínio com exceções e suporte a mais seletores de atributos e pseudoclasses.
+- **2.0.0 · Avisos de cookies e compatibilidade em sites reais.** Rejeitar automaticamente os avisos de cookies e ampliar o teste comparativo existente para medir cobertura, falhas e desempenho em sites reais com uBlock Origin Lite e AdGuard.
+
+O processamento continua no dispositivo. O aprendizado compartilhado e os modelos de IA na extensão ficam fora dos planos.
 
 [Histórico completo de versões em espanhol](CHANGELOG.md)

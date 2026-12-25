@@ -6,6 +6,8 @@ Atualize as fichas existentes com `dist/capiguard-v1.6.0.zip`. Confira o arquivo
 
 A versão 1.6.0 atualiza as listas de anúncios, rastreamento e phishing e adiciona relatórios voluntários de incompatibilidade. Você pode revisar o texto e escolher se quer incluir o domínio antes de compartilhá-lo.
 
+No Edge, aplique as descrições revisadas depois que a certificação da versão 1.6.0 terminar. O pacote enviado já inclui os relatórios por site. Use a descrição de cada idioma e confira o nome, a política de privacidade e a prévia antes de enviar a alteração da página.
+
 ## Identificação e imagens
 
 | Campo | Valor |
@@ -30,7 +32,7 @@ As descrições curtas vêm do manifesto. Copie as descrições longas correspon
 
 Finalidade sugerida para o formulário de privacidade: proteger a privacidade na navegação por meio de bloqueio local de anúncios e rastreadores, gestão de cookies do site ativo e alertas de destinos denunciados por phishing.
 
-A versão 1.5.0 inclui filtros de caminhos genéricos e scriptlets por site. Usa recursos neutros do pacote nas regras de redirecionamento das listas. O diagnóstico local mostra o ID da instalação. Esta versão também traz ícones sazonais e uma faixa animada de Natal.
+O CapiGuard inclui filtros de caminhos genéricos, scriptlets por site, recursos neutros do pacote para redirecionamentos, o ID da instalação no diagnóstico local e elementos visuais sazonais.
 
 O CapiGuard funciona sem conta e sem serviços de IA. A filtragem e o gerenciamento de cookies acontecem no dispositivo. Os valores dos cookies são descartados na consulta e não são armazenados, exibidos nem enviados.
 

@@ -6,6 +6,8 @@ La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.6.0.
 
 La 1.6.0 actualiza las listas de anuncios, rastreo y phishing y añade un reporte voluntario de incompatibilidades. El usuario puede revisar el texto y decidir si quiere incluir el dominio antes de compartirlo.
 
+Para Edge, aplica las descripciones revisadas cuando termine la certificación de la 1.6.0. El paquete enviado ya incluye la función de reportes. Usa la descripción correspondiente a cada idioma y verifica el nombre, la política y la vista previa antes de enviar el cambio de ficha.
+
 ## Identidad y enlaces
 
 | Campo | Valor |
@@ -41,7 +43,9 @@ CapiGuard bloquea anuncios y rastreadores en Chrome y Microsoft Edge y te avisa 
 
 El panel separa los bloqueos de red, las detecciones y los elementos ocultos. También te permite eliminar las cookies del sitio. Puedes pausar el filtrado por sitio o por pestaña sin perder los avisos de phishing. En «Este sitio no funciona» puedes cambiar el nivel para el dominio. También puedes copiar un enlace limpio o revisar un diagnóstico local antes de compartirlo. Ajustes incluye las fechas de las listas instaladas. El panel, los ajustes y los avisos están disponibles en español, inglés y portugués de Brasil. Puedes elegir el idioma en Ajustes o usar el del navegador. CapiGuard funciona sin cuenta y sin servicios de IA. Todo el filtrado y la gestión de cookies se realizan en tu dispositivo. Los valores de cookies se descartan tras consultarlas y no se guardan, muestran ni envían. El panel agrupa los rastreadores observados por categoría. Recarga la página y sigue los recuentos de la nueva carga en una ventana de CapiGuard que permanece abierta. En Actividad, oculta un elemento temporalmente o guárdalo para ese dominio con vista previa, confirmación y restauración individual.
 
-La 1.5.0 amplía el bloqueo de anuncios y rastreadores servidos desde el propio sitio. En sitios con reglas específicas, neutraliza scripts de anuncios y avisos antibloqueo. También incorpora iconos de temporada y una cinta animada en Navidad.
+CapiGuard también bloquea anuncios y rastreadores servidos desde el propio sitio. En sitios con reglas específicas, neutraliza scripts de anuncios y avisos antibloqueo. También incorpora iconos de temporada y una cinta animada en Navidad.
+
+En «Este sitio no funciona → Reportar este sitio», elige qué falló y revisa el informe. El dominio es opcional. Tú decides si copias el texto y lo publicas en GitHub. El informe excluye las cookies, el historial y la URL completa.
 
 ### Descripción larga en inglés
 
@@ -53,7 +57,9 @@ CapiGuard blocks ads and trackers in Chrome and Microsoft Edge and warns you whe
 
 The popup separates network blocks, tracker detections, and hidden elements. You can also delete the site's cookies. You can pause filtering for a site or tab and still receive phishing warnings. Use troubleshooting to choose a level for the domain. You can copy a clean link or preview a local diagnostic report before sharing it. Settings shows the dates of the installed lists. The popup, settings, and warnings are available in Spanish, English, and Brazilian Portuguese. Choose an interface language in Settings or follow your browser language. CapiGuard works without an account or AI services. Filtering and cookie management happen on your device. Cookie values are discarded when cookies are read and are never stored, displayed, or sent. The popup groups observed trackers by category. Reload the page and follow the new page’s counts in a window that stays open. Under Activity, hide an element temporarily or save it for that domain with preview, confirmation, and individual restore.
 
-Version 1.5.0 expands blocking for ads and trackers served from the site itself. On sites with specific rules, it neutralizes ad scripts and anti-adblock notices. It also adds seasonal icons and an animated Christmas banner.
+CapiGuard also blocks ads and trackers served from the site itself. On sites with specific rules, it neutralizes ad scripts and anti-adblock notices. It also adds seasonal icons and an animated Christmas banner.
+
+Under “This site isn’t working → Report this site,” choose what went wrong and review the report. Including the domain is optional. You decide whether to copy the text and publish it on GitHub. The report excludes cookies, browsing history, and the full URL.
 
 ### Descripción larga en portugués de Brasil
 
@@ -65,7 +71,9 @@ O CapiGuard bloqueia anúncios e rastreadores no Chrome e no Microsoft Edge e av
 
 O painel separa os bloqueios de rede, os rastreadores detectados e os elementos ocultos. Você também pode excluir os cookies do site. É possível pausar a filtragem por site ou aba e continuar recebendo alertas de phishing. Na solução de problemas, escolha o nível do domínio. Você pode copiar um link limpo ou revisar um diagnóstico local antes de compartilhar. As configurações exibem as datas das listas instaladas. O painel, as configurações e os alertas estão disponíveis em espanhol, inglês e português do Brasil. Você pode escolher o idioma nas Configurações ou usar o idioma do navegador. O CapiGuard funciona sem conta e sem serviços de IA. A filtragem e o gerenciamento de cookies acontecem no dispositivo. Os valores dos cookies são descartados na consulta e não são armazenados, exibidos nem enviados. O painel agrupa os rastreadores observados por categoria. Recarregue a página e acompanhe as novas contagens em uma janela que permanece aberta. Em Atividade, oculte um elemento temporariamente ou salve-o para o domínio com prévia, confirmação e restauração individual.
 
-A versão 1.5.0 amplia o bloqueio de anúncios e rastreadores servidos pelo próprio site. Em sites com regras específicas, neutraliza scripts de anúncios e avisos antibloqueio. Também inclui ícones sazonais e uma faixa animada de Natal.
+O CapiGuard também bloqueia anúncios e rastreadores servidos pelo próprio site. Em sites com regras específicas, neutraliza scripts de anúncios e avisos antibloqueio. Também inclui ícones sazonais e uma faixa animada de Natal.
+
+Em “Este site não funciona → Relatar este site”, escolha o que falhou e revise o relatório. Incluir o domínio é opcional. Você decide se quer copiar o texto e publicá-lo no GitHub. O relatório não inclui cookies, histórico de navegação nem a URL completa.
 
 ### Procesamiento de datos
 

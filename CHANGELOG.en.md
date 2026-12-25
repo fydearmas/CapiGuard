@@ -2,7 +2,7 @@
 
 [Español](CHANGELOG.md) · **English** · [Português (Brasil)](CHANGELOG.pt-BR.md)
 
-## 1.6.0 · Unreleased
+## 1.6.0 · December 25, 2026
 
 - Separates local diagnostics from voluntary site reports. Choose what went wrong, review the report, and optionally include the domain. Opening GitHub does not send the report.
 - Adds a repeatable benchmark for blocking, compatibility, and load times in isolated browser profiles.
@@ -82,11 +82,12 @@
 
 ## Plans
 
-Each minor version introduces a single risky change so any breakage can be traced. 1.5.x patch versions only refresh the lists, ideally weekly.
+Version 1.6.0 adds voluntary site reports and a local comparison benchmark. Future tests will cover real sites.
 
-- **1.6.0 · Fresh lists, reports, local learning and video:** daily list updates without waiting for the store (filter data only, never code, validated before use, no browsing data in the request, bundled rules as fallback); a **Report this site** button where the user reviews and voluntarily sends the domain, level and applied rules, feeding an in-house quick-fix list; on-device behavioral tracker detection (a third-party domain that follows the user across several sites is blocked even if no list has it, with no telemetry), more replacement resources (IMA3, empty media), `$popup`, and scriptlets for YouTube and Twitch ads.
-- **1.7.0 · Advanced visual filtering:** domain-scoped procedural cosmetic filters with exceptions, plus the attribute selectors and pseudo-classes skipped today.
-- **2.0.0 · Cookies and benchmark:** automatic rejection of cookie banners and an in-house benchmark on top sites against uBlock Origin Lite and AdGuard.
-- **Ruled out:** in-extension AI models and learning shared between users, which would require telemetry.
+- **Upcoming improvements · Lists, local learning, and video.** Evaluate filter data updates between store releases, with validation and bundled rules as a fallback. Evaluate on-device behavioral tracker detection. Expand replacement resources and test YouTube and Twitch filtering with playback checks.
+- **1.7.0 · Advanced visual filtering.** Add domain-scoped procedural cosmetic filters with exceptions and support for more attribute selectors and pseudo-classes.
+- **2.0.0 · Cookie banners and real-site compatibility.** Automatically reject cookie banners and extend the existing benchmark to measure coverage, breakage, and performance on real sites against uBlock Origin Lite and AdGuard.
+
+Processing stays on the device. Shared learning and in-extension AI models are outside the roadmap.
 
 [Full release history in Spanish](CHANGELOG.md)

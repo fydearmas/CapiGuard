@@ -6,6 +6,8 @@ Update the existing listings using `dist/capiguard-v1.6.0.zip`. Verify the archi
 
 Version 1.6.0 updates the ad, tracking, and phishing lists and adds voluntary compatibility reports. Users can review the report and choose whether to include the domain before sharing it.
 
+For Edge, apply the revised descriptions after certification of version 1.6.0 ends. The submitted package already includes site reports. Use the matching description for each language and check the name, privacy policy, and preview before submitting the listing change.
+
 ## Identity and assets
 
 | Field | Value |
@@ -30,7 +32,7 @@ The short descriptions come from the manifest. Copy the matching long descriptio
 
 Suggested single purpose for the privacy form: protect browsing privacy through local ad and tracker blocking, cookie management for the active site, and warnings about reported phishing destinations.
 
-Version 1.5.0 adds generic path filters and site-specific scriptlets. It can use bundled neutral resources for list redirects. The local diagnostic report shows the installation ID. Seasonal icons and an animated Christmas banner also arrive in this version.
+CapiGuard includes generic path filters, site-specific scriptlets, bundled substitutes for list redirects, an installation ID in local diagnostics, and seasonal visuals.
 
 CapiGuard works without an account or AI services. Filtering and cookie management happen on your device. Cookie values are discarded when cookies are read and are never stored, displayed, or sent.
 
