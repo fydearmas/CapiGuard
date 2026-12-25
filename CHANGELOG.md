@@ -6,6 +6,13 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
 
+## [1.6.0] - Sin publicar
+
+- Separa el diagnóstico local del reporte público de sitios. El reporte permite elegir qué falló, revisar el texto y añadir el dominio de forma opcional. GitHub se abre sin los datos del reporte.
+- Añade un banco de pruebas repetible para comparar bloqueo, compatibilidad y tiempo de carga con perfiles aislados.
+- Actualiza EasyList, EasyPrivacy, PhishDestroy y los filtros regional y de rastreo de AdGuard.
+- Actualiza la compilación y las pruebas a Node.js 26.15.1 LTS.
+
 ## [1.5.0] - 2026-12-12
 
 - Compila los filtros de ruta genérica de EasyList y EasyPrivacy, como `/prebid.` o `/hit.xiti?`, además de los filtros por dominio. EasyList pasa de 2.692 a 4.106 reglas y EasyPrivacy de 5.928 a 9.455. El filtro regional pasa a 989 reglas de red.
@@ -366,10 +373,9 @@ Ninguno reportado en esta versión.
 
 Cada versión menor introduce un solo cambio de riesgo para poder localizar cualquier rotura. Las versiones de parche 1.5.x solo actualizan las listas, idealmente cada semana.
 
-### 1.6.0 · Listas al día, reportes, aprendizaje local y vídeo
+### Próximas mejoras · Listas al día, aprendizaje local y vídeo
 
 - [ ] Actualización diaria de las listas sin esperar a la tienda. Solo se descargan datos de filtros, nunca código, y se comprueban antes de aplicarlos. La petición no incluye datos de navegación. Las reglas empaquetadas siguen como respaldo.
-- [ ] Botón **Reportar este sitio** en **Este sitio no funciona**. El usuario revisa y envía voluntariamente el dominio, el nivel y las reglas que se aplicaron, sin historial ni cookies. Los informes alimentan una lista propia de arreglos rápidos.
 - [ ] Detección de rastreadores por comportamiento en el propio dispositivo: un dominio de terceros que sigue al usuario en varios sitios se bloquea aunque no figure en ninguna lista. Sin telemetría ni servidores.
 - [ ] Más recursos de sustitución (IMA3 para reproductores de vídeo y medios vacíos) y soporte de `$popup`.
 - [ ] Scriptlets específicos para los anuncios de YouTube y Twitch. Twitch inserta el anuncio en el propio directo, así que el bloqueo de red no basta.

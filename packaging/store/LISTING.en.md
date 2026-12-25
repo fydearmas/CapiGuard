@@ -1,8 +1,10 @@
-# CapiGuard 1.5.0 store listing and submission
+# CapiGuard 1.6.0 store listing and submission
 
 [Español](LISTING.md) · **English** · [Português (Brasil)](LISTING.pt-BR.md)
 
-Update the existing listings using `dist/capiguard-v1.5.0.zip`. Verify the archive against `dist/capiguard-v1.5.0-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
+Update the existing listings using `dist/capiguard-v1.6.0.zip`. Verify the archive against `dist/capiguard-v1.6.0-SHA256SUMS.txt`. Confirm that public `main` contains the current privacy policy and license notices before submitting.
+
+Version 1.6.0 updates the ad, tracking, and phishing lists and adds voluntary compatibility reports. Users can review the report and choose whether to include the domain before sharing it.
 
 ## Identity and assets
 

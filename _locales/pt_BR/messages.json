@@ -531,8 +531,32 @@
   "noCleanLink": {
     "message": "Esta página já não tem um link que possa ser limpo."
   },
+  "siteReport": {
+    "message": "Relatar este site"
+  },
+  "reportDiagnostics": {
+    "message": "Ver diagnóstico"
+  },
+  "siteReportHelp": {
+    "message": "Revise e copie o relatório. Abra o GitHub e cole o texto se quiser publicá-lo. Inclua o domínio somente se quiser compartilhá-lo."
+  },
+  "siteReportCategory": {
+    "message": "O que falhou"
+  },
+  "siteReportBroken": {
+    "message": "A página não funciona"
+  },
+  "siteReportAds": {
+    "message": "Ainda aparecem anúncios"
+  },
+  "siteReportTracking": {
+    "message": "Ainda há rastreamento"
+  },
+  "siteReportOther": {
+    "message": "Outro problema"
+  },
   "reportHelp": {
-    "message": "Revise o diagnóstico e copie o texto se quiser compartilhá-lo. Abra o GitHub para enviá-lo."
+    "message": "Revise o diagnóstico e copie-o se quiser salvar ou compartilhar."
   },
   "reportIncludeDomain": {
     "message": "Incluir o domínio do site"

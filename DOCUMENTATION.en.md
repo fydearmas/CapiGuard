@@ -28,14 +28,14 @@ Script rules store the origin and path locally. They block only script requests 
 
 ## Rules and updates
 
-Revisions bundled with CapiGuard 1.5.0. The linked metadata records the full revision, the source, and its SHA-256.
+Revisions bundled with CapiGuard 1.6.0. The linked metadata records the full revision, the source, and its SHA-256.
 
 | Source | Revision | Source date (UTC) |
 | --- | --- | --- |
-| EasyList + EasyPrivacy | [`ded79bf35a9d`](rules/easylist.lock.json) | 2026-12-16 |
-| PhishDestroy | [`900ec571fede`](reputation/source.json) | 2026-12-16 |
-| AdGuard Tracking Protection | [`2.1.18.5`](rules/adguard-tracking/source.json) | 2026-12-16 |
-| AdGuard Spanish/Portuguese | [`2.0.36.74`](rules/adguard-es-pt/source.json) | 2026-12-15 |
+| EasyList + EasyPrivacy | [`f6f8ac1a2ff7`](rules/easylist.lock.json) | 2026-12-25 |
+| PhishDestroy | [`4e6226bbd4be`](reputation/source.json) | 2026-12-25 |
+| AdGuard Tracking Protection | [`2.1.18.83`](rules/adguard-tracking/source.json) | 2026-12-25 |
+| AdGuard Spanish/Portuguese | [`2.0.36.94`](rules/adguard-es-pt/source.json) | 2026-12-25 |
 
 Besides domain filters, CapiGuard compiles the generic path filters of EasyList, EasyPrivacy and the regional filter, for example `/prebid.` or `/hit.xiti?`. These fragments apply to resources on any site, never to the top-level navigation, and need at least five literal characters. Regular expressions from the lists are not included.
 

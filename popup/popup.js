@@ -574,9 +574,46 @@ function renderReport(response, dates, rules) {
   byId("reportPreview").value = rows.join("\n");
 }
 
+const reportType = byId("siteReportType");
+const siteReportTypes = {
+  broken: "siteReportBroken", ads: "siteReportAds", tracking: "siteReportTracking", other: "siteReportOther"
+};
 let reportData;
-reportDomain.addEventListener("change", () => renderReport(...reportData));
-byId("openReport").addEventListener("click", () => void operate(async () => {
+let isSiteReport = false;
+
+function refreshReport() {
+  const [source, dates, rules] = reportData;
+  if (!isSiteReport) {
+    renderReport(source, dates, rules);
+    return;
+  }
+
+  const { site, protection } = source;
+  const protectionStatus = protection.partial ? "protectionPartial" : !protection.enabled ? "pausedGlobal"
+    : site.pause ? "pausedSite" : site.visitPaused ? "pausedTab" : "active";
+  const rows = [
+    "CapiGuard " + chrome.runtime.getManifest().version,
+    message("siteReportCategory") + " · " + message(siteReportTypes[reportType.value]),
+    message("currentLevel", message("level_" + site.level)),
+    message("protection") + " · " + message(protectionStatus),
+    message("reportBlocked", String(site.blocked ?? message("noData"))),
+    ...Object.entries(listNames)
+      .filter(([id]) => site.blockSources && Object.hasOwn(site.blockSources, id))
+      .map(([id, name]) => "  " + name + " · " + site.blockSources[id]),
+    ...dates.map(([name, date]) => name + " · " + date)
+  ];
+  if (rules) {
+    rows.push(message(rules.cosmeticEnabled === null ? "reportCosmeticUnreachable"
+      : rules.cosmeticEnabled ? "reportCosmeticOn" : "reportCosmeticOff"));
+  }
+  if (reportDomain.checked) rows.push(message("reportDomain", site.host));
+  byId("reportPreview").value = rows.join("\n");
+}
+
+reportDomain.addEventListener("change", refreshReport);
+reportType.addEventListener("change", refreshReport);
+
+async function openReport(siteReport) {
   const source = snapshot;
   const datesTask = Promise.all(listMetadata.map(async ([name, path, field]) => {
     try {
@@ -593,11 +630,21 @@ byId("openReport").addEventListener("click", () => void operate(async () => {
     request("popup:ruleStatus", { expected: currentDocument() }).catch(() => null)
   ]);
   reportData = [source, dates, rules];
+  isSiteReport = siteReport;
+  byId("reportTitle").textContent = message(siteReport ? "siteReport" : "reportDiagnostics");
+  byId("siteReportCategory").hidden = !siteReport;
+  byId("siteReportHelp").hidden = !siteReport;
+  byId("diagnosticHelp").hidden = siteReport;
+  byId("openReportIssues").hidden = !siteReport;
+  reportType.value = "broken";
   reportDomain.checked = false;
   status(byId("reportStatus"), "");
-  renderReport(...reportData);
+  refreshReport();
   reportDialog.showModal();
-}));
+}
+
+byId("openReport").addEventListener("click", () => void operate(() => openReport(false)));
+byId("openSiteReport").addEventListener("click", () => void operate(() => openReport(true)));
 byId("copyReport").addEventListener("click", async () => {
   const reportStatus = byId("reportStatus");
   try {

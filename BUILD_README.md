@@ -2,7 +2,7 @@
 
 **Español** · [English](BUILD_README.en.md) · [Português (Brasil)](BUILD_README.pt-BR.md)
 
-Desde la raíz del repositorio, con Node.js 24.24.0, la misma versión que usa CI, y Python 3.10 o posterior:
+Desde la raíz del repositorio, con Node.js 26.15.1 LTS, la misma versión que usa CI, y Python 3.10 o posterior:
 
 ~~~sh
 npm run build
@@ -10,7 +10,7 @@ npm run build
 
 El comando empaqueta una copia del código y las listas compiladas. Genera el ZIP de la extensión y un archivo de sumas SHA-256 en **dist/**. Se pueden comparar ejecuciones consecutivas del build sin modificar los archivos fuente.
 
-El ZIP se llama `capiguard-v<versión>.zip` y la suma `capiguard-v<versión>-SHA256SUMS.txt`. Para la 1.5.0, consulta las [revisiones incluidas](DOCUMENTATION.md#reglas-y-actualizaciones).
+El ZIP se llama `capiguard-v<versión>.zip` y la suma `capiguard-v<versión>-SHA256SUMS.txt`. Para la 1.6.0, consulta las [revisiones incluidas](DOCUMENTATION.md#reglas-y-actualizaciones).
 
 Para una instalación de desarrollo, extrae el ZIP y carga la carpeta en el navegador. Las tiendas reciben el ZIP completo. Conserva la suma SHA-256 junto con el ZIP. Las guías y el historial de cambios se consultan en el repositorio. El ZIP de la extensión incluye las licencias y los avisos de procedencia. El filtro regional incluye la copia de su fuente utilizada y los scripts para reproducirlo.
 

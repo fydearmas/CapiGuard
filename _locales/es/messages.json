@@ -531,8 +531,32 @@
   "noCleanLink": {
     "message": "La página ya no tiene un enlace que se pueda limpiar."
   },
+  "siteReport": {
+    "message": "Reportar este sitio"
+  },
+  "reportDiagnostics": {
+    "message": "Ver diagnóstico"
+  },
+  "siteReportHelp": {
+    "message": "Revisa el informe y cópialo. Abre GitHub y pega el texto si quieres publicar el reporte. Incluye el dominio solo si eliges compartirlo."
+  },
+  "siteReportCategory": {
+    "message": "Qué falló"
+  },
+  "siteReportBroken": {
+    "message": "La página no funciona"
+  },
+  "siteReportAds": {
+    "message": "Siguen apareciendo anuncios"
+  },
+  "siteReportTracking": {
+    "message": "Sigue habiendo rastreo"
+  },
+  "siteReportOther": {
+    "message": "Otro problema"
+  },
   "reportHelp": {
-    "message": "Revisa el diagnóstico y cópialo si quieres compartirlo. Puedes abrir GitHub para enviarlo tú."
+    "message": "Revisa el diagnóstico y cópialo si quieres guardarlo o compartirlo."
   },
   "reportIncludeDomain": {
     "message": "Incluir el dominio del sitio"

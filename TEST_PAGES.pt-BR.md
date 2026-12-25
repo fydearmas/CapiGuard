@@ -148,3 +148,23 @@ Use estas fontes para encontrar candidatos e comparar a cobertura. Antes de inco
 ## Regras personalizadas por site
 
 Bloqueie um caminho de script com consulta no site de teste. Confira que um nome parecido, o arquivo em um subdomínio e o mesmo script solicitado pelo site de controle continuam carregando. Use **Desfazer** e confirme que o script original volta a carregar ao recarregar.
+
+## Teste comparativo
+
+Na mesma máquina, use os mesmos binários do Chrome e do Edge e um bloqueador por perfil. Compare o navegador sem extensão com CapiGuard, uBlock Origin Lite e AdGuard MV3. Use pacotes oficiais com as configurações iniciais e registre as versões.
+
+Depois de um aquecimento, são feitas quinze medições. O JSON registra o bloqueio de um anúncio e um rastreador, a ocultação de um banner, o carregamento de um recurso legítimo, um botão funcional e a mediana e o percentil 95 do tempo até o DOM estar pronto. O cache fica desativado e o tráfego do teste vai para o servidor local.
+
+Repita nos dois navegadores. Em complemento, use os sites públicos desta página para verificar navegação, menus e vídeos. Apresente os resultados locais junto com eventuais falhas nos sites públicos.
+
+Para verificar os relatórios, abra **Este site não funciona → Relatar este site**, escolha o motivo e confira se o domínio só aparece quando você o inclui. Confirme que o link abre um formulário no GitHub sem transferir o relatório.
+
+```bash
+npm run build
+qa_dir=$(mktemp -d)
+unzip -q dist/capiguard-v1.6.0.zip -d "$qa_dir/capiguard"
+
+dbus-run-session -- node tests/browser-smoke.mjs /usr/bin/google-chrome "$qa_dir/capiguard" es benchmark none
+dbus-run-session -- node tests/browser-smoke.mjs /usr/bin/google-chrome "$qa_dir/capiguard" es benchmark
+dbus-run-session -- node tests/browser-smoke.mjs /usr/bin/google-chrome "$qa_dir/capiguard" es benchmark /path/to/competitor
+```

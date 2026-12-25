@@ -148,3 +148,23 @@ Use these sources to find candidates and compare coverage. Before importing a ru
 ## Custom site rules
 
 Block a script path with a query on the test site. Check a similar filename, the file on a subdomain, and the same script requested from the control site still load. Select **Undo** and verify the original script loads after reload.
+
+## Comparison benchmark
+
+On one machine, use the same Chrome and Edge binaries and one blocker per profile. Compare the unprotected browser with CapiGuard, uBlock Origin Lite, and AdGuard MV3. Use official builds with initial settings and record extension and browser versions.
+
+After one warm-up, the fixture takes fifteen samples. It produces JSON for an ad and a tracker blocked, a hidden banner, a legitimate resource loaded, a working button, and the median and 95th percentile of DOM readiness time. The cache is off and fixture traffic goes to the local server.
+
+Repeat in both browsers. Complement the controlled run with the public sites above and check navigation, menus, and video playback. Present fixture results alongside any breakage observed on public sites.
+
+To verify site reports, go to **This site isn’t working → Report this site**. Select a reason, check that the domain is included only when you choose it, and confirm that the GitHub link opens a form without transferring the report.
+
+```bash
+npm run build
+qa_dir=$(mktemp -d)
+unzip -q dist/capiguard-v1.6.0.zip -d "$qa_dir/capiguard"
+
+dbus-run-session -- node tests/browser-smoke.mjs /usr/bin/google-chrome "$qa_dir/capiguard" es benchmark none
+dbus-run-session -- node tests/browser-smoke.mjs /usr/bin/google-chrome "$qa_dir/capiguard" es benchmark
+dbus-run-session -- node tests/browser-smoke.mjs /usr/bin/google-chrome "$qa_dir/capiguard" es benchmark /path/to/competitor
+```

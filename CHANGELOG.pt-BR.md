@@ -2,6 +2,13 @@
 
 [Español](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Português (Brasil)**
 
+## 1.6.0 · Ainda não publicada
+
+- Separa o diagnóstico local do relatório voluntário por site. Escolha o problema, revise o relatório e inclua o domínio se quiser. Abrir o GitHub não envia o relatório.
+- Adiciona um teste comparativo reproduzível de bloqueio, compatibilidade e carregamento em perfis isolados.
+- Atualiza EasyList, EasyPrivacy, PhishDestroy e os filtros regional e de rastreamento do AdGuard.
+- Atualiza a compilação e os testes para Node.js 26.15.1 LTS.
+
 ## 1.5.0 · 12 de dezembro de 2026
 
 - Compila os filtros de caminho genérico do EasyList e do EasyPrivacy, como `/prebid.` ou `/hit.xiti?`, além dos filtros por domínio. O EasyList passa de 2.692 para 4.106 regras e o EasyPrivacy de 5.928 para 9.455. O filtro regional passa a ter 989 regras de rede.

@@ -531,8 +531,32 @@
   "noCleanLink": {
     "message": "This page no longer has a link that can be cleaned."
   },
+  "siteReport": {
+    "message": "Report this site"
+  },
+  "reportDiagnostics": {
+    "message": "View diagnostics"
+  },
+  "siteReportHelp": {
+    "message": "Review and copy the report. Open GitHub and paste it if you want to publish it. Include the domain only if you choose to share it."
+  },
+  "siteReportCategory": {
+    "message": "What went wrong"
+  },
+  "siteReportBroken": {
+    "message": "The page is broken"
+  },
+  "siteReportAds": {
+    "message": "Ads still appear"
+  },
+  "siteReportTracking": {
+    "message": "Tracking still occurs"
+  },
+  "siteReportOther": {
+    "message": "Something else"
+  },
   "reportHelp": {
-    "message": "Review the report and copy it if you want to share it. Open GitHub to submit it yourself."
+    "message": "Review the diagnostics and copy them if you want to save or share them."
   },
   "reportIncludeDomain": {
     "message": "Include the site domain"

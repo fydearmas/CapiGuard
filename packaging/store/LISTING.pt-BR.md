@@ -1,8 +1,10 @@
-# Ficha e envio do CapiGuard 1.5.0 às lojas
+# Ficha e envio do CapiGuard 1.6.0 às lojas
 
 [Español](LISTING.md) · [English](LISTING.en.md) · **Português (Brasil)**
 
-Atualize as fichas existentes com `dist/capiguard-v1.5.0.zip`. Confira o arquivo com a soma em `dist/capiguard-v1.5.0-SHA256SUMS.txt`. Antes de enviar, confirme que a branch pública `main` contém a política de privacidade atualizada e os avisos de licença.
+Atualize as fichas existentes com `dist/capiguard-v1.6.0.zip`. Confira o arquivo com a soma em `dist/capiguard-v1.6.0-SHA256SUMS.txt`. Antes de enviar, confirme que a branch pública `main` contém a política de privacidade atualizada e os avisos de licença.
+
+A versão 1.6.0 atualiza as listas de anúncios, rastreamento e phishing e adiciona relatórios voluntários de incompatibilidade. Você pode revisar o texto e escolher se quer incluir o domínio antes de compartilhá-lo.
 
 ## Identificação e imagens
 

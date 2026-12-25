@@ -150,3 +150,23 @@ Usa estas listas para encontrar candidatos y comparar su cobertura. Antes de inc
 ## Reglas personalizadas por sitio
 
 Bloquea una ruta de script con query en el sitio de prueba. Comprueba que un nombre parecido, el archivo en un subdominio y la carga desde el sitio de control siguen funcionando. Usa **Deshacer** y verifica que el archivo original se carga tras recargar.
+
+## Banco de pruebas comparativo
+
+En una misma máquina y con los mismos binarios de Chrome y Edge, ejecuta el escenario local con un solo bloqueador por perfil. Compara el navegador sin extensión con CapiGuard, uBlock Origin Lite y AdGuard MV3. Usa sus paquetes oficiales con la configuración inicial y registra las versiones y el navegador.
+
+El escenario hace quince mediciones tras un calentamiento. Devuelve JSON con el bloqueo de un anuncio y un rastreador, la ocultación visual, la carga de un recurso legítimo, el funcionamiento de un botón y la mediana y percentil 95 del tiempo hasta DOM listo. La caché está desactivada. Los recursos de prueba apuntan al servidor local.
+
+Repite con ambos navegadores. Para complementar la prueba controlada, usa los sitios públicos de esta guía y registra si funcionan los menús, la navegación y el vídeo. Los resultados locales cubren el escenario descrito y deben presentarse junto con las incidencias observadas en sitios reales.
+
+Para verificar el reporte de sitios, abre **Este sitio no funciona → Reportar este sitio**, selecciona un motivo y confirma que el dominio aparece solo al incluirlo. Comprueba que el enlace a GitHub abre un formulario sin transferir el contenido del informe.
+
+```bash
+npm run build
+qa_dir=$(mktemp -d)
+unzip -q dist/capiguard-v1.6.0.zip -d "$qa_dir/capiguard"
+
+dbus-run-session -- node tests/browser-smoke.mjs /usr/bin/google-chrome "$qa_dir/capiguard" es benchmark none
+dbus-run-session -- node tests/browser-smoke.mjs /usr/bin/google-chrome "$qa_dir/capiguard" es benchmark
+dbus-run-session -- node tests/browser-smoke.mjs /usr/bin/google-chrome "$qa_dir/capiguard" es benchmark /path/to/competitor
+```

@@ -18,6 +18,8 @@ O ícone da barra muda com a temporada. No Natal, um trenó animado aparece no p
 
 EasyList, EasyPrivacy, PhishDestroy e a seleção do AdGuard Tracking Protection usam revisões de 16 de dezembro de 2026. O AdGuard Espanhol/Português usa a revisão de 15 de dezembro. Confira as [fontes dos filtros](DOCUMENTATION.pt-BR.md#regras-e-atualizações).
 
+A versão 1.6.0 adiciona relatórios voluntários por site. Revise o relatório e escolha o que compartilhar. O [teste comparativo](TEST_PAGES.pt-BR.md#teste-comparativo) mede bloqueio e compatibilidade.
+
 ## Instalação
 
 [Chrome Web Store](https://chromewebstore.google.com/detail/capiguard/ndpnnfnhkddkjjjoekljpjiomlppbcmh) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/capiguard/jhlglppkjbmbibmigilmkgkbnhpijinp)

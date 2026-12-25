@@ -59,7 +59,8 @@
         <div class="site-actions">
           <button id="cosmeticPause" type="button" class="button quiet" hidden></button>
           <button id="visitPause" data-i18n="pauseReload" class="button quiet">Pausar y recargar</button>
-          <button id="openReport" class="button quiet" data-i18n="reportProblem">Reportar problema</button>
+          <button id="openSiteReport" class="button quiet" data-i18n="siteReport">Reportar este sitio</button>
+          <button id="openReport" class="button quiet" data-i18n="reportDiagnostics">Ver diagnóstico</button>
         </div>
       </details>
       <details id="scriptBlocks" class="troubleshooting" hidden>
@@ -172,13 +173,23 @@
   <dialog id="reportDialog" aria-labelledby="reportTitle">
     <form method="dialog">
       <h2 id="reportTitle" data-i18n="reportProblem">Reportar problema</h2>
-      <p class="muted" data-i18n="reportHelp">Revisa el diagnóstico y cópialo si quieres compartirlo. Puedes abrir GitHub para enviarlo tú.</p>
+      <p id="diagnosticHelp" class="muted" data-i18n="reportHelp">Revisa el diagnóstico y cópialo si quieres compartirlo. Puedes abrir GitHub para enviarlo tú.</p>
+      <p id="siteReportHelp" class="muted" data-i18n="siteReportHelp" hidden></p>
+      <label id="siteReportCategory" hidden>
+        <span data-i18n="siteReportCategory">Qué falló</span>
+        <select id="siteReportType">
+          <option value="broken" data-i18n="siteReportBroken">La página no funciona</option>
+          <option value="ads" data-i18n="siteReportAds">Siguen apareciendo anuncios</option>
+          <option value="tracking" data-i18n="siteReportTracking">Sigue habiendo rastreo</option>
+          <option value="other" data-i18n="siteReportOther">Otro problema</option>
+        </select>
+      </label>
       <label><input type="checkbox" id="reportIncludeDomain"> <span data-i18n="reportIncludeDomain">Incluir el dominio del sitio</span></label>
       <textarea id="reportPreview" readonly rows="8" aria-label="Diagnóstico" data-i18n-aria-label="reportPreview"></textarea>
       <p id="reportStatus" class="status" role="status"></p>
       <div class="site-actions">
         <button type="button" id="copyReport" class="button primary" data-i18n="copyReport">Copiar diagnóstico</button>
-        <a class="button quiet" href="https://github.com/fydearmas/CapiGuard/issues/new" target="_blank" rel="noopener noreferrer" data-i18n="openIssues">Abrir GitHub</a>
+        <a id="openReportIssues" class="button quiet" href="https://github.com/fydearmas/CapiGuard/issues/new?title=CapiGuard%20site%20report" target="_blank" rel="noopener noreferrer" data-i18n="openIssues">Abrir GitHub</a>
         <button class="button quiet" data-i18n="close">Cerrar</button>
       </div>
     </form>

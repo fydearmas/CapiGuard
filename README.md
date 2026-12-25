@@ -1,4 +1,4 @@
-# CapiGuard 1.5.0
+# CapiGuard 1.6.0
 
 ![CapiGuard](icons/icon128.png)
 
@@ -18,13 +18,15 @@ El icono de la barra cambia con la temporada y en Navidad verás un trineo anima
 
 EasyList, EasyPrivacy, PhishDestroy y la selección de AdGuard Tracking Protection incluyen revisiones del 16 de diciembre de 2026. AdGuard Español/Portugués incluye la del 15. Consulta las [fuentes de las listas](DOCUMENTATION.md#reglas-y-actualizaciones).
 
+La 1.6.0 añade un flujo para reportar problemas por sitio. El usuario revisa el informe y decide qué compartir. Los resultados de filtrado y compatibilidad se pueden medir con el [banco de pruebas](TEST_PAGES.md#banco-de-pruebas-comparativo).
+
 ## Instalar
 
 [Chrome Web Store](https://chromewebstore.google.com/detail/capiguard/ndpnnfnhkddkjjjoekljpjiomlppbcmh) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/capiguard/jhlglppkjbmbibmigilmkgkbnhpijinp)
 
 Las versiones distribuidas en tiendas se instalan desde la ficha de cada navegador. Para una instalación descomprimida de desarrollo:
 
-1. Extrae **capiguard-v1.5.0.zip** en una carpeta fija.
+1. Extrae **capiguard-v1.6.0.zip** en una carpeta fija.
 2. Abre la página de extensiones de Chrome en **chrome://extensions/**.
 3. Activa **Modo de desarrollador**, pulsa **Cargar descomprimida** y elige la carpeta que contiene **manifest.json**.
 4. Abre una página nueva o recarga la pestaña donde quieras usar el filtro visual. Fija el icono de CapiGuard si quieres abrir el panel desde la barra.

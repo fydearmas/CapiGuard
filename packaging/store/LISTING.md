@@ -1,8 +1,10 @@
-# Ficha y envío de CapiGuard 1.5.0
+# Ficha y envío de CapiGuard 1.6.0
 
 **Español** · [English](LISTING.en.md) · [Português (Brasil)](LISTING.pt-BR.md)
 
-La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.5.0.zip` en ambas tiendas y comprueba su suma con `dist/capiguard-v1.5.0-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
+La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.6.0.zip` en ambas tiendas y comprueba su suma con `dist/capiguard-v1.6.0-SHA256SUMS.txt`. Verifica que la réplica de `main` ya incluye la política y los avisos de licencia antes de enviar los formularios.
+
+La 1.6.0 actualiza las listas de anuncios, rastreo y phishing y añade un reporte voluntario de incompatibilidades. El usuario puede revisar el texto y decidir si quiere incluir el dominio antes de compartirlo.
 
 ## Identidad y enlaces
 
@@ -10,7 +12,7 @@ La actualización se carga en las fichas existentes. Usa `dist/capiguard-v1.5.0.
 | --- | --- |
 | Nombre | CapiGuard |
 | Idiomas del paquete y de la ficha | Español (`es`, predeterminado), inglés (`en`) y portugués de Brasil (`pt_BR`) |
-| Versión del paquete | `1.5.0` |
+| Versión del paquete | `1.6.0` |
 | Página del proyecto | [Repositorio público](https://github.com/fydearmas/CapiGuard) |
 | Sitio del desarrollador | `https://frankdearmas.dev/` |
 | Soporte | [Incidencias](https://github.com/fydearmas/CapiGuard/issues) |
@@ -73,7 +75,7 @@ CapiGuard funciona sin cuenta y sin servicios de IA. Todo el filtrado y la gesti
 
 Proteger la privacidad al navegar mediante el bloqueo local de anuncios y rastreadores, la gestión de cookies del sitio activo y avisos de destinos reportados por phishing.
 
-### Novedades de la versión 1.5.0
+### Cambios de filtrado incorporados en la 1.5.0
 
 Amplía el bloqueo con los filtros de ruta genérica de EasyList, EasyPrivacy y el filtro regional. Detiene contadores de visitas, píxeles de medición y cargadores de anuncios servidos desde el propio sitio, sin bloquear la navegación principal. Neutraliza scripts de anuncios y antibloqueo en sitios concretos con scriptlets propios y responde a las redirecciones de las listas con recursos vacíos. El diagnóstico local muestra el ID de la instalación.
 
@@ -95,7 +97,7 @@ Revisa cada idioma en la vista previa y sustituye los iconos, capturas e imágen
 
 | Pantalla | Qué revisar o actualizar |
 | --- | --- |
-| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.5.0. |
+| **Extension overview / Packages** | Abre la extensión existente, inicia la actualización y sustituye el ZIP. Comprueba que el manifiesto se reconoce como 1.6.0. |
 | **Availability y Properties** | Revisa visibilidad pública, mercados, categoría y enlaces. Conserva la distribución elegida en la ficha. |
 | **Privacy** | Actualiza la finalidad y las justificaciones según el manifiesto nuevo. Indica **No** a código remoto. Revisa las casillas de datos y las certificaciones frente al apartado siguiente. Comprueba el enlace público de privacidad. |
 | **Store listings → Edit details** | Completa español, inglés y portugués de Brasil. Pega la descripción larga en cada idioma. La descripción corta sale del manifiesto. Usa el icono de **128 × 128** como mínimo y la captura de Ajustes en el idioma correspondiente. `tile-440x280.png` es opcional. |

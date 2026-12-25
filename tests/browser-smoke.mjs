@@ -8,7 +8,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 const [browser, unpacked, locale = 'es', mode = 'full', previous] = process.argv.slice(2);
 if (!browser || !unpacked) {
-  console.error('Uso: node tests/browser-smoke.mjs NAVEGADOR CARPETA_DESCOMPRIMIDA [es|en|pt_BR] [full|reload|capture|upgrade] [BASE_ANTERIOR]');
+  console.error('Uso: node tests/browser-smoke.mjs NAVEGADOR CARPETA_DESCOMPRIMIDA [es|en|pt_BR] [full|reload|capture|upgrade|benchmark] [BASE_ANTERIOR|EXTENSION_COMPARADA|none]');
   process.exit(1);
 }
 const {version} = JSON.parse(await readFile(resolve(unpacked, 'manifest.json')));
@@ -20,6 +20,7 @@ const expectedLocales = {
 const language = expectedLocales[locale];
 assert.ok(language, 'Idioma de prueba válido');
 const fixtureHost = 'capiguard-smoke.test';
+const benchmarkTracker = 'sb.scorecardresearch.com';
 const fixtureSubdomain = 'sub.' + fixtureHost;
 const telemetryHost = 'browser-intake-ap1-datadoghq.com';
 const additionalTracker = 'collector.snowplow.supercell.com';
@@ -112,6 +113,26 @@ const fixture = createServer((request, response) => {
   if (hostname === fixtureHost && request.url === '/blocked-fetch') {
     scriptletFetches++;
     response.end('servidor');
+    return;
+  }
+  if (hostname === fixtureHost && request.url.startsWith('/benchmark?')) {
+    const port = fixture.address().port;
+    response.setHeader('Content-Type', 'text/html; charset=utf-8');
+    response.end(`<!doctype html><main><button id="control" type="button">Control</button><output id="result"></output></main>
+      <aside class="ad-banner">Anuncio de prueba</aside><script>
+        document.querySelector('#control').onclick = () => { document.querySelector('#result').textContent = 'OK'; };
+        window.benchmarkRequests = Promise.all([
+          'http://doubleclick.net:${port}/advert.js',
+          'http://${benchmarkTracker}:${port}/tracker.js',
+          'http://${cdnHost}:${port}/profile-asset'
+        ].map(url => new Promise(resolve => {
+          const script = document.createElement('script');
+          script.src = url;
+          script.onload = () => resolve(true);
+          script.onerror = () => resolve(false);
+          document.head.append(script);
+        })));
+      </script>`);
     return;
   }
   if (hostname === fixtureHost && request.url === '/video.webm' && media) {
@@ -324,7 +345,7 @@ await new Promise((resolve, reject) => {
 });
 const port = fixture.address().port;
 // DNS de las pruebas apunta a loopback, incluido el destino del caso de phishing.
-const localHosts = [redirectHost, ...levelResources, ...reviewedHosts, additionalTracker, fixtureSubdomain, 'localhost', scopedCase.host, regionalCase.host, regionalAsset, phishingHost, 'google-analytics.com'];
+const localHosts = [benchmarkTracker, redirectHost, ...levelResources, ...reviewedHosts, additionalTracker, fixtureSubdomain, 'localhost', scopedCase.host, regionalCase.host, regionalAsset, phishingHost, 'google-analytics.com'];
 const resolver = [...new Set(localHosts)].map(host => 'MAP ' + host + ' 127.0.0.1').join(', ') + ', MAP * ~NOTFOUND';
 const child = spawn(browser, [
   ...(process.env.CAPIGUARD_QA_HEADFUL === '1' ? ['--window-size=1300,900'] : ['--headless=new']),
@@ -365,7 +386,8 @@ function send(method, params = {}, sessionId) {
   const id = ++serial;
   return new Promise((accept, reject) => {
     // Cold browser starts on a hosted runner can take over 45 seconds.
-    const timeout = method === 'Browser.getVersion' ? 90000 : 8000;
+    const slowCommand = method === 'Browser.getVersion' || (mode === 'benchmark' && method === 'Extensions.loadUnpacked');
+    const timeout = slowCommand ? 90000 : 8000;
     const timer = setTimeout(() => {
       handlers.delete(id);
       reject(new Error('CDP timeout: ' + method));
@@ -503,8 +525,55 @@ async function verifyUpgrade(product) {
 
 const expectedUpgradeReload = 'Recarregar página';
 
+async function benchmark(product) {
+  let blocker = {name: 'none', version: null};
+  if (previous !== 'none') {
+    const {id} = await send('Extensions.loadUnpacked', {path: resolve(previous ?? unpacked)});
+    const {extensions} = await send('Extensions.getExtensions');
+    const extension = extensions.find(entry => entry.id === id && entry.enabled);
+    assert.ok(extension, 'El navegador cargó la extensión de la comparación');
+    blocker = {name: extension.name, version: extension.version};
+  }
+
+  const {targetInfos} = await send('Target.getTargets');
+  const page = targetInfos.find(target => target.type === 'page' && target.url === 'about:blank');
+  const tab = await attach(page.targetId);
+  await send('Target.activateTarget', {targetId: page.targetId});
+  await send('Network.enable', {}, tab);
+  await send('Network.setCacheDisabled', {cacheDisabled: true}, tab);
+  const samples = [];
+  const iterations = 15;
+  for (let index = 0; index <= iterations; index++) {
+    const url = 'http://' + fixtureHost + ':' + port + '/benchmark?sample=' + index;
+    await send('Page.navigate', {url}, tab);
+    await until(() => evaluate(tab, 'location.href === ' + JSON.stringify(url)
+      + ' && document.readyState === "complete" && Boolean(window.benchmarkRequests)'), 'muestra de comparación');
+    const result = await evaluate(tab, `window.benchmarkRequests.then(async ([ad, tracking, cdn]) => {
+      await new Promise(resolve => setTimeout(resolve, 100));
+      const control = document.querySelector('#control');
+      control.click();
+      const banner = document.querySelector('.ad-banner');
+      return {
+        adBlocked: !ad, trackerBlocked: !tracking, cdnLoaded: cdn,
+        pageWorks: control.getClientRects().length > 0 && document.querySelector('#result').textContent === 'OK',
+        bannerHidden: !banner || !banner.getClientRects().length || getComputedStyle(banner).visibility === 'hidden',
+        domReadyMs: performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,
+      };
+    })`);
+    if (index > 0) samples.push(result);
+  }
+
+  const checks = ['adBlocked', 'trackerBlocked', 'cdnLoaded', 'pageWorks', 'bannerHidden'];
+  const totals = Object.fromEntries(checks.map(key => [key, samples.filter(sample => sample[key]).length]));
+  const times = samples.map(sample => sample.domReadyMs).sort((a, b) => a - b);
+  const percentile = p => Number(times[Math.ceil(p * times.length) - 1].toFixed(1));
+  console.log(JSON.stringify({browser: product, blocker, iterations, totals,
+    domReadyMs: {median: percentile(.5), p95: percentile(.95)}}, null, 2));
+}
+
 async function verify() {
   const {product} = await send('Browser.getVersion');
+  if (mode === 'benchmark') return benchmark(product);
   if (mode === 'upgrade') return verifyUpgrade(product);
   const {id} = await send('Extensions.loadUnpacked', {path: resolve(unpacked)});
   const {extensions} = await send('Extensions.getExtensions');
@@ -1188,6 +1257,16 @@ async function verify() {
   await evaluate(diagnostics, 'document.querySelector("#reportIncludeDomain").click(); true');
   assert.match(await report(), new RegExp(fixtureHost.replaceAll('.', '\\.')));
   assert.ok(!(await report()).includes('utm_source'));
+  await evaluate(diagnostics, 'document.querySelector("#reportDialog").close(); document.querySelector("#openSiteReport").click(); true');
+  await until(() => evaluate(diagnostics, 'document.querySelector("#reportDialog").open'), 'reporte público');
+  const safeReport = await report();
+  assert.ok(safeReport.includes("CapiGuard " + version));
+  for (const privateValue of [id, fixtureHost, 'product=one', 'utm_source']) assert.ok(!safeReport.includes(privateValue));
+  const issueUrl = await evaluate(diagnostics, 'document.querySelector("#openReportIssues").href');
+  assert.deepEqual([...new URL(issueUrl).searchParams.keys()], ['title'], 'el enlace no envía información del diagnóstico');
+  await evaluate(diagnostics, 'document.querySelector("#reportIncludeDomain").click(); true');
+  assert.ok((await report()).includes(fixtureHost));
+  assert.ok(!(await report()).includes('product=one'));
   await evaluate(diagnostics, 'document.querySelector("#reportDialog").close(); true');
   assert.equal(await evaluate(diagnostics, 'document.querySelector("#copyCleanLink").hidden'), false);
   // Record the clipboard write within the real popup to exercise the action without touching the system clipboard.
@@ -1291,6 +1370,7 @@ async function verify() {
   assert.match(await evaluate(savedPopup, 'document.querySelector("#savedElementList").textContent'), /a#manual-banner/);
   await evaluate(savedPopup, 'document.querySelector("#sitePause").click(); true');
   await until(() => evaluate(tab, bannerDisplay + ' !== "none"'), 'la pausa muestra el elemento guardado');
+  await until(() => evaluate(savedPopup, '!document.querySelector("#sitePause").disabled'), 'el panel terminó de aplicar la pausa');
   await evaluate(savedPopup, 'document.querySelector("#sitePause").click(); true');
   await until(() => evaluate(tab, bannerDisplay + ' === "none"'), 'reanudar vuelve a aplicar el guardado');
   await send('Page.navigate', {url: `http://${fixtureSubdomain}:${port}/`}, tab);

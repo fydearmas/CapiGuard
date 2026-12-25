@@ -2,6 +2,13 @@
 
 [Español](CHANGELOG.md) · **English** · [Português (Brasil)](CHANGELOG.pt-BR.md)
 
+## 1.6.0 · Unreleased
+
+- Separates local diagnostics from voluntary site reports. Choose what went wrong, review the report, and optionally include the domain. Opening GitHub does not send the report.
+- Adds a repeatable benchmark for blocking, compatibility, and load times in isolated browser profiles.
+- Refreshes EasyList, EasyPrivacy, PhishDestroy, and AdGuard’s regional and tracking filters.
+- Updates build and test tooling to Node.js 26.15.1 LTS.
+
 ## 1.5.0 · December 12, 2026
 
 - Compiles EasyList and EasyPrivacy generic path filters, such as `/prebid.` or `/hit.xiti?`, alongside domain filters. EasyList grows from 2,692 to 4,106 rules and EasyPrivacy from 5,928 to 9,455. The regional filter now contains 989 network rules.
